@@ -4,6 +4,15 @@ import 'dart:io';
 import 'package:args/args.dart';
 import 'package:swagger_to_dart/swagger_to_dart.dart';
 
+Future<void> runBuildRunnerLive() async {
+  final process = await Process.start('dart', ['run', 'build_runner', 'build']);
+
+  process.stdout.transform(utf8.decoder).listen(print);
+  process.stderr.transform(utf8.decoder).listen(print);
+
+  await process.exitCode;
+}
+
 Future<void> main(List<String> arguments) async {
   try {
     final parser = ArgParser()
@@ -17,6 +26,7 @@ Future<void> main(List<String> arguments) async {
     print(const JsonEncoder.withIndent('  ').convert(context.config.toJson()));
 
     await SwaggerToDartCodeGenerator(context).generate();
+    await runBuildRunnerLive();
   } catch (e, stackTrace) {
     print(e);
     print(stackTrace);
