@@ -53,26 +53,33 @@ part 'user_create.freezed.dart';
 part 'user_create.g.dart';
 
 @freezed
-abstract class UserCreate with _$UserCreate {
-  const UserCreate._();
-
-  @jsonSerializable
-  const factory UserCreate({
-    /// username
-    @JsonKey(name: UserCreate.usernameKey_) required String username,
-
-    /// email
-    @JsonKey(name: UserCreate.emailKey_) required String email,
-
-    /// fullName
-    @JsonKey(name: UserCreate.fullNameKey_) String? fullName,
-
-    /// password
-    @JsonKey(name: UserCreate.passwordKey_) required String password,
-  }) = _UserCreate;
+@jsonSerializable
+class UserCreate with _$UserCreate {
+  const UserCreate({
+    required this.username,
+    required this.email,
+    this.fullName,
+    required this.password,
+  });
 
   factory UserCreate.fromJson(Map<String, dynamic> json) =>
       _$UserCreateFromJson(json);
+
+  /// username
+  @JsonKey(name: UserCreate.usernameKey_)
+  final String username;
+
+  /// email
+  @JsonKey(name: UserCreate.emailKey_)
+  final String email;
+
+  /// fullName
+  @JsonKey(name: UserCreate.fullNameKey_)
+  final String? fullName;
+
+  /// password
+  @JsonKey(name: UserCreate.passwordKey_)
+  final String password;
 
   static const String usernameKey_ = 'username';
 
@@ -81,4 +88,6 @@ abstract class UserCreate with _$UserCreate {
   static const String fullNameKey_ = 'full_name';
 
   static const String passwordKey_ = 'password';
+
+  Map<String, dynamic> toJson() => _$UserCreateToJson(this);
 }

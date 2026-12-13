@@ -40,26 +40,30 @@ part 'validation_validation_conditional_query_parameters.freezed.dart';
 part 'validation_validation_conditional_query_parameters.g.dart';
 
 @freezed
-abstract class ValidationValidationConditionalQueryParameters
+@jsonSerializable
+class ValidationValidationConditionalQueryParameters
     with _$ValidationValidationConditionalQueryParameters {
-  const ValidationValidationConditionalQueryParameters._();
-
-  @jsonSerializable
-  const factory ValidationValidationConditionalQueryParameters({
-    /// userId
-    @JsonKey(name: ValidationValidationConditionalQueryParameters.userIdKey_)
-    int? userId,
-
-    /// username
-    @JsonKey(name: ValidationValidationConditionalQueryParameters.usernameKey_)
-    String? username,
-  }) = _ValidationValidationConditionalQueryParameters;
+  const ValidationValidationConditionalQueryParameters({
+    this.userId,
+    this.username,
+  });
 
   factory ValidationValidationConditionalQueryParameters.fromJson(
     Map<String, dynamic> json,
   ) => _$ValidationValidationConditionalQueryParametersFromJson(json);
 
+  /// userId
+  @JsonKey(name: ValidationValidationConditionalQueryParameters.userIdKey_)
+  final int? userId;
+
+  /// username
+  @JsonKey(name: ValidationValidationConditionalQueryParameters.usernameKey_)
+  final String? username;
+
   static const String userIdKey_ = 'user_id';
 
   static const String usernameKey_ = 'username';
+
+  Map<String, dynamic> toJson() =>
+      _$ValidationValidationConditionalQueryParametersToJson(this);
 }

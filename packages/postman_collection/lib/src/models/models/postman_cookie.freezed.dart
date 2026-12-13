@@ -14,50 +14,6 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$PostmanCookie {
-  /// domain
-  @JsonKey(name: PostmanCookie.domainKey_)
-  String get domain;
-
-  /// expires
-  @JsonKey(name: PostmanCookie.expiresKey_)
-  String? get expires;
-
-  /// maxAge
-  @JsonKey(name: PostmanCookie.maxAgeKey_)
-  String? get maxAge;
-
-  /// hostOnly
-  @JsonKey(name: PostmanCookie.hostOnlyKey_)
-  bool? get hostOnly;
-
-  /// httpOnly
-  @JsonKey(name: PostmanCookie.httpOnlyKey_)
-  bool? get httpOnly;
-
-  /// name
-  @JsonKey(name: PostmanCookie.nameKey_)
-  String? get name;
-
-  /// path
-  @JsonKey(name: PostmanCookie.pathKey_)
-  String get path;
-
-  /// secure
-  @JsonKey(name: PostmanCookie.secureKey_)
-  bool? get secure;
-
-  /// session
-  @JsonKey(name: PostmanCookie.sessionKey_)
-  bool? get session;
-
-  /// value
-  @JsonKey(name: PostmanCookie.valueKey_)
-  String? get value;
-
-  /// extensions
-  @JsonKey(name: PostmanCookie.extensionsKey_)
-  List<dynamic>? get extensions;
-
   /// Create a copy of PostmanCookie
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -67,9 +23,6 @@ mixin _$PostmanCookie {
         this as PostmanCookie,
         _$identity,
       );
-
-  /// Serializes this PostmanCookie to a JSON map.
-  Map<String, dynamic> toJson();
 
   @override
   bool operator ==(Object other) {
@@ -136,17 +89,17 @@ abstract mixin class $PostmanCookieCopyWith<$Res> {
   ) = _$PostmanCookieCopyWithImpl;
   @useResult
   $Res call({
-    @JsonKey(name: PostmanCookie.domainKey_) String domain,
-    @JsonKey(name: PostmanCookie.expiresKey_) String? expires,
-    @JsonKey(name: PostmanCookie.maxAgeKey_) String? maxAge,
-    @JsonKey(name: PostmanCookie.hostOnlyKey_) bool? hostOnly,
-    @JsonKey(name: PostmanCookie.httpOnlyKey_) bool? httpOnly,
-    @JsonKey(name: PostmanCookie.nameKey_) String? name,
-    @JsonKey(name: PostmanCookie.pathKey_) String path,
-    @JsonKey(name: PostmanCookie.secureKey_) bool? secure,
-    @JsonKey(name: PostmanCookie.sessionKey_) bool? session,
-    @JsonKey(name: PostmanCookie.valueKey_) String? value,
-    @JsonKey(name: PostmanCookie.extensionsKey_) List<dynamic>? extensions,
+    String domain,
+    String? expires,
+    String? maxAge,
+    bool? hostOnly,
+    bool? httpOnly,
+    String? name,
+    String path,
+    bool? secure,
+    bool? session,
+    String? value,
+    List<dynamic>? extensions,
   });
 }
 
@@ -241,14 +194,9 @@ extension PostmanCookiePatterns on PostmanCookie {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>(
-    TResult Function(_PostmanCookie value)? $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanCookie() when $default != null:
-        return $default(_that);
       case _:
         return orElse();
     }
@@ -268,13 +216,9 @@ extension PostmanCookiePatterns on PostmanCookie {
   /// ```
 
   @optionalTypeArgs
-  TResult map<TResult extends Object?>(
-    TResult Function(_PostmanCookie value) $default,
-  ) {
+  TResult map<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanCookie():
-        return $default(_that);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -293,13 +237,9 @@ extension PostmanCookiePatterns on PostmanCookie {
   /// ```
 
   @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>(
-    TResult? Function(_PostmanCookie value)? $default,
-  ) {
+  TResult? mapOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanCookie() when $default != null:
-        return $default(_that);
       case _:
         return null;
     }
@@ -318,39 +258,9 @@ extension PostmanCookiePatterns on PostmanCookie {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanCookie.domainKey_) String domain,
-      @JsonKey(name: PostmanCookie.expiresKey_) String? expires,
-      @JsonKey(name: PostmanCookie.maxAgeKey_) String? maxAge,
-      @JsonKey(name: PostmanCookie.hostOnlyKey_) bool? hostOnly,
-      @JsonKey(name: PostmanCookie.httpOnlyKey_) bool? httpOnly,
-      @JsonKey(name: PostmanCookie.nameKey_) String? name,
-      @JsonKey(name: PostmanCookie.pathKey_) String path,
-      @JsonKey(name: PostmanCookie.secureKey_) bool? secure,
-      @JsonKey(name: PostmanCookie.sessionKey_) bool? session,
-      @JsonKey(name: PostmanCookie.valueKey_) String? value,
-      @JsonKey(name: PostmanCookie.extensionsKey_) List<dynamic>? extensions,
-    )?
-    $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanCookie() when $default != null:
-        return $default(
-          _that.domain,
-          _that.expires,
-          _that.maxAge,
-          _that.hostOnly,
-          _that.httpOnly,
-          _that.name,
-          _that.path,
-          _that.secure,
-          _that.session,
-          _that.value,
-          _that.extensions,
-        );
       case _:
         return orElse();
     }
@@ -370,38 +280,9 @@ extension PostmanCookiePatterns on PostmanCookie {
   /// ```
 
   @optionalTypeArgs
-  TResult when<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanCookie.domainKey_) String domain,
-      @JsonKey(name: PostmanCookie.expiresKey_) String? expires,
-      @JsonKey(name: PostmanCookie.maxAgeKey_) String? maxAge,
-      @JsonKey(name: PostmanCookie.hostOnlyKey_) bool? hostOnly,
-      @JsonKey(name: PostmanCookie.httpOnlyKey_) bool? httpOnly,
-      @JsonKey(name: PostmanCookie.nameKey_) String? name,
-      @JsonKey(name: PostmanCookie.pathKey_) String path,
-      @JsonKey(name: PostmanCookie.secureKey_) bool? secure,
-      @JsonKey(name: PostmanCookie.sessionKey_) bool? session,
-      @JsonKey(name: PostmanCookie.valueKey_) String? value,
-      @JsonKey(name: PostmanCookie.extensionsKey_) List<dynamic>? extensions,
-    )
-    $default,
-  ) {
+  TResult when<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanCookie():
-        return $default(
-          _that.domain,
-          _that.expires,
-          _that.maxAge,
-          _that.hostOnly,
-          _that.httpOnly,
-          _that.name,
-          _that.path,
-          _that.secure,
-          _that.session,
-          _that.value,
-          _that.extensions,
-        );
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -420,286 +301,11 @@ extension PostmanCookiePatterns on PostmanCookie {
   /// ```
 
   @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-      @JsonKey(name: PostmanCookie.domainKey_) String domain,
-      @JsonKey(name: PostmanCookie.expiresKey_) String? expires,
-      @JsonKey(name: PostmanCookie.maxAgeKey_) String? maxAge,
-      @JsonKey(name: PostmanCookie.hostOnlyKey_) bool? hostOnly,
-      @JsonKey(name: PostmanCookie.httpOnlyKey_) bool? httpOnly,
-      @JsonKey(name: PostmanCookie.nameKey_) String? name,
-      @JsonKey(name: PostmanCookie.pathKey_) String path,
-      @JsonKey(name: PostmanCookie.secureKey_) bool? secure,
-      @JsonKey(name: PostmanCookie.sessionKey_) bool? session,
-      @JsonKey(name: PostmanCookie.valueKey_) String? value,
-      @JsonKey(name: PostmanCookie.extensionsKey_) List<dynamic>? extensions,
-    )?
-    $default,
-  ) {
+  TResult? whenOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanCookie() when $default != null:
-        return $default(
-          _that.domain,
-          _that.expires,
-          _that.maxAge,
-          _that.hostOnly,
-          _that.httpOnly,
-          _that.name,
-          _that.path,
-          _that.secure,
-          _that.session,
-          _that.value,
-          _that.extensions,
-        );
       case _:
         return null;
     }
-  }
-}
-
-/// @nodoc
-
-@jsonSerializable
-class _PostmanCookie extends PostmanCookie {
-  const _PostmanCookie({
-    @JsonKey(name: PostmanCookie.domainKey_) required this.domain,
-    @JsonKey(name: PostmanCookie.expiresKey_) this.expires,
-    @JsonKey(name: PostmanCookie.maxAgeKey_) this.maxAge,
-    @JsonKey(name: PostmanCookie.hostOnlyKey_) this.hostOnly,
-    @JsonKey(name: PostmanCookie.httpOnlyKey_) this.httpOnly,
-    @JsonKey(name: PostmanCookie.nameKey_) this.name,
-    @JsonKey(name: PostmanCookie.pathKey_) required this.path,
-    @JsonKey(name: PostmanCookie.secureKey_) this.secure,
-    @JsonKey(name: PostmanCookie.sessionKey_) this.session,
-    @JsonKey(name: PostmanCookie.valueKey_) this.value,
-    @JsonKey(name: PostmanCookie.extensionsKey_) List<dynamic>? extensions,
-  }) : _extensions = extensions,
-       super._();
-  factory _PostmanCookie.fromJson(Map<String, dynamic> json) =>
-      _$PostmanCookieFromJson(json);
-
-  /// domain
-  @override
-  @JsonKey(name: PostmanCookie.domainKey_)
-  final String domain;
-
-  /// expires
-  @override
-  @JsonKey(name: PostmanCookie.expiresKey_)
-  final String? expires;
-
-  /// maxAge
-  @override
-  @JsonKey(name: PostmanCookie.maxAgeKey_)
-  final String? maxAge;
-
-  /// hostOnly
-  @override
-  @JsonKey(name: PostmanCookie.hostOnlyKey_)
-  final bool? hostOnly;
-
-  /// httpOnly
-  @override
-  @JsonKey(name: PostmanCookie.httpOnlyKey_)
-  final bool? httpOnly;
-
-  /// name
-  @override
-  @JsonKey(name: PostmanCookie.nameKey_)
-  final String? name;
-
-  /// path
-  @override
-  @JsonKey(name: PostmanCookie.pathKey_)
-  final String path;
-
-  /// secure
-  @override
-  @JsonKey(name: PostmanCookie.secureKey_)
-  final bool? secure;
-
-  /// session
-  @override
-  @JsonKey(name: PostmanCookie.sessionKey_)
-  final bool? session;
-
-  /// value
-  @override
-  @JsonKey(name: PostmanCookie.valueKey_)
-  final String? value;
-
-  /// extensions
-  final List<dynamic>? _extensions;
-
-  /// extensions
-  @override
-  @JsonKey(name: PostmanCookie.extensionsKey_)
-  List<dynamic>? get extensions {
-    final value = _extensions;
-    if (value == null) return null;
-    if (_extensions is EqualUnmodifiableListView) return _extensions;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
-
-  /// Create a copy of PostmanCookie
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  _$PostmanCookieCopyWith<_PostmanCookie> get copyWith =>
-      __$PostmanCookieCopyWithImpl<_PostmanCookie>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$PostmanCookieToJson(this);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _PostmanCookie &&
-            (identical(other.domain, domain) || other.domain == domain) &&
-            (identical(other.expires, expires) || other.expires == expires) &&
-            (identical(other.maxAge, maxAge) || other.maxAge == maxAge) &&
-            (identical(other.hostOnly, hostOnly) ||
-                other.hostOnly == hostOnly) &&
-            (identical(other.httpOnly, httpOnly) ||
-                other.httpOnly == httpOnly) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.path, path) || other.path == path) &&
-            (identical(other.secure, secure) || other.secure == secure) &&
-            (identical(other.session, session) || other.session == session) &&
-            (identical(other.value, value) || other.value == value) &&
-            const DeepCollectionEquality().equals(
-              other.extensions,
-              _extensions,
-            ));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode {
-    return Object.hash(
-      runtimeType,
-      domain,
-      expires,
-      maxAge,
-      hostOnly,
-      httpOnly,
-      name,
-      path,
-      secure,
-      session,
-      value,
-      const DeepCollectionEquality().hash(_extensions),
-    );
-  }
-
-  @override
-  String toString() {
-    return 'PostmanCookie(domain: $domain, expires: $expires, maxAge: $maxAge, hostOnly: $hostOnly, httpOnly: $httpOnly, name: $name, path: $path, secure: $secure, session: $session, value: $value, extensions: $extensions)';
-  }
-}
-
-/// @nodoc
-abstract mixin class _$PostmanCookieCopyWith<$Res>
-    implements $PostmanCookieCopyWith<$Res> {
-  factory _$PostmanCookieCopyWith(
-    _PostmanCookie value,
-    $Res Function(_PostmanCookie) _then,
-  ) = __$PostmanCookieCopyWithImpl;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: PostmanCookie.domainKey_) String domain,
-    @JsonKey(name: PostmanCookie.expiresKey_) String? expires,
-    @JsonKey(name: PostmanCookie.maxAgeKey_) String? maxAge,
-    @JsonKey(name: PostmanCookie.hostOnlyKey_) bool? hostOnly,
-    @JsonKey(name: PostmanCookie.httpOnlyKey_) bool? httpOnly,
-    @JsonKey(name: PostmanCookie.nameKey_) String? name,
-    @JsonKey(name: PostmanCookie.pathKey_) String path,
-    @JsonKey(name: PostmanCookie.secureKey_) bool? secure,
-    @JsonKey(name: PostmanCookie.sessionKey_) bool? session,
-    @JsonKey(name: PostmanCookie.valueKey_) String? value,
-    @JsonKey(name: PostmanCookie.extensionsKey_) List<dynamic>? extensions,
-  });
-}
-
-/// @nodoc
-class __$PostmanCookieCopyWithImpl<$Res>
-    implements _$PostmanCookieCopyWith<$Res> {
-  __$PostmanCookieCopyWithImpl(this._self, this._then);
-
-  final _PostmanCookie _self;
-  final $Res Function(_PostmanCookie) _then;
-
-  /// Create a copy of PostmanCookie
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $Res call({
-    Object? domain = null,
-    Object? expires = freezed,
-    Object? maxAge = freezed,
-    Object? hostOnly = freezed,
-    Object? httpOnly = freezed,
-    Object? name = freezed,
-    Object? path = null,
-    Object? secure = freezed,
-    Object? session = freezed,
-    Object? value = freezed,
-    Object? extensions = freezed,
-  }) {
-    return _then(
-      _PostmanCookie(
-        domain: null == domain
-            ? _self.domain
-            : domain // ignore: cast_nullable_to_non_nullable
-                  as String,
-        expires: freezed == expires
-            ? _self.expires
-            : expires // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        maxAge: freezed == maxAge
-            ? _self.maxAge
-            : maxAge // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        hostOnly: freezed == hostOnly
-            ? _self.hostOnly
-            : hostOnly // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        httpOnly: freezed == httpOnly
-            ? _self.httpOnly
-            : httpOnly // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        name: freezed == name
-            ? _self.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        path: null == path
-            ? _self.path
-            : path // ignore: cast_nullable_to_non_nullable
-                  as String,
-        secure: freezed == secure
-            ? _self.secure
-            : secure // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        session: freezed == session
-            ? _self.session
-            : session // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        value: freezed == value
-            ? _self.value
-            : value // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        extensions: freezed == extensions
-            ? _self._extensions
-            : extensions // ignore: cast_nullable_to_non_nullable
-                  as List<dynamic>?,
-      ),
-    );
   }
 }

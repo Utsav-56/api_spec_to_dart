@@ -108,41 +108,53 @@ part 'postman_url_object_value.freezed.dart';
 part 'postman_url_object_value.g.dart';
 
 @freezed
-abstract class PostmanUrlObjectValue with _$PostmanUrlObjectValue {
-  const PostmanUrlObjectValue._();
-
-  @jsonSerializable
-  const factory PostmanUrlObjectValue({
-    /// raw
-    @JsonKey(name: PostmanUrlObjectValue.rawKey_) String? raw,
-
-    /// protocol
-    @JsonKey(name: PostmanUrlObjectValue.protocolKey_) String? protocol,
-
-    /// host
-    @JsonKey(name: PostmanUrlObjectValue.hostKey_) PostmanHost? host,
-
-    /// path
-    @JsonKey(name: PostmanUrlObjectValue.pathKey_)
-    PostmanUrlObjectValuePath? path,
-
-    /// port
-    @JsonKey(name: PostmanUrlObjectValue.portKey_) String? port,
-
-    /// query
-    @JsonKey(name: PostmanUrlObjectValue.queryKey_)
-    List<PostmanQueryParam>? query,
-
-    /// hash
-    @JsonKey(name: PostmanUrlObjectValue.hashKey_) String? hash,
-
-    /// variable
-    @JsonKey(name: PostmanUrlObjectValue.variableKey_)
-    List<PostmanVariable>? variable,
-  }) = _PostmanUrlObjectValue;
+@jsonSerializable
+class PostmanUrlObjectValue with _$PostmanUrlObjectValue {
+  const PostmanUrlObjectValue({
+    this.raw,
+    this.protocol,
+    this.host,
+    this.path,
+    this.port,
+    this.query,
+    this.hash,
+    this.variable,
+  });
 
   factory PostmanUrlObjectValue.fromJson(Map<String, dynamic> json) =>
       _$PostmanUrlObjectValueFromJson(json);
+
+  /// raw
+  @JsonKey(name: PostmanUrlObjectValue.rawKey_)
+  final String? raw;
+
+  /// protocol
+  @JsonKey(name: PostmanUrlObjectValue.protocolKey_)
+  final String? protocol;
+
+  /// host
+  @JsonKey(name: PostmanUrlObjectValue.hostKey_)
+  final PostmanHost? host;
+
+  /// path
+  @JsonKey(name: PostmanUrlObjectValue.pathKey_)
+  final PostmanUrlObjectValuePath? path;
+
+  /// port
+  @JsonKey(name: PostmanUrlObjectValue.portKey_)
+  final String? port;
+
+  /// query
+  @JsonKey(name: PostmanUrlObjectValue.queryKey_)
+  final List<PostmanQueryParam>? query;
+
+  /// hash
+  @JsonKey(name: PostmanUrlObjectValue.hashKey_)
+  final String? hash;
+
+  /// variable
+  @JsonKey(name: PostmanUrlObjectValue.variableKey_)
+  final List<PostmanVariable>? variable;
 
   static const String rawKey_ = 'raw';
 
@@ -159,4 +171,6 @@ abstract class PostmanUrlObjectValue with _$PostmanUrlObjectValue {
   static const String hashKey_ = 'hash';
 
   static const String variableKey_ = 'variable';
+
+  Map<String, dynamic> toJson() => _$PostmanUrlObjectValueToJson(this);
 }

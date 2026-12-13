@@ -26,28 +26,30 @@ part 'postman_description_object_value.freezed.dart';
 part 'postman_description_object_value.g.dart';
 
 @freezed
-abstract class PostmanDescriptionObjectValue
-    with _$PostmanDescriptionObjectValue {
-  const PostmanDescriptionObjectValue._();
-
-  @jsonSerializable
-  const factory PostmanDescriptionObjectValue({
-    /// content
-    @JsonKey(name: PostmanDescriptionObjectValue.contentKey_) String? content,
-
-    /// type
-    @JsonKey(name: PostmanDescriptionObjectValue.typeKey_) String? type,
-
-    /// version
-    @JsonKey(name: PostmanDescriptionObjectValue.versionKey_) dynamic version,
-  }) = _PostmanDescriptionObjectValue;
+@jsonSerializable
+class PostmanDescriptionObjectValue with _$PostmanDescriptionObjectValue {
+  const PostmanDescriptionObjectValue({this.content, this.type, this.version});
 
   factory PostmanDescriptionObjectValue.fromJson(Map<String, dynamic> json) =>
       _$PostmanDescriptionObjectValueFromJson(json);
+
+  /// content
+  @JsonKey(name: PostmanDescriptionObjectValue.contentKey_)
+  final String? content;
+
+  /// type
+  @JsonKey(name: PostmanDescriptionObjectValue.typeKey_)
+  final String? type;
+
+  /// version
+  @JsonKey(name: PostmanDescriptionObjectValue.versionKey_)
+  final dynamic version;
 
   static const String contentKey_ = 'content';
 
   static const String typeKey_ = 'type';
 
   static const String versionKey_ = 'version';
+
+  Map<String, dynamic> toJson() => _$PostmanDescriptionObjectValueToJson(this);
 }

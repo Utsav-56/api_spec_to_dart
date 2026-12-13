@@ -17,17 +17,18 @@ part 'schema_empty.freezed.dart';
 part 'schema_empty.g.dart';
 
 @freezed
-abstract class SchemaEmpty with _$SchemaEmpty {
-  const SchemaEmpty._();
-
-  @jsonSerializable
-  const factory SchemaEmpty({
-    /// city
-    @JsonKey(name: SchemaEmpty.cityKey_) String? city,
-  }) = _SchemaEmpty;
+@jsonSerializable
+class SchemaEmpty with _$SchemaEmpty {
+  const SchemaEmpty({this.city});
 
   factory SchemaEmpty.fromJson(Map<String, dynamic> json) =>
       _$SchemaEmptyFromJson(json);
 
+  /// city
+  @JsonKey(name: SchemaEmpty.cityKey_)
+  final String? city;
+
   static const String cityKey_ = 'city';
+
+  Map<String, dynamic> toJson() => _$SchemaEmptyToJson(this);
 }

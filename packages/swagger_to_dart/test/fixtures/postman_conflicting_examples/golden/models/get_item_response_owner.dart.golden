@@ -27,27 +27,30 @@ part 'get_item_response_owner.freezed.dart';
 part 'get_item_response_owner.g.dart';
 
 @freezed
-abstract class GetItemResponseOwner with _$GetItemResponseOwner {
-  const GetItemResponseOwner._();
-
-  @jsonSerializable
-  const factory GetItemResponseOwner({
-    /// id
-    @JsonKey(name: GetItemResponseOwner.idKey_) int? id,
-
-    /// email
-    @JsonKey(name: GetItemResponseOwner.emailKey_) String? email,
-
-    /// roles
-    @JsonKey(name: GetItemResponseOwner.rolesKey_) List<String>? roles,
-  }) = _GetItemResponseOwner;
+@jsonSerializable
+class GetItemResponseOwner with _$GetItemResponseOwner {
+  const GetItemResponseOwner({this.id, this.email, this.roles});
 
   factory GetItemResponseOwner.fromJson(Map<String, dynamic> json) =>
       _$GetItemResponseOwnerFromJson(json);
+
+  /// id
+  @JsonKey(name: GetItemResponseOwner.idKey_)
+  final int? id;
+
+  /// email
+  @JsonKey(name: GetItemResponseOwner.emailKey_)
+  final String? email;
+
+  /// roles
+  @JsonKey(name: GetItemResponseOwner.rolesKey_)
+  final List<String>? roles;
 
   static const String idKey_ = 'id';
 
   static const String emailKey_ = 'email';
 
   static const String rolesKey_ = 'roles';
+
+  Map<String, dynamic> toJson() => _$GetItemResponseOwnerToJson(this);
 }

@@ -14,38 +14,6 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$PostmanVariable {
-  /// id
-  @JsonKey(name: PostmanVariable.idKey_)
-  String? get id;
-
-  /// key
-  @JsonKey(name: PostmanVariable.keyKey_)
-  String? get key;
-
-  /// value
-  @JsonKey(name: PostmanVariable.valueKey_)
-  dynamic get value;
-
-  /// type
-  @JsonKey(name: PostmanVariable.typeKey_)
-  PostmanVariableType? get type;
-
-  /// name
-  @JsonKey(name: PostmanVariable.nameKey_)
-  String? get name;
-
-  /// description
-  @JsonKey(name: PostmanVariable.descriptionKey_)
-  PostmanDescription? get description;
-
-  /// system
-  @JsonKey(name: PostmanVariable.systemKey_)
-  bool get system;
-
-  /// disabled
-  @JsonKey(name: PostmanVariable.disabledKey_)
-  bool get disabled;
-
   /// Create a copy of PostmanVariable
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -55,9 +23,6 @@ mixin _$PostmanVariable {
         this as PostmanVariable,
         _$identity,
       );
-
-  /// Serializes this PostmanVariable to a JSON map.
-  Map<String, dynamic> toJson();
 
   @override
   bool operator ==(Object other) {
@@ -110,15 +75,14 @@ abstract mixin class $PostmanVariableCopyWith<$Res> {
   ) = _$PostmanVariableCopyWithImpl;
   @useResult
   $Res call({
-    @JsonKey(name: PostmanVariable.idKey_) String? id,
-    @JsonKey(name: PostmanVariable.keyKey_) String? key,
-    @JsonKey(name: PostmanVariable.valueKey_) dynamic value,
-    @JsonKey(name: PostmanVariable.typeKey_) PostmanVariableType? type,
-    @JsonKey(name: PostmanVariable.nameKey_) String? name,
-    @JsonKey(name: PostmanVariable.descriptionKey_)
+    String? id,
+    String? key,
+    dynamic value,
+    PostmanVariableType? type,
+    String? name,
     PostmanDescription? description,
-    @JsonKey(name: PostmanVariable.systemKey_) bool system,
-    @JsonKey(name: PostmanVariable.disabledKey_) bool disabled,
+    bool system,
+    bool disabled,
   });
 }
 
@@ -198,14 +162,9 @@ extension PostmanVariablePatterns on PostmanVariable {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>(
-    TResult Function(_PostmanVariable value)? $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanVariable() when $default != null:
-        return $default(_that);
       case _:
         return orElse();
     }
@@ -225,13 +184,9 @@ extension PostmanVariablePatterns on PostmanVariable {
   /// ```
 
   @optionalTypeArgs
-  TResult map<TResult extends Object?>(
-    TResult Function(_PostmanVariable value) $default,
-  ) {
+  TResult map<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanVariable():
-        return $default(_that);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -250,13 +205,9 @@ extension PostmanVariablePatterns on PostmanVariable {
   /// ```
 
   @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>(
-    TResult? Function(_PostmanVariable value)? $default,
-  ) {
+  TResult? mapOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanVariable() when $default != null:
-        return $default(_that);
       case _:
         return null;
     }
@@ -275,34 +226,9 @@ extension PostmanVariablePatterns on PostmanVariable {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanVariable.idKey_) String? id,
-      @JsonKey(name: PostmanVariable.keyKey_) String? key,
-      @JsonKey(name: PostmanVariable.valueKey_) dynamic value,
-      @JsonKey(name: PostmanVariable.typeKey_) PostmanVariableType? type,
-      @JsonKey(name: PostmanVariable.nameKey_) String? name,
-      @JsonKey(name: PostmanVariable.descriptionKey_)
-      PostmanDescription? description,
-      @JsonKey(name: PostmanVariable.systemKey_) bool system,
-      @JsonKey(name: PostmanVariable.disabledKey_) bool disabled,
-    )?
-    $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanVariable() when $default != null:
-        return $default(
-          _that.id,
-          _that.key,
-          _that.value,
-          _that.type,
-          _that.name,
-          _that.description,
-          _that.system,
-          _that.disabled,
-        );
       case _:
         return orElse();
     }
@@ -322,33 +248,9 @@ extension PostmanVariablePatterns on PostmanVariable {
   /// ```
 
   @optionalTypeArgs
-  TResult when<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanVariable.idKey_) String? id,
-      @JsonKey(name: PostmanVariable.keyKey_) String? key,
-      @JsonKey(name: PostmanVariable.valueKey_) dynamic value,
-      @JsonKey(name: PostmanVariable.typeKey_) PostmanVariableType? type,
-      @JsonKey(name: PostmanVariable.nameKey_) String? name,
-      @JsonKey(name: PostmanVariable.descriptionKey_)
-      PostmanDescription? description,
-      @JsonKey(name: PostmanVariable.systemKey_) bool system,
-      @JsonKey(name: PostmanVariable.disabledKey_) bool disabled,
-    )
-    $default,
-  ) {
+  TResult when<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanVariable():
-        return $default(
-          _that.id,
-          _that.key,
-          _that.value,
-          _that.type,
-          _that.name,
-          _that.description,
-          _that.system,
-          _that.disabled,
-        );
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -367,227 +269,11 @@ extension PostmanVariablePatterns on PostmanVariable {
   /// ```
 
   @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-      @JsonKey(name: PostmanVariable.idKey_) String? id,
-      @JsonKey(name: PostmanVariable.keyKey_) String? key,
-      @JsonKey(name: PostmanVariable.valueKey_) dynamic value,
-      @JsonKey(name: PostmanVariable.typeKey_) PostmanVariableType? type,
-      @JsonKey(name: PostmanVariable.nameKey_) String? name,
-      @JsonKey(name: PostmanVariable.descriptionKey_)
-      PostmanDescription? description,
-      @JsonKey(name: PostmanVariable.systemKey_) bool system,
-      @JsonKey(name: PostmanVariable.disabledKey_) bool disabled,
-    )?
-    $default,
-  ) {
+  TResult? whenOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanVariable() when $default != null:
-        return $default(
-          _that.id,
-          _that.key,
-          _that.value,
-          _that.type,
-          _that.name,
-          _that.description,
-          _that.system,
-          _that.disabled,
-        );
       case _:
         return null;
     }
-  }
-}
-
-/// @nodoc
-
-@jsonSerializable
-class _PostmanVariable extends PostmanVariable {
-  const _PostmanVariable({
-    @JsonKey(name: PostmanVariable.idKey_) this.id,
-    @JsonKey(name: PostmanVariable.keyKey_) this.key,
-    @JsonKey(name: PostmanVariable.valueKey_) this.value,
-    @JsonKey(name: PostmanVariable.typeKey_) this.type,
-    @JsonKey(name: PostmanVariable.nameKey_) this.name,
-    @JsonKey(name: PostmanVariable.descriptionKey_) this.description,
-    @JsonKey(name: PostmanVariable.systemKey_) this.system = false,
-    @JsonKey(name: PostmanVariable.disabledKey_) this.disabled = false,
-  }) : super._();
-  factory _PostmanVariable.fromJson(Map<String, dynamic> json) =>
-      _$PostmanVariableFromJson(json);
-
-  /// id
-  @override
-  @JsonKey(name: PostmanVariable.idKey_)
-  final String? id;
-
-  /// key
-  @override
-  @JsonKey(name: PostmanVariable.keyKey_)
-  final String? key;
-
-  /// value
-  @override
-  @JsonKey(name: PostmanVariable.valueKey_)
-  final dynamic value;
-
-  /// type
-  @override
-  @JsonKey(name: PostmanVariable.typeKey_)
-  final PostmanVariableType? type;
-
-  /// name
-  @override
-  @JsonKey(name: PostmanVariable.nameKey_)
-  final String? name;
-
-  /// description
-  @override
-  @JsonKey(name: PostmanVariable.descriptionKey_)
-  final PostmanDescription? description;
-
-  /// system
-  @override
-  @JsonKey(name: PostmanVariable.systemKey_)
-  final bool system;
-
-  /// disabled
-  @override
-  @JsonKey(name: PostmanVariable.disabledKey_)
-  final bool disabled;
-
-  /// Create a copy of PostmanVariable
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  _$PostmanVariableCopyWith<_PostmanVariable> get copyWith =>
-      __$PostmanVariableCopyWithImpl<_PostmanVariable>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$PostmanVariableToJson(this);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _PostmanVariable &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.key, key) || other.key == key) &&
-            const DeepCollectionEquality().equals(other.value, value) &&
-            (identical(other.type, type) || other.type == type) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.description, description) ||
-                other.description == description) &&
-            (identical(other.system, system) || other.system == system) &&
-            (identical(other.disabled, disabled) ||
-                other.disabled == disabled));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode {
-    return Object.hash(
-      runtimeType,
-      id,
-      key,
-      const DeepCollectionEquality().hash(value),
-      type,
-      name,
-      description,
-      system,
-      disabled,
-    );
-  }
-
-  @override
-  String toString() {
-    return 'PostmanVariable(id: $id, key: $key, value: $value, type: $type, name: $name, description: $description, system: $system, disabled: $disabled)';
-  }
-}
-
-/// @nodoc
-abstract mixin class _$PostmanVariableCopyWith<$Res>
-    implements $PostmanVariableCopyWith<$Res> {
-  factory _$PostmanVariableCopyWith(
-    _PostmanVariable value,
-    $Res Function(_PostmanVariable) _then,
-  ) = __$PostmanVariableCopyWithImpl;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: PostmanVariable.idKey_) String? id,
-    @JsonKey(name: PostmanVariable.keyKey_) String? key,
-    @JsonKey(name: PostmanVariable.valueKey_) dynamic value,
-    @JsonKey(name: PostmanVariable.typeKey_) PostmanVariableType? type,
-    @JsonKey(name: PostmanVariable.nameKey_) String? name,
-    @JsonKey(name: PostmanVariable.descriptionKey_)
-    PostmanDescription? description,
-    @JsonKey(name: PostmanVariable.systemKey_) bool system,
-    @JsonKey(name: PostmanVariable.disabledKey_) bool disabled,
-  });
-}
-
-/// @nodoc
-class __$PostmanVariableCopyWithImpl<$Res>
-    implements _$PostmanVariableCopyWith<$Res> {
-  __$PostmanVariableCopyWithImpl(this._self, this._then);
-
-  final _PostmanVariable _self;
-  final $Res Function(_PostmanVariable) _then;
-
-  /// Create a copy of PostmanVariable
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $Res call({
-    Object? id = freezed,
-    Object? key = freezed,
-    Object? value = freezed,
-    Object? type = freezed,
-    Object? name = freezed,
-    Object? description = freezed,
-    Object? system = null,
-    Object? disabled = null,
-  }) {
-    return _then(
-      _PostmanVariable(
-        id: freezed == id
-            ? _self.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        key: freezed == key
-            ? _self.key
-            : key // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        value: freezed == value
-            ? _self.value
-            : value // ignore: cast_nullable_to_non_nullable
-                  as dynamic,
-        type: freezed == type
-            ? _self.type
-            : type // ignore: cast_nullable_to_non_nullable
-                  as PostmanVariableType?,
-        name: freezed == name
-            ? _self.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        description: freezed == description
-            ? _self.description
-            : description // ignore: cast_nullable_to_non_nullable
-                  as PostmanDescription?,
-        system: null == system
-            ? _self.system
-            : system // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        disabled: null == disabled
-            ? _self.disabled
-            : disabled // ignore: cast_nullable_to_non_nullable
-                  as bool,
-      ),
-    );
   }
 }

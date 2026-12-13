@@ -33,17 +33,18 @@ part 'ulid_model.freezed.dart';
 part 'ulid_model.g.dart';
 
 @freezed
-abstract class UlidModel with _$UlidModel {
-  const UlidModel._();
-
-  @jsonSerializable
-  const factory UlidModel({
-    /// ulid
-    @JsonKey(name: UlidModel.ulidKey_) required dynamic ulid,
-  }) = _UlidModel;
+@jsonSerializable
+class UlidModel with _$UlidModel {
+  const UlidModel({required this.ulid});
 
   factory UlidModel.fromJson(Map<String, dynamic> json) =>
       _$UlidModelFromJson(json);
 
+  /// ulid
+  @JsonKey(name: UlidModel.ulidKey_)
+  final dynamic ulid;
+
   static const String ulidKey_ = 'ulid';
+
+  Map<String, dynamic> toJson() => _$UlidModelToJson(this);
 }

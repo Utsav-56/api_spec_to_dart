@@ -17,17 +17,18 @@ part 'error_body.freezed.dart';
 part 'error_body.g.dart';
 
 @freezed
-abstract class ErrorBody with _$ErrorBody {
-  const ErrorBody._();
-
-  @jsonSerializable
-  const factory ErrorBody({
-    /// type
-    @JsonKey(name: ErrorBody.typeKey_) String? type,
-  }) = _ErrorBody;
+@jsonSerializable
+class ErrorBody with _$ErrorBody {
+  const ErrorBody({this.type});
 
   factory ErrorBody.fromJson(Map<String, dynamic> json) =>
       _$ErrorBodyFromJson(json);
 
+  /// type
+  @JsonKey(name: ErrorBody.typeKey_)
+  final String? type;
+
   static const String typeKey_ = 'type';
+
+  Map<String, dynamic> toJson() => _$ErrorBodyToJson(this);
 }

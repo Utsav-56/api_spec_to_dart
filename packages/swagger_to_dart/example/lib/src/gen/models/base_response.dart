@@ -31,34 +31,42 @@ part 'base_response.freezed.dart';
 part 'base_response.g.dart';
 
 @Freezed(genericArgumentFactories: true)
-abstract class BaseResponse<T> with _$BaseResponse<T> {
-  const BaseResponse._();
-
-  @JsonSerializable(
-    converters: jsonSerializableConverters,
-    genericArgumentFactories: true,
-    createFieldMap: true,
-    explicitToJson: true,
-  )
-  const factory BaseResponse({
-    /// data
-    @JsonKey(name: BaseResponse.dataKey_) required T data,
-
-    /// message
-    @JsonKey(name: BaseResponse.messageKey_) required String message,
-
-    /// code
-    @JsonKey(name: BaseResponse.codeKey_) required int code,
-  }) = _BaseResponse<T>;
+@JsonSerializable(
+  converters: jsonSerializableConverters,
+  genericArgumentFactories: true,
+  createFieldMap: true,
+  explicitToJson: true,
+)
+class BaseResponse<T> with _$BaseResponse<T> {
+  const BaseResponse({
+    required this.data,
+    required this.message,
+    required this.code,
+  });
 
   factory BaseResponse.fromJson(
     Map<String, dynamic> json,
     T Function(Object? json) fromJsonT,
   ) => _$BaseResponseFromJson<T>(json, fromJsonT);
 
+  /// data
+  @JsonKey(name: BaseResponse.dataKey_)
+  final T data;
+
+  /// message
+  @JsonKey(name: BaseResponse.messageKey_)
+  final String message;
+
+  /// code
+  @JsonKey(name: BaseResponse.codeKey_)
+  final int code;
+
   static const String dataKey_ = 'data';
 
   static const String messageKey_ = 'message';
 
   static const String codeKey_ = 'code';
+
+  Map<String, dynamic> toJson(Object? Function(T value) toJsonT) =>
+      _$BaseResponseToJson<T>(this, toJsonT);
 }

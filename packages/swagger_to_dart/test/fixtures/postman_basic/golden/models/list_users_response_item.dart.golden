@@ -20,22 +20,24 @@ part 'list_users_response_item.freezed.dart';
 part 'list_users_response_item.g.dart';
 
 @freezed
-abstract class ListUsersResponseItem with _$ListUsersResponseItem {
-  const ListUsersResponseItem._();
-
-  @jsonSerializable
-  const factory ListUsersResponseItem({
-    /// id
-    @JsonKey(name: ListUsersResponseItem.idKey_) int? id,
-
-    /// name
-    @JsonKey(name: ListUsersResponseItem.nameKey_) String? name,
-  }) = _ListUsersResponseItem;
+@jsonSerializable
+class ListUsersResponseItem with _$ListUsersResponseItem {
+  const ListUsersResponseItem({this.id, this.name});
 
   factory ListUsersResponseItem.fromJson(Map<String, dynamic> json) =>
       _$ListUsersResponseItemFromJson(json);
 
+  /// id
+  @JsonKey(name: ListUsersResponseItem.idKey_)
+  final int? id;
+
+  /// name
+  @JsonKey(name: ListUsersResponseItem.nameKey_)
+  final String? name;
+
   static const String idKey_ = 'id';
 
   static const String nameKey_ = 'name';
+
+  Map<String, dynamic> toJson() => _$ListUsersResponseItemToJson(this);
 }

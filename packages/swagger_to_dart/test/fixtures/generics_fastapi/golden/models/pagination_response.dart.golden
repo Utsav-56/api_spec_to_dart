@@ -28,29 +28,32 @@ part 'pagination_response.freezed.dart';
 part 'pagination_response.g.dart';
 
 @Freezed(genericArgumentFactories: true)
-abstract class PaginationResponse<T> with _$PaginationResponse<T> {
-  const PaginationResponse._();
-
-  @JsonSerializable(
-    converters: jsonSerializableConverters,
-    genericArgumentFactories: true,
-    createFieldMap: true,
-    explicitToJson: true,
-  )
-  const factory PaginationResponse({
-    /// items
-    @JsonKey(name: PaginationResponse.itemsKey_) required List<T> items,
-
-    /// total
-    @JsonKey(name: PaginationResponse.totalKey_) required int total,
-  }) = _PaginationResponse<T>;
+@JsonSerializable(
+  converters: jsonSerializableConverters,
+  genericArgumentFactories: true,
+  createFieldMap: true,
+  explicitToJson: true,
+)
+class PaginationResponse<T> with _$PaginationResponse<T> {
+  const PaginationResponse({required this.items, required this.total});
 
   factory PaginationResponse.fromJson(
     Map<String, dynamic> json,
     T Function(Object? json) fromJsonT,
   ) => _$PaginationResponseFromJson<T>(json, fromJsonT);
 
+  /// items
+  @JsonKey(name: PaginationResponse.itemsKey_)
+  final List<T> items;
+
+  /// total
+  @JsonKey(name: PaginationResponse.totalKey_)
+  final int total;
+
   static const String itemsKey_ = 'items';
 
   static const String totalKey_ = 'total';
+
+  Map<String, dynamic> toJson(Object? Function(T value) toJsonT) =>
+      _$PaginationResponseToJson<T>(this, toJsonT);
 }

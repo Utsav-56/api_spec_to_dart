@@ -26,22 +26,24 @@ part 'create_person_body.freezed.dart';
 part 'create_person_body.g.dart';
 
 @freezed
-abstract class CreatePersonBody with _$CreatePersonBody {
-  const CreatePersonBody._();
-
-  @jsonSerializable
-  const factory CreatePersonBody({
-    /// kind
-    @JsonKey(name: CreatePersonBody.kindKey_) CreatePersonBodyKind? kind,
-
-    /// user
-    @JsonKey(name: CreatePersonBody.userKey_) Schema2? user,
-  }) = _CreatePersonBody;
+@jsonSerializable
+class CreatePersonBody with _$CreatePersonBody {
+  const CreatePersonBody({this.kind, this.user});
 
   factory CreatePersonBody.fromJson(Map<String, dynamic> json) =>
       _$CreatePersonBodyFromJson(json);
 
+  /// kind
+  @JsonKey(name: CreatePersonBody.kindKey_)
+  final CreatePersonBodyKind? kind;
+
+  /// user
+  @JsonKey(name: CreatePersonBody.userKey_)
+  final Schema2? user;
+
   static const String kindKey_ = 'kind';
 
   static const String userKey_ = 'user';
+
+  Map<String, dynamic> toJson() => _$CreatePersonBodyToJson(this);
 }

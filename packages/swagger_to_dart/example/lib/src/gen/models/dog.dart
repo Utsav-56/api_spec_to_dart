@@ -35,26 +35,33 @@ part 'dog.freezed.dart';
 part 'dog.g.dart';
 
 @freezed
-abstract class Dog with _$Dog {
-  const Dog._();
-
-  @jsonSerializable
-  const factory Dog({
-    /// name
-    @JsonKey(name: Dog.nameKey_) required String name,
-
-    /// type
-    @Default('dog') @JsonKey(name: Dog.typeKey_) String type,
-
-    /// barkLoudness
-    @JsonKey(name: Dog.barkLoudnessKey_) required int barkLoudness,
-  }) = _Dog;
+@jsonSerializable
+class Dog with _$Dog {
+  const Dog({
+    required this.name,
+    this.type = 'dog',
+    required this.barkLoudness,
+  });
 
   factory Dog.fromJson(Map<String, dynamic> json) => _$DogFromJson(json);
+
+  /// name
+  @JsonKey(name: Dog.nameKey_)
+  final String name;
+
+  /// type
+  @JsonKey(name: Dog.typeKey_)
+  final String type;
+
+  /// barkLoudness
+  @JsonKey(name: Dog.barkLoudnessKey_)
+  final int barkLoudness;
 
   static const String nameKey_ = 'name';
 
   static const String typeKey_ = 'type';
 
   static const String barkLoudnessKey_ = 'bark_loudness';
+
+  Map<String, dynamic> toJson() => _$DogToJson(this);
 }

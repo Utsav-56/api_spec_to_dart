@@ -14,26 +14,6 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$PostmanVersionObjectValue {
-  /// major
-  @JsonKey(name: PostmanVersionObjectValue.majorKey_)
-  int get major;
-
-  /// minor
-  @JsonKey(name: PostmanVersionObjectValue.minorKey_)
-  int get minor;
-
-  /// patch
-  @JsonKey(name: PostmanVersionObjectValue.patchKey_)
-  int get patch;
-
-  /// identifier
-  @JsonKey(name: PostmanVersionObjectValue.identifierKey_)
-  String? get identifier;
-
-  /// meta
-  @JsonKey(name: PostmanVersionObjectValue.metaKey_)
-  dynamic get meta;
-
   /// Create a copy of PostmanVersionObjectValue
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -43,9 +23,6 @@ mixin _$PostmanVersionObjectValue {
         this as PostmanVersionObjectValue,
         _$identity,
       );
-
-  /// Serializes this PostmanVersionObjectValue to a JSON map.
-  Map<String, dynamic> toJson();
 
   @override
   bool operator ==(Object other) {
@@ -93,11 +70,11 @@ abstract mixin class $PostmanVersionObjectValueCopyWith<$Res> {
   ) = _$PostmanVersionObjectValueCopyWithImpl;
   @useResult
   $Res call({
-    @JsonKey(name: PostmanVersionObjectValue.majorKey_) int major,
-    @JsonKey(name: PostmanVersionObjectValue.minorKey_) int minor,
-    @JsonKey(name: PostmanVersionObjectValue.patchKey_) int patch,
-    @JsonKey(name: PostmanVersionObjectValue.identifierKey_) String? identifier,
-    @JsonKey(name: PostmanVersionObjectValue.metaKey_) dynamic meta,
+    int major,
+    int minor,
+    int patch,
+    String? identifier,
+    dynamic meta,
   });
 }
 
@@ -162,14 +139,9 @@ extension PostmanVersionObjectValuePatterns on PostmanVersionObjectValue {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>(
-    TResult Function(_PostmanVersionObjectValue value)? $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanVersionObjectValue() when $default != null:
-        return $default(_that);
       case _:
         return orElse();
     }
@@ -189,13 +161,9 @@ extension PostmanVersionObjectValuePatterns on PostmanVersionObjectValue {
   /// ```
 
   @optionalTypeArgs
-  TResult map<TResult extends Object?>(
-    TResult Function(_PostmanVersionObjectValue value) $default,
-  ) {
+  TResult map<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanVersionObjectValue():
-        return $default(_that);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -214,13 +182,9 @@ extension PostmanVersionObjectValuePatterns on PostmanVersionObjectValue {
   /// ```
 
   @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>(
-    TResult? Function(_PostmanVersionObjectValue value)? $default,
-  ) {
+  TResult? mapOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanVersionObjectValue() when $default != null:
-        return $default(_that);
       case _:
         return null;
     }
@@ -239,28 +203,9 @@ extension PostmanVersionObjectValuePatterns on PostmanVersionObjectValue {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanVersionObjectValue.majorKey_) int major,
-      @JsonKey(name: PostmanVersionObjectValue.minorKey_) int minor,
-      @JsonKey(name: PostmanVersionObjectValue.patchKey_) int patch,
-      @JsonKey(name: PostmanVersionObjectValue.identifierKey_)
-      String? identifier,
-      @JsonKey(name: PostmanVersionObjectValue.metaKey_) dynamic meta,
-    )?
-    $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanVersionObjectValue() when $default != null:
-        return $default(
-          _that.major,
-          _that.minor,
-          _that.patch,
-          _that.identifier,
-          _that.meta,
-        );
       case _:
         return orElse();
     }
@@ -280,27 +225,9 @@ extension PostmanVersionObjectValuePatterns on PostmanVersionObjectValue {
   /// ```
 
   @optionalTypeArgs
-  TResult when<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanVersionObjectValue.majorKey_) int major,
-      @JsonKey(name: PostmanVersionObjectValue.minorKey_) int minor,
-      @JsonKey(name: PostmanVersionObjectValue.patchKey_) int patch,
-      @JsonKey(name: PostmanVersionObjectValue.identifierKey_)
-      String? identifier,
-      @JsonKey(name: PostmanVersionObjectValue.metaKey_) dynamic meta,
-    )
-    $default,
-  ) {
+  TResult when<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanVersionObjectValue():
-        return $default(
-          _that.major,
-          _that.minor,
-          _that.patch,
-          _that.identifier,
-          _that.meta,
-        );
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -319,181 +246,11 @@ extension PostmanVersionObjectValuePatterns on PostmanVersionObjectValue {
   /// ```
 
   @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-      @JsonKey(name: PostmanVersionObjectValue.majorKey_) int major,
-      @JsonKey(name: PostmanVersionObjectValue.minorKey_) int minor,
-      @JsonKey(name: PostmanVersionObjectValue.patchKey_) int patch,
-      @JsonKey(name: PostmanVersionObjectValue.identifierKey_)
-      String? identifier,
-      @JsonKey(name: PostmanVersionObjectValue.metaKey_) dynamic meta,
-    )?
-    $default,
-  ) {
+  TResult? whenOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanVersionObjectValue() when $default != null:
-        return $default(
-          _that.major,
-          _that.minor,
-          _that.patch,
-          _that.identifier,
-          _that.meta,
-        );
       case _:
         return null;
     }
-  }
-}
-
-/// @nodoc
-
-@jsonSerializable
-class _PostmanVersionObjectValue extends PostmanVersionObjectValue {
-  const _PostmanVersionObjectValue({
-    @JsonKey(name: PostmanVersionObjectValue.majorKey_) required this.major,
-    @JsonKey(name: PostmanVersionObjectValue.minorKey_) required this.minor,
-    @JsonKey(name: PostmanVersionObjectValue.patchKey_) required this.patch,
-    @JsonKey(name: PostmanVersionObjectValue.identifierKey_) this.identifier,
-    @JsonKey(name: PostmanVersionObjectValue.metaKey_) this.meta,
-  }) : super._();
-  factory _PostmanVersionObjectValue.fromJson(Map<String, dynamic> json) =>
-      _$PostmanVersionObjectValueFromJson(json);
-
-  /// major
-  @override
-  @JsonKey(name: PostmanVersionObjectValue.majorKey_)
-  final int major;
-
-  /// minor
-  @override
-  @JsonKey(name: PostmanVersionObjectValue.minorKey_)
-  final int minor;
-
-  /// patch
-  @override
-  @JsonKey(name: PostmanVersionObjectValue.patchKey_)
-  final int patch;
-
-  /// identifier
-  @override
-  @JsonKey(name: PostmanVersionObjectValue.identifierKey_)
-  final String? identifier;
-
-  /// meta
-  @override
-  @JsonKey(name: PostmanVersionObjectValue.metaKey_)
-  final dynamic meta;
-
-  /// Create a copy of PostmanVersionObjectValue
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  _$PostmanVersionObjectValueCopyWith<_PostmanVersionObjectValue>
-  get copyWith =>
-      __$PostmanVersionObjectValueCopyWithImpl<_PostmanVersionObjectValue>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$PostmanVersionObjectValueToJson(this);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _PostmanVersionObjectValue &&
-            (identical(other.major, major) || other.major == major) &&
-            (identical(other.minor, minor) || other.minor == minor) &&
-            (identical(other.patch, patch) || other.patch == patch) &&
-            (identical(other.identifier, identifier) ||
-                other.identifier == identifier) &&
-            const DeepCollectionEquality().equals(other.meta, meta));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode {
-    return Object.hash(
-      runtimeType,
-      major,
-      minor,
-      patch,
-      identifier,
-      const DeepCollectionEquality().hash(meta),
-    );
-  }
-
-  @override
-  String toString() {
-    return 'PostmanVersionObjectValue(major: $major, minor: $minor, patch: $patch, identifier: $identifier, meta: $meta)';
-  }
-}
-
-/// @nodoc
-abstract mixin class _$PostmanVersionObjectValueCopyWith<$Res>
-    implements $PostmanVersionObjectValueCopyWith<$Res> {
-  factory _$PostmanVersionObjectValueCopyWith(
-    _PostmanVersionObjectValue value,
-    $Res Function(_PostmanVersionObjectValue) _then,
-  ) = __$PostmanVersionObjectValueCopyWithImpl;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: PostmanVersionObjectValue.majorKey_) int major,
-    @JsonKey(name: PostmanVersionObjectValue.minorKey_) int minor,
-    @JsonKey(name: PostmanVersionObjectValue.patchKey_) int patch,
-    @JsonKey(name: PostmanVersionObjectValue.identifierKey_) String? identifier,
-    @JsonKey(name: PostmanVersionObjectValue.metaKey_) dynamic meta,
-  });
-}
-
-/// @nodoc
-class __$PostmanVersionObjectValueCopyWithImpl<$Res>
-    implements _$PostmanVersionObjectValueCopyWith<$Res> {
-  __$PostmanVersionObjectValueCopyWithImpl(this._self, this._then);
-
-  final _PostmanVersionObjectValue _self;
-  final $Res Function(_PostmanVersionObjectValue) _then;
-
-  /// Create a copy of PostmanVersionObjectValue
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $Res call({
-    Object? major = null,
-    Object? minor = null,
-    Object? patch = null,
-    Object? identifier = freezed,
-    Object? meta = freezed,
-  }) {
-    return _then(
-      _PostmanVersionObjectValue(
-        major: null == major
-            ? _self.major
-            : major // ignore: cast_nullable_to_non_nullable
-                  as int,
-        minor: null == minor
-            ? _self.minor
-            : minor // ignore: cast_nullable_to_non_nullable
-                  as int,
-        patch: null == patch
-            ? _self.patch
-            : patch // ignore: cast_nullable_to_non_nullable
-                  as int,
-        identifier: freezed == identifier
-            ? _self.identifier
-            : identifier // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        meta: freezed == meta
-            ? _self.meta
-            : meta // ignore: cast_nullable_to_non_nullable
-                  as dynamic,
-      ),
-    );
   }
 }

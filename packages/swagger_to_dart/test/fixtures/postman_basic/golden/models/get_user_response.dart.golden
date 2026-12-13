@@ -32,26 +32,28 @@ part 'get_user_response.freezed.dart';
 part 'get_user_response.g.dart';
 
 @freezed
-abstract class GetUserResponse with _$GetUserResponse {
-  const GetUserResponse._();
-
-  @jsonSerializable
-  const factory GetUserResponse({
-    /// id
-    @JsonKey(name: GetUserResponse.idKey_) int? id,
-
-    /// name
-    @JsonKey(name: GetUserResponse.nameKey_) String? name,
-
-    /// createdAt
-    @JsonKey(name: GetUserResponse.createdAtKey_) DateTime? createdAt,
-
-    /// address
-    @JsonKey(name: GetUserResponse.addressKey_) GetUserResponseAddress? address,
-  }) = _GetUserResponse;
+@jsonSerializable
+class GetUserResponse with _$GetUserResponse {
+  const GetUserResponse({this.id, this.name, this.createdAt, this.address});
 
   factory GetUserResponse.fromJson(Map<String, dynamic> json) =>
       _$GetUserResponseFromJson(json);
+
+  /// id
+  @JsonKey(name: GetUserResponse.idKey_)
+  final int? id;
+
+  /// name
+  @JsonKey(name: GetUserResponse.nameKey_)
+  final String? name;
+
+  /// createdAt
+  @JsonKey(name: GetUserResponse.createdAtKey_)
+  final DateTime? createdAt;
+
+  /// address
+  @JsonKey(name: GetUserResponse.addressKey_)
+  final GetUserResponseAddress? address;
 
   static const String idKey_ = 'id';
 
@@ -60,4 +62,6 @@ abstract class GetUserResponse with _$GetUserResponse {
   static const String createdAtKey_ = 'createdAt';
 
   static const String addressKey_ = 'address';
+
+  Map<String, dynamic> toJson() => _$GetUserResponseToJson(this);
 }

@@ -22,18 +22,18 @@ part 'http_validation_error.freezed.dart';
 part 'http_validation_error.g.dart';
 
 @freezed
-abstract class HttpValidationError with _$HttpValidationError {
-  const HttpValidationError._();
-
-  @jsonSerializable
-  const factory HttpValidationError({
-    /// detail
-    @JsonKey(name: HttpValidationError.detailKey_)
-    List<ValidationError>? detail,
-  }) = _HttpValidationError;
+@jsonSerializable
+class HttpValidationError with _$HttpValidationError {
+  const HttpValidationError({this.detail});
 
   factory HttpValidationError.fromJson(Map<String, dynamic> json) =>
       _$HttpValidationErrorFromJson(json);
 
+  /// detail
+  @JsonKey(name: HttpValidationError.detailKey_)
+  final List<ValidationError>? detail;
+
   static const String detailKey_ = 'detail';
+
+  Map<String, dynamic> toJson() => _$HttpValidationErrorToJson(this);
 }

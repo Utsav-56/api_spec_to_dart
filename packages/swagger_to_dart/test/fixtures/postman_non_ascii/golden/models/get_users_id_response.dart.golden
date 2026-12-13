@@ -34,27 +34,28 @@ part 'get_users_id_response.freezed.dart';
 part 'get_users_id_response.g.dart';
 
 @freezed
-abstract class GetUsersIdResponse with _$GetUsersIdResponse {
-  const GetUsersIdResponse._();
-
-  @jsonSerializable
-  const factory GetUsersIdResponse({
-    /// empty
-    @JsonKey(name: GetUsersIdResponse.emptyKey_) String? empty,
-
-    /// empty2
-    @JsonKey(name: GetUsersIdResponse.empty2Key_) String? empty2,
-
-    /// empty3
-    @JsonKey(name: GetUsersIdResponse.empty3Key_) bool? empty3,
-
-    /// empty4
-    @JsonKey(name: GetUsersIdResponse.empty4Key_)
-    GetUsersIdResponseEmpty4? empty4,
-  }) = _GetUsersIdResponse;
+@jsonSerializable
+class GetUsersIdResponse with _$GetUsersIdResponse {
+  const GetUsersIdResponse({this.empty, this.empty2, this.empty3, this.empty4});
 
   factory GetUsersIdResponse.fromJson(Map<String, dynamic> json) =>
       _$GetUsersIdResponseFromJson(json);
+
+  /// empty
+  @JsonKey(name: GetUsersIdResponse.emptyKey_)
+  final String? empty;
+
+  /// empty2
+  @JsonKey(name: GetUsersIdResponse.empty2Key_)
+  final String? empty2;
+
+  /// empty3
+  @JsonKey(name: GetUsersIdResponse.empty3Key_)
+  final bool? empty3;
+
+  /// empty4
+  @JsonKey(name: GetUsersIdResponse.empty4Key_)
+  final GetUsersIdResponseEmpty4? empty4;
 
   static const String emptyKey_ = 'الاسم';
 
@@ -63,4 +64,6 @@ abstract class GetUsersIdResponse with _$GetUsersIdResponse {
   static const String empty3Key_ = '🚀';
 
   static const String empty4Key_ = 'العنوان';
+
+  Map<String, dynamic> toJson() => _$GetUsersIdResponseToJson(this);
 }

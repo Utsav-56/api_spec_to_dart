@@ -61,32 +61,43 @@ part 'get_item_response.freezed.dart';
 part 'get_item_response.g.dart';
 
 @freezed
-abstract class GetItemResponse with _$GetItemResponse {
-  const GetItemResponse._();
-
-  @jsonSerializable
-  const factory GetItemResponse({
-    /// id
-    @JsonKey(name: GetItemResponse.idKey_) dynamic id,
-
-    /// name
-    @JsonKey(name: GetItemResponse.nameKey_) String? name,
-
-    /// price
-    @JsonKey(name: GetItemResponse.priceKey_) double? price,
-
-    /// tags
-    @JsonKey(name: GetItemResponse.tagsKey_) List<String>? tags,
-
-    /// owner
-    @JsonKey(name: GetItemResponse.ownerKey_) GetItemResponseOwner? owner,
-
-    /// updatedAt
-    @JsonKey(name: GetItemResponse.updatedAtKey_) DateTime? updatedAt,
-  }) = _GetItemResponse;
+@jsonSerializable
+class GetItemResponse with _$GetItemResponse {
+  const GetItemResponse({
+    this.id,
+    this.name,
+    this.price,
+    this.tags,
+    this.owner,
+    this.updatedAt,
+  });
 
   factory GetItemResponse.fromJson(Map<String, dynamic> json) =>
       _$GetItemResponseFromJson(json);
+
+  /// id
+  @JsonKey(name: GetItemResponse.idKey_)
+  final dynamic id;
+
+  /// name
+  @JsonKey(name: GetItemResponse.nameKey_)
+  final String? name;
+
+  /// price
+  @JsonKey(name: GetItemResponse.priceKey_)
+  final double? price;
+
+  /// tags
+  @JsonKey(name: GetItemResponse.tagsKey_)
+  final List<String>? tags;
+
+  /// owner
+  @JsonKey(name: GetItemResponse.ownerKey_)
+  final GetItemResponseOwner? owner;
+
+  /// updatedAt
+  @JsonKey(name: GetItemResponse.updatedAtKey_)
+  final DateTime? updatedAt;
 
   static const String idKey_ = 'id';
 
@@ -99,4 +110,6 @@ abstract class GetItemResponse with _$GetItemResponse {
   static const String ownerKey_ = 'owner';
 
   static const String updatedAtKey_ = 'updatedAt';
+
+  Map<String, dynamic> toJson() => _$GetItemResponseToJson(this);
 }

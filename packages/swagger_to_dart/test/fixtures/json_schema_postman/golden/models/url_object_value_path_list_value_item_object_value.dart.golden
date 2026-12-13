@@ -20,26 +20,27 @@ part 'url_object_value_path_list_value_item_object_value.freezed.dart';
 part 'url_object_value_path_list_value_item_object_value.g.dart';
 
 @freezed
-abstract class UrlObjectValuePathListValueItemObjectValue
+@jsonSerializable
+class UrlObjectValuePathListValueItemObjectValue
     with _$UrlObjectValuePathListValueItemObjectValue {
-  const UrlObjectValuePathListValueItemObjectValue._();
-
-  @jsonSerializable
-  const factory UrlObjectValuePathListValueItemObjectValue({
-    /// type
-    @JsonKey(name: UrlObjectValuePathListValueItemObjectValue.typeKey_)
-    String? type,
-
-    /// value
-    @JsonKey(name: UrlObjectValuePathListValueItemObjectValue.valueKey_)
-    String? value,
-  }) = _UrlObjectValuePathListValueItemObjectValue;
+  const UrlObjectValuePathListValueItemObjectValue({this.type, this.value});
 
   factory UrlObjectValuePathListValueItemObjectValue.fromJson(
     Map<String, dynamic> json,
   ) => _$UrlObjectValuePathListValueItemObjectValueFromJson(json);
 
+  /// type
+  @JsonKey(name: UrlObjectValuePathListValueItemObjectValue.typeKey_)
+  final String? type;
+
+  /// value
+  @JsonKey(name: UrlObjectValuePathListValueItemObjectValue.valueKey_)
+  final String? value;
+
   static const String typeKey_ = 'type';
 
   static const String valueKey_ = 'value';
+
+  Map<String, dynamic> toJson() =>
+      _$UrlObjectValuePathListValueItemObjectValueToJson(this);
 }

@@ -45,36 +45,45 @@ part 'pagination_response.freezed.dart';
 part 'pagination_response.g.dart';
 
 @Freezed(genericArgumentFactories: true)
-abstract class PaginationResponse<T> with _$PaginationResponse<T> {
-  const PaginationResponse._();
-
-  @JsonSerializable(
-    converters: jsonSerializableConverters,
-    genericArgumentFactories: true,
-    createFieldMap: true,
-    explicitToJson: true,
-  )
-  const factory PaginationResponse({
-    /// items
-    @JsonKey(name: PaginationResponse.itemsKey_) required List<T> items,
-
-    /// total
-    @JsonKey(name: PaginationResponse.totalKey_) required int total,
-
-    /// page
-    @JsonKey(name: PaginationResponse.pageKey_) required int page,
-
-    /// perPage
-    @JsonKey(name: PaginationResponse.perPageKey_) required int perPage,
-
-    /// totalPages
-    @JsonKey(name: PaginationResponse.totalPagesKey_) required int totalPages,
-  }) = _PaginationResponse<T>;
+@JsonSerializable(
+  converters: jsonSerializableConverters,
+  genericArgumentFactories: true,
+  createFieldMap: true,
+  explicitToJson: true,
+)
+class PaginationResponse<T> with _$PaginationResponse<T> {
+  const PaginationResponse({
+    required this.items,
+    required this.total,
+    required this.page,
+    required this.perPage,
+    required this.totalPages,
+  });
 
   factory PaginationResponse.fromJson(
     Map<String, dynamic> json,
     T Function(Object? json) fromJsonT,
   ) => _$PaginationResponseFromJson<T>(json, fromJsonT);
+
+  /// items
+  @JsonKey(name: PaginationResponse.itemsKey_)
+  final List<T> items;
+
+  /// total
+  @JsonKey(name: PaginationResponse.totalKey_)
+  final int total;
+
+  /// page
+  @JsonKey(name: PaginationResponse.pageKey_)
+  final int page;
+
+  /// perPage
+  @JsonKey(name: PaginationResponse.perPageKey_)
+  final int perPage;
+
+  /// totalPages
+  @JsonKey(name: PaginationResponse.totalPagesKey_)
+  final int totalPages;
 
   static const String itemsKey_ = 'items';
 
@@ -85,4 +94,7 @@ abstract class PaginationResponse<T> with _$PaginationResponse<T> {
   static const String perPageKey_ = 'per_page';
 
   static const String totalPagesKey_ = 'total_pages';
+
+  Map<String, dynamic> toJson(Object? Function(T value) toJsonT) =>
+      _$PaginationResponseToJson<T>(this, toJsonT);
 }

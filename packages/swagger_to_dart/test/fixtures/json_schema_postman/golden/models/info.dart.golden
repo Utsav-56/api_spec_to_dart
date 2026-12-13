@@ -38,28 +38,37 @@ part 'info.freezed.dart';
 part 'info.g.dart';
 
 @freezed
-abstract class Info with _$Info {
-  const Info._();
-
-  @jsonSerializable
-  const factory Info({
-    /// name
-    @JsonKey(name: Info.nameKey_) required String name,
-
-    /// postmanId
-    @JsonKey(name: Info.postmanIdKey_) String? postmanId,
-
-    /// description
-    @JsonKey(name: Info.descriptionKey_) Description? description,
-
-    /// version
-    @JsonKey(name: Info.versionKey_) Version? version,
-
-    /// schema
-    @JsonKey(name: Info.schemaKey_) required String schema,
-  }) = _Info;
+@jsonSerializable
+class Info with _$Info {
+  const Info({
+    required this.name,
+    this.postmanId,
+    this.description,
+    this.version,
+    required this.schema,
+  });
 
   factory Info.fromJson(Map<String, dynamic> json) => _$InfoFromJson(json);
+
+  /// name
+  @JsonKey(name: Info.nameKey_)
+  final String name;
+
+  /// postmanId
+  @JsonKey(name: Info.postmanIdKey_)
+  final String? postmanId;
+
+  /// description
+  @JsonKey(name: Info.descriptionKey_)
+  final Description? description;
+
+  /// version
+  @JsonKey(name: Info.versionKey_)
+  final Version? version;
+
+  /// schema
+  @JsonKey(name: Info.schemaKey_)
+  final String schema;
 
   static const String nameKey_ = 'name';
 
@@ -70,4 +79,6 @@ abstract class Info with _$Info {
   static const String versionKey_ = 'version';
 
   static const String schemaKey_ = 'schema';
+
+  Map<String, dynamic> toJson() => _$InfoToJson(this);
 }

@@ -17,17 +17,18 @@ part 'response_response_data.freezed.dart';
 part 'response_response_data.g.dart';
 
 @freezed
-abstract class ResponseResponseData with _$ResponseResponseData {
-  const ResponseResponseData._();
-
-  @jsonSerializable
-  const factory ResponseResponseData({
-    /// ok
-    @JsonKey(name: ResponseResponseData.okKey_) bool? ok,
-  }) = _ResponseResponseData;
+@jsonSerializable
+class ResponseResponseData with _$ResponseResponseData {
+  const ResponseResponseData({this.ok});
 
   factory ResponseResponseData.fromJson(Map<String, dynamic> json) =>
       _$ResponseResponseDataFromJson(json);
 
+  /// ok
+  @JsonKey(name: ResponseResponseData.okKey_)
+  final bool? ok;
+
   static const String okKey_ = 'ok';
+
+  Map<String, dynamic> toJson() => _$ResponseResponseDataToJson(this);
 }

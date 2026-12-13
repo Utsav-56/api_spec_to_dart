@@ -17,17 +17,18 @@ part 'get_user_response_scores_value.freezed.dart';
 part 'get_user_response_scores_value.g.dart';
 
 @freezed
-abstract class GetUserResponseScoresValue with _$GetUserResponseScoresValue {
-  const GetUserResponseScoresValue._();
-
-  @jsonSerializable
-  const factory GetUserResponseScoresValue({
-    /// value
-    @JsonKey(name: GetUserResponseScoresValue.valueKey_) double? value,
-  }) = _GetUserResponseScoresValue;
+@jsonSerializable
+class GetUserResponseScoresValue with _$GetUserResponseScoresValue {
+  const GetUserResponseScoresValue({this.value});
 
   factory GetUserResponseScoresValue.fromJson(Map<String, dynamic> json) =>
       _$GetUserResponseScoresValueFromJson(json);
 
+  /// value
+  @JsonKey(name: GetUserResponseScoresValue.valueKey_)
+  final double? value;
+
   static const String valueKey_ = 'value';
+
+  Map<String, dynamic> toJson() => _$GetUserResponseScoresValueToJson(this);
 }

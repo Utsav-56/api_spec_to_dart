@@ -20,22 +20,24 @@ part 'get_user_response_address_geo.freezed.dart';
 part 'get_user_response_address_geo.g.dart';
 
 @freezed
-abstract class GetUserResponseAddressGeo with _$GetUserResponseAddressGeo {
-  const GetUserResponseAddressGeo._();
-
-  @jsonSerializable
-  const factory GetUserResponseAddressGeo({
-    /// lat
-    @JsonKey(name: GetUserResponseAddressGeo.latKey_) double? lat,
-
-    /// lng
-    @JsonKey(name: GetUserResponseAddressGeo.lngKey_) double? lng,
-  }) = _GetUserResponseAddressGeo;
+@jsonSerializable
+class GetUserResponseAddressGeo with _$GetUserResponseAddressGeo {
+  const GetUserResponseAddressGeo({this.lat, this.lng});
 
   factory GetUserResponseAddressGeo.fromJson(Map<String, dynamic> json) =>
       _$GetUserResponseAddressGeoFromJson(json);
 
+  /// lat
+  @JsonKey(name: GetUserResponseAddressGeo.latKey_)
+  final double? lat;
+
+  /// lng
+  @JsonKey(name: GetUserResponseAddressGeo.lngKey_)
+  final double? lng;
+
   static const String latKey_ = 'lat';
 
   static const String lngKey_ = 'lng';
+
+  Map<String, dynamic> toJson() => _$GetUserResponseAddressGeoToJson(this);
 }

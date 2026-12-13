@@ -21,18 +21,19 @@ part 'basic_basic_string_query_parameters.freezed.dart';
 part 'basic_basic_string_query_parameters.g.dart';
 
 @freezed
-abstract class BasicBasicStringQueryParameters
-    with _$BasicBasicStringQueryParameters {
-  const BasicBasicStringQueryParameters._();
-
-  @jsonSerializable
-  const factory BasicBasicStringQueryParameters({
-    /// text
-    @JsonKey(name: BasicBasicStringQueryParameters.textKey_) String? text,
-  }) = _BasicBasicStringQueryParameters;
+@jsonSerializable
+class BasicBasicStringQueryParameters with _$BasicBasicStringQueryParameters {
+  const BasicBasicStringQueryParameters({this.text});
 
   factory BasicBasicStringQueryParameters.fromJson(Map<String, dynamic> json) =>
       _$BasicBasicStringQueryParametersFromJson(json);
 
+  /// text
+  @JsonKey(name: BasicBasicStringQueryParameters.textKey_)
+  final String? text;
+
   static const String textKey_ = 'text';
+
+  Map<String, dynamic> toJson() =>
+      _$BasicBasicStringQueryParametersToJson(this);
 }

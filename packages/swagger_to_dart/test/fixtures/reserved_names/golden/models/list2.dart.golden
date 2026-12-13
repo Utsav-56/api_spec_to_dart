@@ -20,16 +20,17 @@ part 'list2.freezed.dart';
 part 'list2.g.dart';
 
 @freezed
-abstract class List2 with _$List2 {
-  const List2._();
-
-  @jsonSerializable
-  const factory List2({
-    /// items
-    @JsonKey(name: List2.itemsKey_) List<String>? items,
-  }) = _List2;
+@jsonSerializable
+class List2 with _$List2 {
+  const List2({this.items});
 
   factory List2.fromJson(Map<String, dynamic> json) => _$List2FromJson(json);
 
+  /// items
+  @JsonKey(name: List2.itemsKey_)
+  final List<String>? items;
+
   static const String itemsKey_ = 'items';
+
+  Map<String, dynamic> toJson() => _$List2ToJson(this);
 }

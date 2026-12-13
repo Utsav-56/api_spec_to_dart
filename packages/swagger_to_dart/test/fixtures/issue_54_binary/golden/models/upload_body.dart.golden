@@ -24,22 +24,24 @@ part 'upload_body.freezed.dart';
 part 'upload_body.g.dart';
 
 @freezed
-abstract class UploadBody with _$UploadBody {
-  const UploadBody._();
-
-  @jsonSerializable
-  const factory UploadBody({
-    /// file
-    @JsonKey(name: UploadBody.fileKey_) required MultipartFile file,
-
-    /// note
-    @JsonKey(name: UploadBody.noteKey_) String? note,
-  }) = _UploadBody;
+@jsonSerializable
+class UploadBody with _$UploadBody {
+  const UploadBody({required this.file, this.note});
 
   factory UploadBody.fromJson(Map<String, dynamic> json) =>
       _$UploadBodyFromJson(json);
 
+  /// file
+  @JsonKey(name: UploadBody.fileKey_)
+  final MultipartFile file;
+
+  /// note
+  @JsonKey(name: UploadBody.noteKey_)
+  final String? note;
+
   static const String fileKey_ = 'file';
 
   static const String noteKey_ = 'note';
+
+  Map<String, dynamic> toJson() => _$UploadBodyToJson(this);
 }

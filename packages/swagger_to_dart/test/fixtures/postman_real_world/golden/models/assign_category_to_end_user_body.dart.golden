@@ -20,18 +20,18 @@ part 'assign_category_to_end_user_body.freezed.dart';
 part 'assign_category_to_end_user_body.g.dart';
 
 @freezed
-abstract class AssignCategoryToEndUserBody with _$AssignCategoryToEndUserBody {
-  const AssignCategoryToEndUserBody._();
-
-  @jsonSerializable
-  const factory AssignCategoryToEndUserBody({
-    /// categories
-    @JsonKey(name: AssignCategoryToEndUserBody.categoriesKey_)
-    List<int>? categories,
-  }) = _AssignCategoryToEndUserBody;
+@jsonSerializable
+class AssignCategoryToEndUserBody with _$AssignCategoryToEndUserBody {
+  const AssignCategoryToEndUserBody({this.categories});
 
   factory AssignCategoryToEndUserBody.fromJson(Map<String, dynamic> json) =>
       _$AssignCategoryToEndUserBodyFromJson(json);
 
+  /// categories
+  @JsonKey(name: AssignCategoryToEndUserBody.categoriesKey_)
+  final List<int>? categories;
+
   static const String categoriesKey_ = 'categories';
+
+  Map<String, dynamic> toJson() => _$AssignCategoryToEndUserBodyToJson(this);
 }

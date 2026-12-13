@@ -99,7 +99,10 @@ void main() {
     }).files;
     expect(
       files['models/get_user_response.dart'],
-      contains('abstract class GetUserResponse'),
+      allOf(
+        contains('class GetUserResponse with _\$GetUserResponse'),
+        isNot(contains('abstract class GetUserResponse')),
+      ),
     );
     expect(
       files['models/get_user_response.dart'],

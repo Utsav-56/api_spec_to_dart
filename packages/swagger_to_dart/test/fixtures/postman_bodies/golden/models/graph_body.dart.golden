@@ -25,22 +25,24 @@ part 'graph_body.freezed.dart';
 part 'graph_body.g.dart';
 
 @freezed
-abstract class GraphBody with _$GraphBody {
-  const GraphBody._();
-
-  @jsonSerializable
-  const factory GraphBody({
-    /// query
-    @JsonKey(name: GraphBody.queryKey_) String? query,
-
-    /// variables
-    @JsonKey(name: GraphBody.variablesKey_) GraphBodyVariables? variables,
-  }) = _GraphBody;
+@jsonSerializable
+class GraphBody with _$GraphBody {
+  const GraphBody({this.query, this.variables});
 
   factory GraphBody.fromJson(Map<String, dynamic> json) =>
       _$GraphBodyFromJson(json);
 
+  /// query
+  @JsonKey(name: GraphBody.queryKey_)
+  final String? query;
+
+  /// variables
+  @JsonKey(name: GraphBody.variablesKey_)
+  final GraphBodyVariables? variables;
+
   static const String queryKey_ = 'query';
 
   static const String variablesKey_ = 'variables';
+
+  Map<String, dynamic> toJson() => _$GraphBodyToJson(this);
 }

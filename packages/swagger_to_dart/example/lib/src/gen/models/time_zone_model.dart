@@ -623,17 +623,18 @@ part 'time_zone_model.freezed.dart';
 part 'time_zone_model.g.dart';
 
 @freezed
-abstract class TimeZoneModel with _$TimeZoneModel {
-  const TimeZoneModel._();
-
-  @jsonSerializable
-  const factory TimeZoneModel({
-    /// timezone
-    @JsonKey(name: TimeZoneModel.timezoneKey_) required Timezone timezone,
-  }) = _TimeZoneModel;
+@jsonSerializable
+class TimeZoneModel with _$TimeZoneModel {
+  const TimeZoneModel({required this.timezone});
 
   factory TimeZoneModel.fromJson(Map<String, dynamic> json) =>
       _$TimeZoneModelFromJson(json);
 
+  /// timezone
+  @JsonKey(name: TimeZoneModel.timezoneKey_)
+  final Timezone timezone;
+
   static const String timezoneKey_ = 'timezone';
+
+  Map<String, dynamic> toJson() => _$TimeZoneModelToJson(this);
 }

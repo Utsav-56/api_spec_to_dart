@@ -14,22 +14,6 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$PostmanHeader {
-  /// key
-  @JsonKey(name: PostmanHeader.keyKey_)
-  String get key;
-
-  /// value
-  @JsonKey(name: PostmanHeader.valueKey_)
-  String get value;
-
-  /// disabled
-  @JsonKey(name: PostmanHeader.disabledKey_)
-  bool get disabled;
-
-  /// description
-  @JsonKey(name: PostmanHeader.descriptionKey_)
-  PostmanDescription? get description;
-
   /// Create a copy of PostmanHeader
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -39,9 +23,6 @@ mixin _$PostmanHeader {
         this as PostmanHeader,
         _$identity,
       );
-
-  /// Serializes this PostmanHeader to a JSON map.
-  Map<String, dynamic> toJson();
 
   @override
   bool operator ==(Object other) {
@@ -86,10 +67,9 @@ abstract mixin class $PostmanHeaderCopyWith<$Res> {
   ) = _$PostmanHeaderCopyWithImpl;
   @useResult
   $Res call({
-    @JsonKey(name: PostmanHeader.keyKey_) String key,
-    @JsonKey(name: PostmanHeader.valueKey_) String value,
-    @JsonKey(name: PostmanHeader.disabledKey_) bool disabled,
-    @JsonKey(name: PostmanHeader.descriptionKey_)
+    String key,
+    String value,
+    bool disabled,
     PostmanDescription? description,
   });
 }
@@ -150,14 +130,9 @@ extension PostmanHeaderPatterns on PostmanHeader {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>(
-    TResult Function(_PostmanHeader value)? $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanHeader() when $default != null:
-        return $default(_that);
       case _:
         return orElse();
     }
@@ -177,13 +152,9 @@ extension PostmanHeaderPatterns on PostmanHeader {
   /// ```
 
   @optionalTypeArgs
-  TResult map<TResult extends Object?>(
-    TResult Function(_PostmanHeader value) $default,
-  ) {
+  TResult map<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanHeader():
-        return $default(_that);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -202,13 +173,9 @@ extension PostmanHeaderPatterns on PostmanHeader {
   /// ```
 
   @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>(
-    TResult? Function(_PostmanHeader value)? $default,
-  ) {
+  TResult? mapOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanHeader() when $default != null:
-        return $default(_that);
       case _:
         return null;
     }
@@ -227,26 +194,9 @@ extension PostmanHeaderPatterns on PostmanHeader {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanHeader.keyKey_) String key,
-      @JsonKey(name: PostmanHeader.valueKey_) String value,
-      @JsonKey(name: PostmanHeader.disabledKey_) bool disabled,
-      @JsonKey(name: PostmanHeader.descriptionKey_)
-      PostmanDescription? description,
-    )?
-    $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanHeader() when $default != null:
-        return $default(
-          _that.key,
-          _that.value,
-          _that.disabled,
-          _that.description,
-        );
       case _:
         return orElse();
     }
@@ -266,25 +216,9 @@ extension PostmanHeaderPatterns on PostmanHeader {
   /// ```
 
   @optionalTypeArgs
-  TResult when<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanHeader.keyKey_) String key,
-      @JsonKey(name: PostmanHeader.valueKey_) String value,
-      @JsonKey(name: PostmanHeader.disabledKey_) bool disabled,
-      @JsonKey(name: PostmanHeader.descriptionKey_)
-      PostmanDescription? description,
-    )
-    $default,
-  ) {
+  TResult when<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanHeader():
-        return $default(
-          _that.key,
-          _that.value,
-          _that.disabled,
-          _that.description,
-        );
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -303,157 +237,11 @@ extension PostmanHeaderPatterns on PostmanHeader {
   /// ```
 
   @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-      @JsonKey(name: PostmanHeader.keyKey_) String key,
-      @JsonKey(name: PostmanHeader.valueKey_) String value,
-      @JsonKey(name: PostmanHeader.disabledKey_) bool disabled,
-      @JsonKey(name: PostmanHeader.descriptionKey_)
-      PostmanDescription? description,
-    )?
-    $default,
-  ) {
+  TResult? whenOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanHeader() when $default != null:
-        return $default(
-          _that.key,
-          _that.value,
-          _that.disabled,
-          _that.description,
-        );
       case _:
         return null;
     }
-  }
-}
-
-/// @nodoc
-
-@jsonSerializable
-class _PostmanHeader extends PostmanHeader {
-  const _PostmanHeader({
-    @JsonKey(name: PostmanHeader.keyKey_) required this.key,
-    @JsonKey(name: PostmanHeader.valueKey_) required this.value,
-    @JsonKey(name: PostmanHeader.disabledKey_) this.disabled = false,
-    @JsonKey(name: PostmanHeader.descriptionKey_) this.description,
-  }) : super._();
-  factory _PostmanHeader.fromJson(Map<String, dynamic> json) =>
-      _$PostmanHeaderFromJson(json);
-
-  /// key
-  @override
-  @JsonKey(name: PostmanHeader.keyKey_)
-  final String key;
-
-  /// value
-  @override
-  @JsonKey(name: PostmanHeader.valueKey_)
-  final String value;
-
-  /// disabled
-  @override
-  @JsonKey(name: PostmanHeader.disabledKey_)
-  final bool disabled;
-
-  /// description
-  @override
-  @JsonKey(name: PostmanHeader.descriptionKey_)
-  final PostmanDescription? description;
-
-  /// Create a copy of PostmanHeader
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  _$PostmanHeaderCopyWith<_PostmanHeader> get copyWith =>
-      __$PostmanHeaderCopyWithImpl<_PostmanHeader>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$PostmanHeaderToJson(this);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _PostmanHeader &&
-            (identical(other.key, key) || other.key == key) &&
-            (identical(other.value, value) || other.value == value) &&
-            (identical(other.disabled, disabled) ||
-                other.disabled == disabled) &&
-            (identical(other.description, description) ||
-                other.description == description));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode {
-    return Object.hash(runtimeType, key, value, disabled, description);
-  }
-
-  @override
-  String toString() {
-    return 'PostmanHeader(key: $key, value: $value, disabled: $disabled, description: $description)';
-  }
-}
-
-/// @nodoc
-abstract mixin class _$PostmanHeaderCopyWith<$Res>
-    implements $PostmanHeaderCopyWith<$Res> {
-  factory _$PostmanHeaderCopyWith(
-    _PostmanHeader value,
-    $Res Function(_PostmanHeader) _then,
-  ) = __$PostmanHeaderCopyWithImpl;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: PostmanHeader.keyKey_) String key,
-    @JsonKey(name: PostmanHeader.valueKey_) String value,
-    @JsonKey(name: PostmanHeader.disabledKey_) bool disabled,
-    @JsonKey(name: PostmanHeader.descriptionKey_)
-    PostmanDescription? description,
-  });
-}
-
-/// @nodoc
-class __$PostmanHeaderCopyWithImpl<$Res>
-    implements _$PostmanHeaderCopyWith<$Res> {
-  __$PostmanHeaderCopyWithImpl(this._self, this._then);
-
-  final _PostmanHeader _self;
-  final $Res Function(_PostmanHeader) _then;
-
-  /// Create a copy of PostmanHeader
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $Res call({
-    Object? key = null,
-    Object? value = null,
-    Object? disabled = null,
-    Object? description = freezed,
-  }) {
-    return _then(
-      _PostmanHeader(
-        key: null == key
-            ? _self.key
-            : key // ignore: cast_nullable_to_non_nullable
-                  as String,
-        value: null == value
-            ? _self.value
-            : value // ignore: cast_nullable_to_non_nullable
-                  as String,
-        disabled: null == disabled
-            ? _self.disabled
-            : disabled // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        description: freezed == description
-            ? _self.description
-            : description // ignore: cast_nullable_to_non_nullable
-                  as PostmanDescription?,
-      ),
-    );
   }
 }

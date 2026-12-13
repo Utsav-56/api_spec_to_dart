@@ -40,30 +40,34 @@ part 'get_user_response_address.freezed.dart';
 part 'get_user_response_address.g.dart';
 
 @freezed
-abstract class GetUserResponseAddress with _$GetUserResponseAddress {
-  const GetUserResponseAddress._();
-
-  @jsonSerializable
-  const factory GetUserResponseAddress({
-    /// city
-    @JsonKey(name: GetUserResponseAddress.cityKey_) required String city,
-
-    /// kind
-    @Default(GetUserResponseAddressKind.home)
-    @JsonKey(name: GetUserResponseAddress.kindKey_)
-    GetUserResponseAddressKind kind,
-
-    /// geo
-    @JsonKey(name: GetUserResponseAddress.geoKey_)
-    GetUserResponseAddressGeo? geo,
-  }) = _GetUserResponseAddress;
+@jsonSerializable
+class GetUserResponseAddress with _$GetUserResponseAddress {
+  const GetUserResponseAddress({
+    required this.city,
+    this.kind = GetUserResponseAddressKind.home,
+    this.geo,
+  });
 
   factory GetUserResponseAddress.fromJson(Map<String, dynamic> json) =>
       _$GetUserResponseAddressFromJson(json);
+
+  /// city
+  @JsonKey(name: GetUserResponseAddress.cityKey_)
+  final String city;
+
+  /// kind
+  @JsonKey(name: GetUserResponseAddress.kindKey_)
+  final GetUserResponseAddressKind kind;
+
+  /// geo
+  @JsonKey(name: GetUserResponseAddress.geoKey_)
+  final GetUserResponseAddressGeo? geo;
 
   static const String cityKey_ = 'city';
 
   static const String kindKey_ = 'kind';
 
   static const String geoKey_ = 'geo';
+
+  Map<String, dynamic> toJson() => _$GetUserResponseAddressToJson(this);
 }

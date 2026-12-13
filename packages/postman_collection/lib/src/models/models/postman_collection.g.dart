@@ -6,8 +6,8 @@ part of 'postman_collection.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_PostmanCollection _$PostmanCollectionFromJson(Map<String, dynamic> json) =>
-    _PostmanCollection(
+PostmanCollection _$PostmanCollectionFromJson(Map<String, dynamic> json) =>
+    PostmanCollection(
       info: PostmanInfo.fromJson(json['info'] as Map<String, dynamic>),
       item: (json['item'] as List<dynamic>)
           .map((e) => PostmanItems.fromJson(e as Map<String, dynamic>))
@@ -25,7 +25,7 @@ _PostmanCollection _$PostmanCollectionFromJson(Map<String, dynamic> json) =>
           json['protocolProfileBehavior'] as Map<String, dynamic>?,
     );
 
-Map<String, dynamic> _$PostmanCollectionToJson(_PostmanCollection instance) =>
+Map<String, dynamic> _$PostmanCollectionToJson(PostmanCollection instance) =>
     <String, dynamic>{
       'info': instance.info.toJson(),
       'item': instance.item.map((e) => e.toJson()).toList(),

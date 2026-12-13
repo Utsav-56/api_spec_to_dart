@@ -20,22 +20,24 @@ part 'error_response2.freezed.dart';
 part 'error_response2.g.dart';
 
 @freezed
-abstract class ErrorResponse2 with _$ErrorResponse2 {
-  const ErrorResponse2._();
-
-  @jsonSerializable
-  const factory ErrorResponse2({
-    /// status
-    @JsonKey(name: ErrorResponse2.statusKey_) int? status,
-
-    /// body
-    @JsonKey(name: ErrorResponse2.bodyKey_) String? body,
-  }) = _ErrorResponse2;
+@jsonSerializable
+class ErrorResponse2 with _$ErrorResponse2 {
+  const ErrorResponse2({this.status, this.body});
 
   factory ErrorResponse2.fromJson(Map<String, dynamic> json) =>
       _$ErrorResponse2FromJson(json);
 
+  /// status
+  @JsonKey(name: ErrorResponse2.statusKey_)
+  final int? status;
+
+  /// body
+  @JsonKey(name: ErrorResponse2.bodyKey_)
+  final String? body;
+
   static const String statusKey_ = 'status';
 
   static const String bodyKey_ = 'body';
+
+  Map<String, dynamic> toJson() => _$ErrorResponse2ToJson(this);
 }

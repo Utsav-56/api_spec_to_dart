@@ -124,45 +124,58 @@ part 'get_user_response.freezed.dart';
 part 'get_user_response.g.dart';
 
 @freezed
-abstract class GetUserResponse with _$GetUserResponse {
-  const GetUserResponse._();
-
-  @jsonSerializable
-  const factory GetUserResponse({
-    /// name
-    @JsonKey(name: GetUserResponse.nameKey_) required String name,
-
-    /// address
-    @JsonKey(name: GetUserResponse.addressKey_)
-    required GetUserResponseAddress address,
-
-    /// roles
-    @JsonKey(name: GetUserResponse.rolesKey_)
-    List<GetUserResponseRolesItem>? roles,
-
-    /// scores
-    @JsonKey(name: GetUserResponse.scoresKey_)
-    Map<String, GetUserResponseScoresValue>? scores,
-
-    /// meta
-    @JsonKey(name: GetUserResponse.metaKey_) GetUserResponseMeta? meta,
-
-    /// extra
-    @JsonKey(name: GetUserResponse.extraKey_) Map<String, dynamic>? extra,
-
-    /// badge
-    @JsonKey(name: GetUserResponse.badgeKey_) GetUserResponseBadge? badge,
-
-    /// primary
-    @JsonKey(name: GetUserResponse.primaryKey_) Thing? primary,
-
-    /// secondary
-    @JsonKey(name: GetUserResponse.secondaryKey_)
-    GetUserResponseSecondary? secondary,
-  }) = _GetUserResponse;
+@jsonSerializable
+class GetUserResponse with _$GetUserResponse {
+  const GetUserResponse({
+    required this.name,
+    required this.address,
+    this.roles,
+    this.scores,
+    this.meta,
+    this.extra,
+    this.badge,
+    this.primary,
+    this.secondary,
+  });
 
   factory GetUserResponse.fromJson(Map<String, dynamic> json) =>
       _$GetUserResponseFromJson(json);
+
+  /// name
+  @JsonKey(name: GetUserResponse.nameKey_)
+  final String name;
+
+  /// address
+  @JsonKey(name: GetUserResponse.addressKey_)
+  final GetUserResponseAddress address;
+
+  /// roles
+  @JsonKey(name: GetUserResponse.rolesKey_)
+  final List<GetUserResponseRolesItem>? roles;
+
+  /// scores
+  @JsonKey(name: GetUserResponse.scoresKey_)
+  final Map<String, GetUserResponseScoresValue>? scores;
+
+  /// meta
+  @JsonKey(name: GetUserResponse.metaKey_)
+  final GetUserResponseMeta? meta;
+
+  /// extra
+  @JsonKey(name: GetUserResponse.extraKey_)
+  final Map<String, dynamic>? extra;
+
+  /// badge
+  @JsonKey(name: GetUserResponse.badgeKey_)
+  final GetUserResponseBadge? badge;
+
+  /// primary
+  @JsonKey(name: GetUserResponse.primaryKey_)
+  final Thing? primary;
+
+  /// secondary
+  @JsonKey(name: GetUserResponse.secondaryKey_)
+  final GetUserResponseSecondary? secondary;
 
   static const String nameKey_ = 'name';
 
@@ -181,4 +194,6 @@ abstract class GetUserResponse with _$GetUserResponse {
   static const String primaryKey_ = 'primary';
 
   static const String secondaryKey_ = 'secondary';
+
+  Map<String, dynamic> toJson() => _$GetUserResponseToJson(this);
 }

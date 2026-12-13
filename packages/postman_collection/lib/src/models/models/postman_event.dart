@@ -34,26 +34,33 @@ part 'postman_event.freezed.dart';
 part 'postman_event.g.dart';
 
 @freezed
-abstract class PostmanEvent with _$PostmanEvent {
-  const PostmanEvent._();
-
-  @jsonSerializable
-  const factory PostmanEvent({
-    /// id
-    @JsonKey(name: PostmanEvent.idKey_) String? id,
-
-    /// listen
-    @JsonKey(name: PostmanEvent.listenKey_) required String listen,
-
-    /// script
-    @JsonKey(name: PostmanEvent.scriptKey_) PostmanScript? script,
-
-    /// disabled
-    @Default(false) @JsonKey(name: PostmanEvent.disabledKey_) bool disabled,
-  }) = _PostmanEvent;
+@jsonSerializable
+class PostmanEvent with _$PostmanEvent {
+  const PostmanEvent({
+    this.id,
+    required this.listen,
+    this.script,
+    this.disabled = false,
+  });
 
   factory PostmanEvent.fromJson(Map<String, dynamic> json) =>
       _$PostmanEventFromJson(json);
+
+  /// id
+  @JsonKey(name: PostmanEvent.idKey_)
+  final String? id;
+
+  /// listen
+  @JsonKey(name: PostmanEvent.listenKey_)
+  final String listen;
+
+  /// script
+  @JsonKey(name: PostmanEvent.scriptKey_)
+  final PostmanScript? script;
+
+  /// disabled
+  @JsonKey(name: PostmanEvent.disabledKey_)
+  final bool disabled;
 
   static const String idKey_ = 'id';
 
@@ -62,4 +69,6 @@ abstract class PostmanEvent with _$PostmanEvent {
   static const String scriptKey_ = 'script';
 
   static const String disabledKey_ = 'disabled';
+
+  Map<String, dynamic> toJson() => _$PostmanEventToJson(this);
 }

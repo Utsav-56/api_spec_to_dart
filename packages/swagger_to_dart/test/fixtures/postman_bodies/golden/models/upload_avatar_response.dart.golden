@@ -20,22 +20,24 @@ part 'upload_avatar_response.freezed.dart';
 part 'upload_avatar_response.g.dart';
 
 @freezed
-abstract class UploadAvatarResponse with _$UploadAvatarResponse {
-  const UploadAvatarResponse._();
-
-  @jsonSerializable
-  const factory UploadAvatarResponse({
-    /// url
-    @JsonKey(name: UploadAvatarResponse.urlKey_) String? url,
-
-    /// size
-    @JsonKey(name: UploadAvatarResponse.sizeKey_) int? size,
-  }) = _UploadAvatarResponse;
+@jsonSerializable
+class UploadAvatarResponse with _$UploadAvatarResponse {
+  const UploadAvatarResponse({this.url, this.size});
 
   factory UploadAvatarResponse.fromJson(Map<String, dynamic> json) =>
       _$UploadAvatarResponseFromJson(json);
 
+  /// url
+  @JsonKey(name: UploadAvatarResponse.urlKey_)
+  final String? url;
+
+  /// size
+  @JsonKey(name: UploadAvatarResponse.sizeKey_)
+  final int? size;
+
   static const String urlKey_ = 'url';
 
   static const String sizeKey_ = 'size';
+
+  Map<String, dynamic> toJson() => _$UploadAvatarResponseToJson(this);
 }

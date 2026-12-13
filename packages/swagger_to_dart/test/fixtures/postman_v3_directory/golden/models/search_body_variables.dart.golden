@@ -17,17 +17,18 @@ part 'search_body_variables.freezed.dart';
 part 'search_body_variables.g.dart';
 
 @freezed
-abstract class SearchBodyVariables with _$SearchBodyVariables {
-  const SearchBodyVariables._();
-
-  @jsonSerializable
-  const factory SearchBodyVariables({
-    /// q
-    @JsonKey(name: SearchBodyVariables.qKey_) String? q,
-  }) = _SearchBodyVariables;
+@jsonSerializable
+class SearchBodyVariables with _$SearchBodyVariables {
+  const SearchBodyVariables({this.q});
 
   factory SearchBodyVariables.fromJson(Map<String, dynamic> json) =>
       _$SearchBodyVariablesFromJson(json);
 
+  /// q
+  @JsonKey(name: SearchBodyVariables.qKey_)
+  final String? q;
+
   static const String qKey_ = 'q';
+
+  Map<String, dynamic> toJson() => _$SearchBodyVariablesToJson(this);
 }

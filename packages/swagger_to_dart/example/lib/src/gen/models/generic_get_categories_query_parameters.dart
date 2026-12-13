@@ -25,28 +25,27 @@ part 'generic_get_categories_query_parameters.freezed.dart';
 part 'generic_get_categories_query_parameters.g.dart';
 
 @freezed
-abstract class GenericGetCategoriesQueryParameters
+@jsonSerializable
+class GenericGetCategoriesQueryParameters
     with _$GenericGetCategoriesQueryParameters {
-  const GenericGetCategoriesQueryParameters._();
-
-  @jsonSerializable
-  const factory GenericGetCategoriesQueryParameters({
-    /// page
-    @Default(1)
-    @JsonKey(name: GenericGetCategoriesQueryParameters.pageKey_)
-    int page,
-
-    /// perPage
-    @Default(10)
-    @JsonKey(name: GenericGetCategoriesQueryParameters.perPageKey_)
-    int perPage,
-  }) = _GenericGetCategoriesQueryParameters;
+  const GenericGetCategoriesQueryParameters({this.page = 1, this.perPage = 10});
 
   factory GenericGetCategoriesQueryParameters.fromJson(
     Map<String, dynamic> json,
   ) => _$GenericGetCategoriesQueryParametersFromJson(json);
 
+  /// page
+  @JsonKey(name: GenericGetCategoriesQueryParameters.pageKey_)
+  final int page;
+
+  /// perPage
+  @JsonKey(name: GenericGetCategoriesQueryParameters.perPageKey_)
+  final int perPage;
+
   static const String pageKey_ = 'page';
 
   static const String perPageKey_ = 'per_page';
+
+  Map<String, dynamic> toJson() =>
+      _$GenericGetCategoriesQueryParametersToJson(this);
 }

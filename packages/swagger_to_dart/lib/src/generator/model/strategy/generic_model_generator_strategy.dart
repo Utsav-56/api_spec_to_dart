@@ -57,6 +57,7 @@ class GenericModelGeneratorStrategy
     final overrideTypes = <String, String>{};
     final genericTypeParams = <String>[];
     final fromJsonParams = <Parameter>[];
+    final toJsonParams = <Parameter>[];
 
     for (var i = 0; i < genericArguments.length; i++) {
       final genericType = i == 0 ? 'T' : 'T${i + 1}';
@@ -73,6 +74,14 @@ class GenericModelGeneratorStrategy
             ..type = refer('$genericType Function(Object? json)'),
         ),
       );
+
+      toJsonParams.add(
+        Parameter(
+          (b) => b
+            ..name = 'toJson$genericType'
+            ..type = refer('Object? Function($genericType value)'),
+        ),
+      );
     }
 
     final prefixes = context.config.model.removeModelPrefixes;
@@ -87,6 +96,16 @@ class GenericModelGeneratorStrategy
     final properties = model.value.properties ?? {};
     final names = Renaming.instance.propertyNames(properties.keys);
     final genericTypesString = genericTypeParams.join(', ');
+    final generatedProperties = [
+      for (final entry in properties.entries)
+        context.extension.propertyGenerator.build(
+          entry,
+          className: className,
+          name: names[entry.key],
+          required: (model.value.required_ ?? []).contains(entry.key),
+          overrideTypes: overrideTypes,
+        ),
+    ];
 
     return Library(
       (b) => b
@@ -106,12 +125,15 @@ class GenericModelGeneratorStrategy
             (b) => b
               ..annotations.addAll([
                 refer('Freezed(genericArgumentFactories: true)'),
+                refer(
+                  'JsonSerializable(converters: jsonSerializableConverters, genericArgumentFactories: true, createFieldMap: true, explicitToJson: true)',
+                ),
               ])
-              ..abstract = true
               ..name = className
               ..types.addAll(genericTypeParams.map((t) => refer(t)))
               ..mixins.add(refer('_\$$className<$genericTypesString>'))
               ..fields.addAll([
+                for (final prop in generatedProperties) prop.field,
                 ...properties.entries.map((entry) {
                   final name = names[entry.key]!;
 
@@ -129,30 +151,8 @@ class GenericModelGeneratorStrategy
                 Constructor(
                   (b) => b
                     ..constant = true
-                    ..name = '_',
-                ),
-                Constructor(
-                  (b) => b
-                    ..annotations.addAll([
-                      refer(
-                        'JsonSerializable(converters: jsonSerializableConverters, genericArgumentFactories: true, createFieldMap: true, explicitToJson: true)',
-                      ),
-                    ])
-                    ..constant = true
-                    ..factory = true
-                    ..redirect = refer('_$className<$genericTypesString>')
                     ..optionalParameters.addAll([
-                      ...properties.entries.map((entry) {
-                        return context.extension.propertyGenerator.build(
-                          entry,
-                          className: className,
-                          name: names[entry.key],
-                          required: (model.value.required_ ?? []).contains(
-                            entry.key,
-                          ),
-                          overrideTypes: overrideTypes,
-                        );
-                      }),
+                      for (final prop in generatedProperties) prop.parameter,
                     ]),
                 ),
                 Constructor(
@@ -170,6 +170,18 @@ class GenericModelGeneratorStrategy
                     ])
                     ..body = Code(
                       '_\$${className}FromJson<$genericTypesString>(json${fromJsonParams.isEmpty ? '' : ', '}${fromJsonParams.map((p) => p.name).join(', ')})',
+                    ),
+                ),
+              ])
+              ..methods.addAll([
+                Method(
+                  (b) => b
+                    ..returns = refer('Map<String, dynamic>')
+                    ..name = 'toJson'
+                    ..requiredParameters.addAll(toJsonParams)
+                    ..lambda = true
+                    ..body = Code(
+                      '_\$${className}ToJson<$genericTypesString>(this${toJsonParams.isEmpty ? '' : ', '}${toJsonParams.map((p) => p.name).join(', ')})',
                     ),
                 ),
               ]),

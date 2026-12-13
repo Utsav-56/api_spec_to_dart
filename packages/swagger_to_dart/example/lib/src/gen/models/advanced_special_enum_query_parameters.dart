@@ -19,21 +19,21 @@ part 'advanced_special_enum_query_parameters.freezed.dart';
 part 'advanced_special_enum_query_parameters.g.dart';
 
 @freezed
-abstract class AdvancedSpecialEnumQueryParameters
+@jsonSerializable
+class AdvancedSpecialEnumQueryParameters
     with _$AdvancedSpecialEnumQueryParameters {
-  const AdvancedSpecialEnumQueryParameters._();
-
-  @jsonSerializable
-  const factory AdvancedSpecialEnumQueryParameters({
-    /// level
-    @Default(UserLevel.basic)
-    @JsonKey(name: AdvancedSpecialEnumQueryParameters.levelKey_)
-    UserLevel level,
-  }) = _AdvancedSpecialEnumQueryParameters;
+  const AdvancedSpecialEnumQueryParameters({this.level = UserLevel.basic});
 
   factory AdvancedSpecialEnumQueryParameters.fromJson(
     Map<String, dynamic> json,
   ) => _$AdvancedSpecialEnumQueryParametersFromJson(json);
 
+  /// level
+  @JsonKey(name: AdvancedSpecialEnumQueryParameters.levelKey_)
+  final UserLevel level;
+
   static const String levelKey_ = 'level';
+
+  Map<String, dynamic> toJson() =>
+      _$AdvancedSpecialEnumQueryParametersToJson(this);
 }

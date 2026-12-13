@@ -6,9 +6,9 @@ part of 'postman_form_parameter_file_value.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_PostmanFormParameterFileValue _$PostmanFormParameterFileValueFromJson(
+PostmanFormParameterFileValue _$PostmanFormParameterFileValueFromJson(
   Map<String, dynamic> json,
-) => _PostmanFormParameterFileValue(
+) => PostmanFormParameterFileValue(
   key: json['key'] as String,
   src: json['src'] == null
       ? null
@@ -22,7 +22,7 @@ _PostmanFormParameterFileValue _$PostmanFormParameterFileValueFromJson(
 );
 
 Map<String, dynamic> _$PostmanFormParameterFileValueToJson(
-  _PostmanFormParameterFileValue instance,
+  PostmanFormParameterFileValue instance,
 ) => <String, dynamic>{
   'key': instance.key,
   'src': ?instance.src?.toJson(),

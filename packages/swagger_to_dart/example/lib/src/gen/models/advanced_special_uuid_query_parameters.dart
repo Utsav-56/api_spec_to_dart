@@ -22,20 +22,21 @@ part 'advanced_special_uuid_query_parameters.freezed.dart';
 part 'advanced_special_uuid_query_parameters.g.dart';
 
 @freezed
-abstract class AdvancedSpecialUuidQueryParameters
+@jsonSerializable
+class AdvancedSpecialUuidQueryParameters
     with _$AdvancedSpecialUuidQueryParameters {
-  const AdvancedSpecialUuidQueryParameters._();
-
-  @jsonSerializable
-  const factory AdvancedSpecialUuidQueryParameters({
-    /// id
-    @JsonKey(name: AdvancedSpecialUuidQueryParameters.idKey_)
-    required String id,
-  }) = _AdvancedSpecialUuidQueryParameters;
+  const AdvancedSpecialUuidQueryParameters({required this.id});
 
   factory AdvancedSpecialUuidQueryParameters.fromJson(
     Map<String, dynamic> json,
   ) => _$AdvancedSpecialUuidQueryParametersFromJson(json);
 
+  /// id
+  @JsonKey(name: AdvancedSpecialUuidQueryParameters.idKey_)
+  final String id;
+
   static const String idKey_ = 'id';
+
+  Map<String, dynamic> toJson() =>
+      _$AdvancedSpecialUuidQueryParametersToJson(this);
 }

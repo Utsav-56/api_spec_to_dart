@@ -233,43 +233,53 @@ part 'postman_request_object_value.freezed.dart';
 part 'postman_request_object_value.g.dart';
 
 @freezed
-abstract class PostmanRequestObjectValue with _$PostmanRequestObjectValue {
-  const PostmanRequestObjectValue._();
-
-  @jsonSerializable
-  const factory PostmanRequestObjectValue({
-    /// url
-    @JsonKey(name: PostmanRequestObjectValue.urlKey_) PostmanUrl? url,
-
-    /// auth
-    @JsonKey(name: PostmanRequestObjectValue.authKey_) PostmanAuth? auth,
-
-    /// proxy
-    @JsonKey(name: PostmanRequestObjectValue.proxyKey_)
-    PostmanProxyConfig? proxy,
-
-    /// certificate
-    @JsonKey(name: PostmanRequestObjectValue.certificateKey_)
-    PostmanCertificate? certificate,
-
-    /// method
-    @JsonKey(name: PostmanRequestObjectValue.methodKey_) String? method,
-
-    /// description
-    @JsonKey(name: PostmanRequestObjectValue.descriptionKey_)
-    PostmanDescription? description,
-
-    /// header
-    @JsonKey(name: PostmanRequestObjectValue.headerKey_)
-    PostmanRequestObjectValueHeader? header,
-
-    /// body
-    @JsonKey(name: PostmanRequestObjectValue.bodyKey_)
-    PostmanRequestObjectValueBody? body,
-  }) = _PostmanRequestObjectValue;
+@jsonSerializable
+class PostmanRequestObjectValue with _$PostmanRequestObjectValue {
+  const PostmanRequestObjectValue({
+    this.url,
+    this.auth,
+    this.proxy,
+    this.certificate,
+    this.method,
+    this.description,
+    this.header,
+    this.body,
+  });
 
   factory PostmanRequestObjectValue.fromJson(Map<String, dynamic> json) =>
       _$PostmanRequestObjectValueFromJson(json);
+
+  /// url
+  @JsonKey(name: PostmanRequestObjectValue.urlKey_)
+  final PostmanUrl? url;
+
+  /// auth
+  @JsonKey(name: PostmanRequestObjectValue.authKey_)
+  final PostmanAuth? auth;
+
+  /// proxy
+  @JsonKey(name: PostmanRequestObjectValue.proxyKey_)
+  final PostmanProxyConfig? proxy;
+
+  /// certificate
+  @JsonKey(name: PostmanRequestObjectValue.certificateKey_)
+  final PostmanCertificate? certificate;
+
+  /// method
+  @JsonKey(name: PostmanRequestObjectValue.methodKey_)
+  final String? method;
+
+  /// description
+  @JsonKey(name: PostmanRequestObjectValue.descriptionKey_)
+  final PostmanDescription? description;
+
+  /// header
+  @JsonKey(name: PostmanRequestObjectValue.headerKey_)
+  final PostmanRequestObjectValueHeader? header;
+
+  /// body
+  @JsonKey(name: PostmanRequestObjectValue.bodyKey_)
+  final PostmanRequestObjectValueBody? body;
 
   static const String urlKey_ = 'url';
 
@@ -286,4 +296,6 @@ abstract class PostmanRequestObjectValue with _$PostmanRequestObjectValue {
   static const String headerKey_ = 'header';
 
   static const String bodyKey_ = 'body';
+
+  Map<String, dynamic> toJson() => _$PostmanRequestObjectValueToJson(this);
 }

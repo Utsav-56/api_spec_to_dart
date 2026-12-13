@@ -70,38 +70,53 @@ part 'variable.freezed.dart';
 part 'variable.g.dart';
 
 @freezed
-abstract class Variable with _$Variable {
-  const Variable._();
-
-  @jsonSerializable
-  const factory Variable({
-    /// id
-    @JsonKey(name: Variable.idKey_) String? id,
-
-    /// key
-    @JsonKey(name: Variable.keyKey_) String? key,
-
-    /// value
-    @JsonKey(name: Variable.valueKey_) dynamic value,
-
-    /// type
-    @JsonKey(name: Variable.typeKey_) VariableType? type,
-
-    /// name
-    @JsonKey(name: Variable.nameKey_) String? name,
-
-    /// description
-    @JsonKey(name: Variable.descriptionKey_) Description? description,
-
-    /// system
-    @Default(false) @JsonKey(name: Variable.systemKey_) bool system,
-
-    /// disabled
-    @Default(false) @JsonKey(name: Variable.disabledKey_) bool disabled,
-  }) = _Variable;
+@jsonSerializable
+class Variable with _$Variable {
+  const Variable({
+    this.id,
+    this.key,
+    this.value,
+    this.type,
+    this.name,
+    this.description,
+    this.system = false,
+    this.disabled = false,
+  });
 
   factory Variable.fromJson(Map<String, dynamic> json) =>
       _$VariableFromJson(json);
+
+  /// id
+  @JsonKey(name: Variable.idKey_)
+  final String? id;
+
+  /// key
+  @JsonKey(name: Variable.keyKey_)
+  final String? key;
+
+  /// value
+  @JsonKey(name: Variable.valueKey_)
+  final dynamic value;
+
+  /// type
+  @JsonKey(name: Variable.typeKey_)
+  final VariableType? type;
+
+  /// name
+  @JsonKey(name: Variable.nameKey_)
+  final String? name;
+
+  /// description
+  @JsonKey(name: Variable.descriptionKey_)
+  final Description? description;
+
+  /// system
+  @JsonKey(name: Variable.systemKey_)
+  final bool system;
+
+  /// disabled
+  @JsonKey(name: Variable.disabledKey_)
+  final bool disabled;
 
   static const String idKey_ = 'id';
 
@@ -118,4 +133,6 @@ abstract class Variable with _$Variable {
   static const String systemKey_ = 'system';
 
   static const String disabledKey_ = 'disabled';
+
+  Map<String, dynamic> toJson() => _$VariableToJson(this);
 }

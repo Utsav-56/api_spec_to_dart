@@ -53,55 +53,78 @@ part 'post2_acreate_seller_body.freezed.dart';
 part 'post2_acreate_seller_body.g.dart';
 
 @freezed
-abstract class Post2AcreateSellerBody with _$Post2AcreateSellerBody {
-  const Post2AcreateSellerBody._();
-
-  @jsonSerializable
-  const factory Post2AcreateSellerBody({
-    /// id
-    @JsonKey(name: Post2AcreateSellerBody.idKey_) int? id,
-
-    /// fullName
-    @JsonKey(name: Post2AcreateSellerBody.fullNameKey_) String? fullName,
-
-    /// businessName
-    @JsonKey(name: Post2AcreateSellerBody.businessNameKey_)
-    String? businessName,
-
-    /// password
-    @JsonKey(name: Post2AcreateSellerBody.passwordKey_) String? password,
-
-    /// cityId
-    @JsonKey(name: Post2AcreateSellerBody.cityIdKey_) int? cityId,
-
-    /// address
-    @JsonKey(name: Post2AcreateSellerBody.addressKey_) String? address,
-
-    /// nearestPoint
-    @JsonKey(name: Post2AcreateSellerBody.nearestPointKey_)
-    String? nearestPoint,
-
-    /// phone
-    @JsonKey(name: Post2AcreateSellerBody.phoneKey_) String? phone,
-
-    /// email
-    @JsonKey(name: Post2AcreateSellerBody.emailKey_) String? email,
-
-    /// deviceToken
-    @JsonKey(name: Post2AcreateSellerBody.deviceTokenKey_) String? deviceToken,
-
-    /// firebaseJwt
-    @JsonKey(name: Post2AcreateSellerBody.firebaseJwtKey_) String? firebaseJwt,
-
-    /// firebaseUid
-    @JsonKey(name: Post2AcreateSellerBody.firebaseUidKey_) int? firebaseUid,
-
-    /// lang
-    @JsonKey(name: Post2AcreateSellerBody.langKey_) String? lang,
-  }) = _Post2AcreateSellerBody;
+@jsonSerializable
+class Post2AcreateSellerBody with _$Post2AcreateSellerBody {
+  const Post2AcreateSellerBody({
+    this.id,
+    this.fullName,
+    this.businessName,
+    this.password,
+    this.cityId,
+    this.address,
+    this.nearestPoint,
+    this.phone,
+    this.email,
+    this.deviceToken,
+    this.firebaseJwt,
+    this.firebaseUid,
+    this.lang,
+  });
 
   factory Post2AcreateSellerBody.fromJson(Map<String, dynamic> json) =>
       _$Post2AcreateSellerBodyFromJson(json);
+
+  /// id
+  @JsonKey(name: Post2AcreateSellerBody.idKey_)
+  final int? id;
+
+  /// fullName
+  @JsonKey(name: Post2AcreateSellerBody.fullNameKey_)
+  final String? fullName;
+
+  /// businessName
+  @JsonKey(name: Post2AcreateSellerBody.businessNameKey_)
+  final String? businessName;
+
+  /// password
+  @JsonKey(name: Post2AcreateSellerBody.passwordKey_)
+  final String? password;
+
+  /// cityId
+  @JsonKey(name: Post2AcreateSellerBody.cityIdKey_)
+  final int? cityId;
+
+  /// address
+  @JsonKey(name: Post2AcreateSellerBody.addressKey_)
+  final String? address;
+
+  /// nearestPoint
+  @JsonKey(name: Post2AcreateSellerBody.nearestPointKey_)
+  final String? nearestPoint;
+
+  /// phone
+  @JsonKey(name: Post2AcreateSellerBody.phoneKey_)
+  final String? phone;
+
+  /// email
+  @JsonKey(name: Post2AcreateSellerBody.emailKey_)
+  final String? email;
+
+  /// deviceToken
+  @JsonKey(name: Post2AcreateSellerBody.deviceTokenKey_)
+  final String? deviceToken;
+
+  /// firebaseJwt
+  @JsonKey(name: Post2AcreateSellerBody.firebaseJwtKey_)
+  final String? firebaseJwt;
+
+  /// firebaseUid
+  @JsonKey(name: Post2AcreateSellerBody.firebaseUidKey_)
+  final int? firebaseUid;
+
+  /// lang
+  @JsonKey(name: Post2AcreateSellerBody.langKey_)
+  final String? lang;
 
   static const String idKey_ = 'id';
 
@@ -128,4 +151,6 @@ abstract class Post2AcreateSellerBody with _$Post2AcreateSellerBody {
   static const String firebaseUidKey_ = 'firebase_uid';
 
   static const String langKey_ = 'lang';
+
+  Map<String, dynamic> toJson() => _$Post2AcreateSellerBodyToJson(this);
 }

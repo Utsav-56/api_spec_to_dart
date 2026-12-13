@@ -35,27 +35,33 @@ part 'postman_header.freezed.dart';
 part 'postman_header.g.dart';
 
 @freezed
-abstract class PostmanHeader with _$PostmanHeader {
-  const PostmanHeader._();
-
-  @jsonSerializable
-  const factory PostmanHeader({
-    /// key
-    @JsonKey(name: PostmanHeader.keyKey_) required String key,
-
-    /// value
-    @JsonKey(name: PostmanHeader.valueKey_) required String value,
-
-    /// disabled
-    @Default(false) @JsonKey(name: PostmanHeader.disabledKey_) bool disabled,
-
-    /// description
-    @JsonKey(name: PostmanHeader.descriptionKey_)
-    PostmanDescription? description,
-  }) = _PostmanHeader;
+@jsonSerializable
+class PostmanHeader with _$PostmanHeader {
+  const PostmanHeader({
+    required this.key,
+    required this.value,
+    this.disabled = false,
+    this.description,
+  });
 
   factory PostmanHeader.fromJson(Map<String, dynamic> json) =>
       _$PostmanHeaderFromJson(json);
+
+  /// key
+  @JsonKey(name: PostmanHeader.keyKey_)
+  final String key;
+
+  /// value
+  @JsonKey(name: PostmanHeader.valueKey_)
+  final String value;
+
+  /// disabled
+  @JsonKey(name: PostmanHeader.disabledKey_)
+  final bool disabled;
+
+  /// description
+  @JsonKey(name: PostmanHeader.descriptionKey_)
+  final PostmanDescription? description;
 
   static const String keyKey_ = 'key';
 
@@ -64,4 +70,6 @@ abstract class PostmanHeader with _$PostmanHeader {
   static const String disabledKey_ = 'disabled';
 
   static const String descriptionKey_ = 'description';
+
+  Map<String, dynamic> toJson() => _$PostmanHeaderToJson(this);
 }

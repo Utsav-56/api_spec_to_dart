@@ -17,17 +17,18 @@ part 'list_items_response_item_extra.freezed.dart';
 part 'list_items_response_item_extra.g.dart';
 
 @freezed
-abstract class ListItemsResponseItemExtra with _$ListItemsResponseItemExtra {
-  const ListItemsResponseItemExtra._();
-
-  @jsonSerializable
-  const factory ListItemsResponseItemExtra({
-    /// x
-    @JsonKey(name: ListItemsResponseItemExtra.xKey_) int? x,
-  }) = _ListItemsResponseItemExtra;
+@jsonSerializable
+class ListItemsResponseItemExtra with _$ListItemsResponseItemExtra {
+  const ListItemsResponseItemExtra({this.x});
 
   factory ListItemsResponseItemExtra.fromJson(Map<String, dynamic> json) =>
       _$ListItemsResponseItemExtraFromJson(json);
 
+  /// x
+  @JsonKey(name: ListItemsResponseItemExtra.xKey_)
+  final int? x;
+
   static const String xKey_ = 'x';
+
+  Map<String, dynamic> toJson() => _$ListItemsResponseItemExtraToJson(this);
 }

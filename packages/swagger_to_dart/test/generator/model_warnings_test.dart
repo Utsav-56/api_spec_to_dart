@@ -72,7 +72,7 @@ void main() {
     final lines = _capturePrints(() => result = renderSpec(spec));
 
     expect(lines.where((line) => line.contains('warning')), isEmpty);
-    expect(result.files['models/shared.dart'], contains('String? a,'));
-    expect(result.files['models/foo_b.dart'], contains('int? b,'));
+    expect(result.files['models/shared.dart'], contains('final String? a;'));
+    expect(result.files['models/foo_b.dart'], contains('final int? b;'));
   });
 }

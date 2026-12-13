@@ -44,28 +44,31 @@ part 'script.freezed.dart';
 part 'script.g.dart';
 
 @freezed
-abstract class Script with _$Script {
-  const Script._();
-
-  @jsonSerializable
-  const factory Script({
-    /// id
-    @JsonKey(name: Script.idKey_) String? id,
-
-    /// type
-    @JsonKey(name: Script.typeKey_) String? type,
-
-    /// exec
-    @JsonKey(name: Script.execKey_) ScriptExec? exec,
-
-    /// src
-    @JsonKey(name: Script.srcKey_) Url? src,
-
-    /// name
-    @JsonKey(name: Script.nameKey_) String? name,
-  }) = _Script;
+@jsonSerializable
+class Script with _$Script {
+  const Script({this.id, this.type, this.exec, this.src, this.name});
 
   factory Script.fromJson(Map<String, dynamic> json) => _$ScriptFromJson(json);
+
+  /// id
+  @JsonKey(name: Script.idKey_)
+  final String? id;
+
+  /// type
+  @JsonKey(name: Script.typeKey_)
+  final String? type;
+
+  /// exec
+  @JsonKey(name: Script.execKey_)
+  final ScriptExec? exec;
+
+  /// src
+  @JsonKey(name: Script.srcKey_)
+  final Url? src;
+
+  /// name
+  @JsonKey(name: Script.nameKey_)
+  final String? name;
 
   static const String idKey_ = 'id';
 
@@ -76,4 +79,6 @@ abstract class Script with _$Script {
   static const String srcKey_ = 'src';
 
   static const String nameKey_ = 'name';
+
+  Map<String, dynamic> toJson() => _$ScriptToJson(this);
 }

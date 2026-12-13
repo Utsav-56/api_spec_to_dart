@@ -17,17 +17,18 @@ part 'get_response_items_item.freezed.dart';
 part 'get_response_items_item.g.dart';
 
 @freezed
-abstract class GetResponseItemsItem with _$GetResponseItemsItem {
-  const GetResponseItemsItem._();
-
-  @jsonSerializable
-  const factory GetResponseItemsItem({
-    /// id
-    @JsonKey(name: GetResponseItemsItem.idKey_) int? id,
-  }) = _GetResponseItemsItem;
+@jsonSerializable
+class GetResponseItemsItem with _$GetResponseItemsItem {
+  const GetResponseItemsItem({this.id});
 
   factory GetResponseItemsItem.fromJson(Map<String, dynamic> json) =>
       _$GetResponseItemsItemFromJson(json);
 
+  /// id
+  @JsonKey(name: GetResponseItemsItem.idKey_)
+  final int? id;
+
   static const String idKey_ = 'id';
+
+  Map<String, dynamic> toJson() => _$GetResponseItemsItemToJson(this);
 }

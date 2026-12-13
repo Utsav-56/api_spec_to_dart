@@ -25,27 +25,24 @@ part 'generic_get_items_query_parameters.freezed.dart';
 part 'generic_get_items_query_parameters.g.dart';
 
 @freezed
-abstract class GenericGetItemsQueryParameters
-    with _$GenericGetItemsQueryParameters {
-  const GenericGetItemsQueryParameters._();
-
-  @jsonSerializable
-  const factory GenericGetItemsQueryParameters({
-    /// page
-    @Default(1)
-    @JsonKey(name: GenericGetItemsQueryParameters.pageKey_)
-    int page,
-
-    /// perPage
-    @Default(10)
-    @JsonKey(name: GenericGetItemsQueryParameters.perPageKey_)
-    int perPage,
-  }) = _GenericGetItemsQueryParameters;
+@jsonSerializable
+class GenericGetItemsQueryParameters with _$GenericGetItemsQueryParameters {
+  const GenericGetItemsQueryParameters({this.page = 1, this.perPage = 10});
 
   factory GenericGetItemsQueryParameters.fromJson(Map<String, dynamic> json) =>
       _$GenericGetItemsQueryParametersFromJson(json);
 
+  /// page
+  @JsonKey(name: GenericGetItemsQueryParameters.pageKey_)
+  final int page;
+
+  /// perPage
+  @JsonKey(name: GenericGetItemsQueryParameters.perPageKey_)
+  final int perPage;
+
   static const String pageKey_ = 'page';
 
   static const String perPageKey_ = 'per_page';
+
+  Map<String, dynamic> toJson() => _$GenericGetItemsQueryParametersToJson(this);
 }

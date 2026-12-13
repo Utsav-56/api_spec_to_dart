@@ -14,18 +14,6 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$PostmanDescriptionObjectValue {
-  /// content
-  @JsonKey(name: PostmanDescriptionObjectValue.contentKey_)
-  String? get content;
-
-  /// type
-  @JsonKey(name: PostmanDescriptionObjectValue.typeKey_)
-  String? get type;
-
-  /// version
-  @JsonKey(name: PostmanDescriptionObjectValue.versionKey_)
-  dynamic get version;
-
   /// Create a copy of PostmanDescriptionObjectValue
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -35,9 +23,6 @@ mixin _$PostmanDescriptionObjectValue {
       _$PostmanDescriptionObjectValueCopyWithImpl<
         PostmanDescriptionObjectValue
       >(this as PostmanDescriptionObjectValue, _$identity);
-
-  /// Serializes this PostmanDescriptionObjectValue to a JSON map.
-  Map<String, dynamic> toJson();
 
   @override
   bool operator ==(Object other) {
@@ -80,11 +65,7 @@ abstract mixin class $PostmanDescriptionObjectValueCopyWith<$Res> {
     $Res Function(PostmanDescriptionObjectValue) _then,
   ) = _$PostmanDescriptionObjectValueCopyWithImpl;
   @useResult
-  $Res call({
-    @JsonKey(name: PostmanDescriptionObjectValue.contentKey_) String? content,
-    @JsonKey(name: PostmanDescriptionObjectValue.typeKey_) String? type,
-    @JsonKey(name: PostmanDescriptionObjectValue.versionKey_) dynamic version,
-  });
+  $Res call({String? content, String? type, dynamic version});
 }
 
 /// @nodoc
@@ -139,14 +120,9 @@ extension PostmanDescriptionObjectValuePatterns
   /// ```
 
   @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>(
-    TResult Function(_PostmanDescriptionObjectValue value)? $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanDescriptionObjectValue() when $default != null:
-        return $default(_that);
       case _:
         return orElse();
     }
@@ -166,13 +142,9 @@ extension PostmanDescriptionObjectValuePatterns
   /// ```
 
   @optionalTypeArgs
-  TResult map<TResult extends Object?>(
-    TResult Function(_PostmanDescriptionObjectValue value) $default,
-  ) {
+  TResult map<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanDescriptionObjectValue():
-        return $default(_that);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -191,13 +163,9 @@ extension PostmanDescriptionObjectValuePatterns
   /// ```
 
   @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>(
-    TResult? Function(_PostmanDescriptionObjectValue value)? $default,
-  ) {
+  TResult? mapOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanDescriptionObjectValue() when $default != null:
-        return $default(_that);
       case _:
         return null;
     }
@@ -216,19 +184,9 @@ extension PostmanDescriptionObjectValuePatterns
   /// ```
 
   @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanDescriptionObjectValue.contentKey_) String? content,
-      @JsonKey(name: PostmanDescriptionObjectValue.typeKey_) String? type,
-      @JsonKey(name: PostmanDescriptionObjectValue.versionKey_) dynamic version,
-    )?
-    $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanDescriptionObjectValue() when $default != null:
-        return $default(_that.content, _that.type, _that.version);
       case _:
         return orElse();
     }
@@ -248,18 +206,9 @@ extension PostmanDescriptionObjectValuePatterns
   /// ```
 
   @optionalTypeArgs
-  TResult when<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanDescriptionObjectValue.contentKey_) String? content,
-      @JsonKey(name: PostmanDescriptionObjectValue.typeKey_) String? type,
-      @JsonKey(name: PostmanDescriptionObjectValue.versionKey_) dynamic version,
-    )
-    $default,
-  ) {
+  TResult when<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanDescriptionObjectValue():
-        return $default(_that.content, _that.type, _that.version);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -278,142 +227,11 @@ extension PostmanDescriptionObjectValuePatterns
   /// ```
 
   @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-      @JsonKey(name: PostmanDescriptionObjectValue.contentKey_) String? content,
-      @JsonKey(name: PostmanDescriptionObjectValue.typeKey_) String? type,
-      @JsonKey(name: PostmanDescriptionObjectValue.versionKey_) dynamic version,
-    )?
-    $default,
-  ) {
+  TResult? whenOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanDescriptionObjectValue() when $default != null:
-        return $default(_that.content, _that.type, _that.version);
       case _:
         return null;
     }
-  }
-}
-
-/// @nodoc
-
-@jsonSerializable
-class _PostmanDescriptionObjectValue extends PostmanDescriptionObjectValue {
-  const _PostmanDescriptionObjectValue({
-    @JsonKey(name: PostmanDescriptionObjectValue.contentKey_) this.content,
-    @JsonKey(name: PostmanDescriptionObjectValue.typeKey_) this.type,
-    @JsonKey(name: PostmanDescriptionObjectValue.versionKey_) this.version,
-  }) : super._();
-  factory _PostmanDescriptionObjectValue.fromJson(Map<String, dynamic> json) =>
-      _$PostmanDescriptionObjectValueFromJson(json);
-
-  /// content
-  @override
-  @JsonKey(name: PostmanDescriptionObjectValue.contentKey_)
-  final String? content;
-
-  /// type
-  @override
-  @JsonKey(name: PostmanDescriptionObjectValue.typeKey_)
-  final String? type;
-
-  /// version
-  @override
-  @JsonKey(name: PostmanDescriptionObjectValue.versionKey_)
-  final dynamic version;
-
-  /// Create a copy of PostmanDescriptionObjectValue
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  _$PostmanDescriptionObjectValueCopyWith<_PostmanDescriptionObjectValue>
-  get copyWith =>
-      __$PostmanDescriptionObjectValueCopyWithImpl<
-        _PostmanDescriptionObjectValue
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$PostmanDescriptionObjectValueToJson(this);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _PostmanDescriptionObjectValue &&
-            (identical(other.content, content) || other.content == content) &&
-            (identical(other.type, type) || other.type == type) &&
-            const DeepCollectionEquality().equals(other.version, version));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode {
-    return Object.hash(
-      runtimeType,
-      content,
-      type,
-      const DeepCollectionEquality().hash(version),
-    );
-  }
-
-  @override
-  String toString() {
-    return 'PostmanDescriptionObjectValue(content: $content, type: $type, version: $version)';
-  }
-}
-
-/// @nodoc
-abstract mixin class _$PostmanDescriptionObjectValueCopyWith<$Res>
-    implements $PostmanDescriptionObjectValueCopyWith<$Res> {
-  factory _$PostmanDescriptionObjectValueCopyWith(
-    _PostmanDescriptionObjectValue value,
-    $Res Function(_PostmanDescriptionObjectValue) _then,
-  ) = __$PostmanDescriptionObjectValueCopyWithImpl;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: PostmanDescriptionObjectValue.contentKey_) String? content,
-    @JsonKey(name: PostmanDescriptionObjectValue.typeKey_) String? type,
-    @JsonKey(name: PostmanDescriptionObjectValue.versionKey_) dynamic version,
-  });
-}
-
-/// @nodoc
-class __$PostmanDescriptionObjectValueCopyWithImpl<$Res>
-    implements _$PostmanDescriptionObjectValueCopyWith<$Res> {
-  __$PostmanDescriptionObjectValueCopyWithImpl(this._self, this._then);
-
-  final _PostmanDescriptionObjectValue _self;
-  final $Res Function(_PostmanDescriptionObjectValue) _then;
-
-  /// Create a copy of PostmanDescriptionObjectValue
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $Res call({
-    Object? content = freezed,
-    Object? type = freezed,
-    Object? version = freezed,
-  }) {
-    return _then(
-      _PostmanDescriptionObjectValue(
-        content: freezed == content
-            ? _self.content
-            : content // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        type: freezed == type
-            ? _self.type
-            : type // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        version: freezed == version
-            ? _self.version
-            : version // ignore: cast_nullable_to_non_nullable
-                  as dynamic,
-      ),
-    );
   }
 }

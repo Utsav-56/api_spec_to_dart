@@ -78,7 +78,8 @@ void main() {
     expect(
       files['models/postman_item.dart'],
       allOf(
-        contains('abstract class PostmanItem '),
+        contains('class PostmanItem '),
+        isNot(contains('abstract class PostmanItem')),
         contains('PostmanItemKind? kind'),
         contains('PostmanItemInfo? info'),
         contains('PostmanItemUrl? url'),

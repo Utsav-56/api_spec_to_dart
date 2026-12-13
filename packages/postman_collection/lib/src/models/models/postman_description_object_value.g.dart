@@ -6,16 +6,16 @@ part of 'postman_description_object_value.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_PostmanDescriptionObjectValue _$PostmanDescriptionObjectValueFromJson(
+PostmanDescriptionObjectValue _$PostmanDescriptionObjectValueFromJson(
   Map<String, dynamic> json,
-) => _PostmanDescriptionObjectValue(
+) => PostmanDescriptionObjectValue(
   content: json['content'] as String?,
   type: json['type'] as String?,
   version: json['version'],
 );
 
 Map<String, dynamic> _$PostmanDescriptionObjectValueToJson(
-  _PostmanDescriptionObjectValue instance,
+  PostmanDescriptionObjectValue instance,
 ) => <String, dynamic>{
   'content': ?instance.content,
   'type': ?instance.type,

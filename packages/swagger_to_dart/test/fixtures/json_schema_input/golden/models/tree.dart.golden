@@ -34,25 +34,27 @@ part 'tree.freezed.dart';
 part 'tree.g.dart';
 
 @freezed
-abstract class Tree with _$Tree {
-  const Tree._();
-
-  @jsonSerializable
-  const factory Tree({
-    /// id
-    @JsonKey(name: Tree.idKey_) required String id,
-
-    /// root
-    @JsonKey(name: Tree.rootKey_) required Node root,
-
-    /// owner
-    @JsonKey(name: Tree.ownerKey_) Person? owner,
-
-    /// subtrees
-    @JsonKey(name: Tree.subtreesKey_) List<Tree>? subtrees,
-  }) = _Tree;
+@jsonSerializable
+class Tree with _$Tree {
+  const Tree({required this.id, required this.root, this.owner, this.subtrees});
 
   factory Tree.fromJson(Map<String, dynamic> json) => _$TreeFromJson(json);
+
+  /// id
+  @JsonKey(name: Tree.idKey_)
+  final String id;
+
+  /// root
+  @JsonKey(name: Tree.rootKey_)
+  final Node root;
+
+  /// owner
+  @JsonKey(name: Tree.ownerKey_)
+  final Person? owner;
+
+  /// subtrees
+  @JsonKey(name: Tree.subtreesKey_)
+  final List<Tree>? subtrees;
 
   static const String idKey_ = 'id';
 
@@ -61,4 +63,6 @@ abstract class Tree with _$Tree {
   static const String ownerKey_ = 'owner';
 
   static const String subtreesKey_ = 'subtrees';
+
+  Map<String, dynamic> toJson() => _$TreeToJson(this);
 }

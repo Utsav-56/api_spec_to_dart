@@ -17,17 +17,18 @@ part 'page_meta.freezed.dart';
 part 'page_meta.g.dart';
 
 @freezed
-abstract class PageMeta with _$PageMeta {
-  const PageMeta._();
-
-  @jsonSerializable
-  const factory PageMeta({
-    /// total
-    @JsonKey(name: PageMeta.totalKey_) int? total,
-  }) = _PageMeta;
+@jsonSerializable
+class PageMeta with _$PageMeta {
+  const PageMeta({this.total});
 
   factory PageMeta.fromJson(Map<String, dynamic> json) =>
       _$PageMetaFromJson(json);
 
+  /// total
+  @JsonKey(name: PageMeta.totalKey_)
+  final int? total;
+
   static const String totalKey_ = 'total';
+
+  Map<String, dynamic> toJson() => _$PageMetaToJson(this);
 }

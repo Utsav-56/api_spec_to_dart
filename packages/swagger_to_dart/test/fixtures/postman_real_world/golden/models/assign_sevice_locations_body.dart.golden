@@ -20,18 +20,18 @@ part 'assign_sevice_locations_body.freezed.dart';
 part 'assign_sevice_locations_body.g.dart';
 
 @freezed
-abstract class AssignSeviceLocationsBody with _$AssignSeviceLocationsBody {
-  const AssignSeviceLocationsBody._();
-
-  @jsonSerializable
-  const factory AssignSeviceLocationsBody({
-    /// serviceLocations
-    @JsonKey(name: AssignSeviceLocationsBody.serviceLocationsKey_)
-    List<int>? serviceLocations,
-  }) = _AssignSeviceLocationsBody;
+@jsonSerializable
+class AssignSeviceLocationsBody with _$AssignSeviceLocationsBody {
+  const AssignSeviceLocationsBody({this.serviceLocations});
 
   factory AssignSeviceLocationsBody.fromJson(Map<String, dynamic> json) =>
       _$AssignSeviceLocationsBodyFromJson(json);
 
+  /// serviceLocations
+  @JsonKey(name: AssignSeviceLocationsBody.serviceLocationsKey_)
+  final List<int>? serviceLocations;
+
   static const String serviceLocationsKey_ = 'service_locations';
+
+  Map<String, dynamic> toJson() => _$AssignSeviceLocationsBodyToJson(this);
 }

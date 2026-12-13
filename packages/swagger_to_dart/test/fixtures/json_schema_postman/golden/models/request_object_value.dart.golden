@@ -233,39 +233,53 @@ part 'request_object_value.freezed.dart';
 part 'request_object_value.g.dart';
 
 @freezed
-abstract class RequestObjectValue with _$RequestObjectValue {
-  const RequestObjectValue._();
-
-  @jsonSerializable
-  const factory RequestObjectValue({
-    /// url
-    @JsonKey(name: RequestObjectValue.urlKey_) Url? url,
-
-    /// auth
-    @JsonKey(name: RequestObjectValue.authKey_) Auth? auth,
-
-    /// proxy
-    @JsonKey(name: RequestObjectValue.proxyKey_) ProxyConfig? proxy,
-
-    /// certificate
-    @JsonKey(name: RequestObjectValue.certificateKey_) Certificate? certificate,
-
-    /// method
-    @JsonKey(name: RequestObjectValue.methodKey_) String? method,
-
-    /// description
-    @JsonKey(name: RequestObjectValue.descriptionKey_) Description? description,
-
-    /// header
-    @JsonKey(name: RequestObjectValue.headerKey_)
-    RequestObjectValueHeader? header,
-
-    /// body
-    @JsonKey(name: RequestObjectValue.bodyKey_) RequestObjectValueBody? body,
-  }) = _RequestObjectValue;
+@jsonSerializable
+class RequestObjectValue with _$RequestObjectValue {
+  const RequestObjectValue({
+    this.url,
+    this.auth,
+    this.proxy,
+    this.certificate,
+    this.method,
+    this.description,
+    this.header,
+    this.body,
+  });
 
   factory RequestObjectValue.fromJson(Map<String, dynamic> json) =>
       _$RequestObjectValueFromJson(json);
+
+  /// url
+  @JsonKey(name: RequestObjectValue.urlKey_)
+  final Url? url;
+
+  /// auth
+  @JsonKey(name: RequestObjectValue.authKey_)
+  final Auth? auth;
+
+  /// proxy
+  @JsonKey(name: RequestObjectValue.proxyKey_)
+  final ProxyConfig? proxy;
+
+  /// certificate
+  @JsonKey(name: RequestObjectValue.certificateKey_)
+  final Certificate? certificate;
+
+  /// method
+  @JsonKey(name: RequestObjectValue.methodKey_)
+  final String? method;
+
+  /// description
+  @JsonKey(name: RequestObjectValue.descriptionKey_)
+  final Description? description;
+
+  /// header
+  @JsonKey(name: RequestObjectValue.headerKey_)
+  final RequestObjectValueHeader? header;
+
+  /// body
+  @JsonKey(name: RequestObjectValue.bodyKey_)
+  final RequestObjectValueBody? body;
 
   static const String urlKey_ = 'url';
 
@@ -282,4 +296,6 @@ abstract class RequestObjectValue with _$RequestObjectValue {
   static const String headerKey_ = 'header';
 
   static const String bodyKey_ = 'body';
+
+  Map<String, dynamic> toJson() => _$RequestObjectValueToJson(this);
 }

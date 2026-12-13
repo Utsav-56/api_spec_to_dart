@@ -18,22 +18,22 @@ void main() {
   test('components sharing a title get distinct classes', () {
     expect(
       files['models/item_response.dart'],
-      contains('required String name,'),
+      allOf(contains('required this.name'), contains('final String name;')),
     );
     expect(
       files['models/app_items_router_item_response.dart'],
-      contains('required double price,'),
+      allOf(contains('required this.price'), contains('final double price;')),
     );
   });
 
   test('references resolve to the class generated for that component', () {
     final holder = files['models/holder.dart']!;
-    expect(holder, contains('ItemResponse? input,'));
-    expect(holder, contains('AppItemsRouterItemResponse? item,'));
+    expect(holder, contains('final ItemResponse? input;'));
+    expect(holder, contains('final AppItemsRouterItemResponse? item;'));
   });
 
   test('enum classes use the same name as references to them', () {
     expect(files['models/status.dart'], contains('enum Status {'));
-    expect(files['models/holder.dart'], contains('Status? status,'));
+    expect(files['models/holder.dart'], contains('final Status? status;'));
   });
 }

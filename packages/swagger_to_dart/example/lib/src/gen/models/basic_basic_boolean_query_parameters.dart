@@ -20,21 +20,20 @@ part 'basic_basic_boolean_query_parameters.freezed.dart';
 part 'basic_basic_boolean_query_parameters.g.dart';
 
 @freezed
-abstract class BasicBasicBooleanQueryParameters
-    with _$BasicBasicBooleanQueryParameters {
-  const BasicBasicBooleanQueryParameters._();
-
-  @jsonSerializable
-  const factory BasicBasicBooleanQueryParameters({
-    /// flag
-    @Default(false)
-    @JsonKey(name: BasicBasicBooleanQueryParameters.flagKey_)
-    bool flag,
-  }) = _BasicBasicBooleanQueryParameters;
+@jsonSerializable
+class BasicBasicBooleanQueryParameters with _$BasicBasicBooleanQueryParameters {
+  const BasicBasicBooleanQueryParameters({this.flag = false});
 
   factory BasicBasicBooleanQueryParameters.fromJson(
     Map<String, dynamic> json,
   ) => _$BasicBasicBooleanQueryParametersFromJson(json);
 
+  /// flag
+  @JsonKey(name: BasicBasicBooleanQueryParameters.flagKey_)
+  final bool flag;
+
   static const String flagKey_ = 'flag';
+
+  Map<String, dynamic> toJson() =>
+      _$BasicBasicBooleanQueryParametersToJson(this);
 }

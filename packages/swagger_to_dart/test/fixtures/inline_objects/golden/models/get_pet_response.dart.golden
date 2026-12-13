@@ -22,22 +22,24 @@ part 'get_pet_response.freezed.dart';
 part 'get_pet_response.g.dart';
 
 @freezed
-abstract class GetPetResponse with _$GetPetResponse {
-  const GetPetResponse._();
-
-  @jsonSerializable
-  const factory GetPetResponse({
-    /// pet
-    @JsonKey(name: GetPetResponse.petKey_) Pet? pet,
-
-    /// seen
-    @JsonKey(name: GetPetResponse.seenKey_) DateTime? seen,
-  }) = _GetPetResponse;
+@jsonSerializable
+class GetPetResponse with _$GetPetResponse {
+  const GetPetResponse({this.pet, this.seen});
 
   factory GetPetResponse.fromJson(Map<String, dynamic> json) =>
       _$GetPetResponseFromJson(json);
 
+  /// pet
+  @JsonKey(name: GetPetResponse.petKey_)
+  final Pet? pet;
+
+  /// seen
+  @JsonKey(name: GetPetResponse.seenKey_)
+  final DateTime? seen;
+
   static const String petKey_ = 'pet';
 
   static const String seenKey_ = 'seen';
+
+  Map<String, dynamic> toJson() => _$GetPetResponseToJson(this);
 }

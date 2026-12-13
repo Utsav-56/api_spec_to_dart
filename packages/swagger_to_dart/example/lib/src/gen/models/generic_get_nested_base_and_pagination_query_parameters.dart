@@ -25,28 +25,30 @@ part 'generic_get_nested_base_and_pagination_query_parameters.freezed.dart';
 part 'generic_get_nested_base_and_pagination_query_parameters.g.dart';
 
 @freezed
-abstract class GenericGetNestedBaseAndPaginationQueryParameters
+@jsonSerializable
+class GenericGetNestedBaseAndPaginationQueryParameters
     with _$GenericGetNestedBaseAndPaginationQueryParameters {
-  const GenericGetNestedBaseAndPaginationQueryParameters._();
-
-  @jsonSerializable
-  const factory GenericGetNestedBaseAndPaginationQueryParameters({
-    /// page
-    @Default(1)
-    @JsonKey(name: GenericGetNestedBaseAndPaginationQueryParameters.pageKey_)
-    int page,
-
-    /// perPage
-    @Default(10)
-    @JsonKey(name: GenericGetNestedBaseAndPaginationQueryParameters.perPageKey_)
-    int perPage,
-  }) = _GenericGetNestedBaseAndPaginationQueryParameters;
+  const GenericGetNestedBaseAndPaginationQueryParameters({
+    this.page = 1,
+    this.perPage = 10,
+  });
 
   factory GenericGetNestedBaseAndPaginationQueryParameters.fromJson(
     Map<String, dynamic> json,
   ) => _$GenericGetNestedBaseAndPaginationQueryParametersFromJson(json);
 
+  /// page
+  @JsonKey(name: GenericGetNestedBaseAndPaginationQueryParameters.pageKey_)
+  final int page;
+
+  /// perPage
+  @JsonKey(name: GenericGetNestedBaseAndPaginationQueryParameters.perPageKey_)
+  final int perPage;
+
   static const String pageKey_ = 'page';
 
   static const String perPageKey_ = 'per_page';
+
+  Map<String, dynamic> toJson() =>
+      _$GenericGetNestedBaseAndPaginationQueryParametersToJson(this);
 }

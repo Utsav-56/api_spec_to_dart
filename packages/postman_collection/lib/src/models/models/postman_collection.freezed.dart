@@ -14,30 +14,6 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$PostmanCollection {
-  /// info
-  @JsonKey(name: PostmanCollection.infoKey_)
-  PostmanInfo get info;
-
-  /// item
-  @JsonKey(name: PostmanCollection.itemKey_)
-  List<PostmanItems> get item;
-
-  /// event
-  @JsonKey(name: PostmanCollection.eventKey_)
-  PostmanEventList? get event;
-
-  /// variable
-  @JsonKey(name: PostmanCollection.variableKey_)
-  PostmanVariableList? get variable;
-
-  /// auth
-  @JsonKey(name: PostmanCollection.authKey_)
-  PostmanAuth? get auth;
-
-  /// protocolProfileBehavior
-  @JsonKey(name: PostmanCollection.protocolProfileBehaviorKey_)
-  PostmanProtocolProfileBehavior? get protocolProfileBehavior;
-
   /// Create a copy of PostmanCollection
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -47,9 +23,6 @@ mixin _$PostmanCollection {
         this as PostmanCollection,
         _$identity,
       );
-
-  /// Serializes this PostmanCollection to a JSON map.
-  Map<String, dynamic> toJson();
 
   @override
   bool operator ==(Object other) {
@@ -101,13 +74,11 @@ abstract mixin class $PostmanCollectionCopyWith<$Res> {
   ) = _$PostmanCollectionCopyWithImpl;
   @useResult
   $Res call({
-    @JsonKey(name: PostmanCollection.infoKey_) PostmanInfo info,
-    @JsonKey(name: PostmanCollection.itemKey_) List<PostmanItems> item,
-    @JsonKey(name: PostmanCollection.eventKey_) PostmanEventList? event,
-    @JsonKey(name: PostmanCollection.variableKey_)
+    PostmanInfo info,
+    List<PostmanItems> item,
+    PostmanEventList? event,
     PostmanVariableList? variable,
-    @JsonKey(name: PostmanCollection.authKey_) PostmanAuth? auth,
-    @JsonKey(name: PostmanCollection.protocolProfileBehaviorKey_)
+    PostmanAuth? auth,
     PostmanProtocolProfileBehavior? protocolProfileBehavior,
   });
 
@@ -205,14 +176,9 @@ extension PostmanCollectionPatterns on PostmanCollection {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>(
-    TResult Function(_PostmanCollection value)? $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanCollection() when $default != null:
-        return $default(_that);
       case _:
         return orElse();
     }
@@ -232,13 +198,9 @@ extension PostmanCollectionPatterns on PostmanCollection {
   /// ```
 
   @optionalTypeArgs
-  TResult map<TResult extends Object?>(
-    TResult Function(_PostmanCollection value) $default,
-  ) {
+  TResult map<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanCollection():
-        return $default(_that);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -257,13 +219,9 @@ extension PostmanCollectionPatterns on PostmanCollection {
   /// ```
 
   @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>(
-    TResult? Function(_PostmanCollection value)? $default,
-  ) {
+  TResult? mapOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanCollection() when $default != null:
-        return $default(_that);
       case _:
         return null;
     }
@@ -282,31 +240,9 @@ extension PostmanCollectionPatterns on PostmanCollection {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanCollection.infoKey_) PostmanInfo info,
-      @JsonKey(name: PostmanCollection.itemKey_) List<PostmanItems> item,
-      @JsonKey(name: PostmanCollection.eventKey_) PostmanEventList? event,
-      @JsonKey(name: PostmanCollection.variableKey_)
-      PostmanVariableList? variable,
-      @JsonKey(name: PostmanCollection.authKey_) PostmanAuth? auth,
-      @JsonKey(name: PostmanCollection.protocolProfileBehaviorKey_)
-      PostmanProtocolProfileBehavior? protocolProfileBehavior,
-    )?
-    $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanCollection() when $default != null:
-        return $default(
-          _that.info,
-          _that.item,
-          _that.event,
-          _that.variable,
-          _that.auth,
-          _that.protocolProfileBehavior,
-        );
       case _:
         return orElse();
     }
@@ -326,30 +262,9 @@ extension PostmanCollectionPatterns on PostmanCollection {
   /// ```
 
   @optionalTypeArgs
-  TResult when<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanCollection.infoKey_) PostmanInfo info,
-      @JsonKey(name: PostmanCollection.itemKey_) List<PostmanItems> item,
-      @JsonKey(name: PostmanCollection.eventKey_) PostmanEventList? event,
-      @JsonKey(name: PostmanCollection.variableKey_)
-      PostmanVariableList? variable,
-      @JsonKey(name: PostmanCollection.authKey_) PostmanAuth? auth,
-      @JsonKey(name: PostmanCollection.protocolProfileBehaviorKey_)
-      PostmanProtocolProfileBehavior? protocolProfileBehavior,
-    )
-    $default,
-  ) {
+  TResult when<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanCollection():
-        return $default(
-          _that.info,
-          _that.item,
-          _that.event,
-          _that.variable,
-          _that.auth,
-          _that.protocolProfileBehavior,
-        );
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -368,268 +283,11 @@ extension PostmanCollectionPatterns on PostmanCollection {
   /// ```
 
   @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-      @JsonKey(name: PostmanCollection.infoKey_) PostmanInfo info,
-      @JsonKey(name: PostmanCollection.itemKey_) List<PostmanItems> item,
-      @JsonKey(name: PostmanCollection.eventKey_) PostmanEventList? event,
-      @JsonKey(name: PostmanCollection.variableKey_)
-      PostmanVariableList? variable,
-      @JsonKey(name: PostmanCollection.authKey_) PostmanAuth? auth,
-      @JsonKey(name: PostmanCollection.protocolProfileBehaviorKey_)
-      PostmanProtocolProfileBehavior? protocolProfileBehavior,
-    )?
-    $default,
-  ) {
+  TResult? whenOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanCollection() when $default != null:
-        return $default(
-          _that.info,
-          _that.item,
-          _that.event,
-          _that.variable,
-          _that.auth,
-          _that.protocolProfileBehavior,
-        );
       case _:
         return null;
     }
-  }
-}
-
-/// @nodoc
-
-@jsonSerializable
-class _PostmanCollection extends PostmanCollection {
-  const _PostmanCollection({
-    @JsonKey(name: PostmanCollection.infoKey_) required this.info,
-    @JsonKey(name: PostmanCollection.itemKey_) required List<PostmanItems> item,
-    @JsonKey(name: PostmanCollection.eventKey_) PostmanEventList? event,
-    @JsonKey(name: PostmanCollection.variableKey_)
-    PostmanVariableList? variable,
-    @JsonKey(name: PostmanCollection.authKey_) this.auth,
-    @JsonKey(name: PostmanCollection.protocolProfileBehaviorKey_)
-    PostmanProtocolProfileBehavior? protocolProfileBehavior,
-  }) : _item = item,
-       _event = event,
-       _variable = variable,
-       _protocolProfileBehavior = protocolProfileBehavior,
-       super._();
-  factory _PostmanCollection.fromJson(Map<String, dynamic> json) =>
-      _$PostmanCollectionFromJson(json);
-
-  /// info
-  @override
-  @JsonKey(name: PostmanCollection.infoKey_)
-  final PostmanInfo info;
-
-  /// item
-  final List<PostmanItems> _item;
-
-  /// item
-  @override
-  @JsonKey(name: PostmanCollection.itemKey_)
-  List<PostmanItems> get item {
-    if (_item is EqualUnmodifiableListView) return _item;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_item);
-  }
-
-  /// event
-  final PostmanEventList? _event;
-
-  /// event
-  @override
-  @JsonKey(name: PostmanCollection.eventKey_)
-  PostmanEventList? get event {
-    final value = _event;
-    if (value == null) return null;
-    if (_event is EqualUnmodifiableListView) return _event;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
-
-  /// variable
-  final PostmanVariableList? _variable;
-
-  /// variable
-  @override
-  @JsonKey(name: PostmanCollection.variableKey_)
-  PostmanVariableList? get variable {
-    final value = _variable;
-    if (value == null) return null;
-    if (_variable is EqualUnmodifiableListView) return _variable;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
-
-  /// auth
-  @override
-  @JsonKey(name: PostmanCollection.authKey_)
-  final PostmanAuth? auth;
-
-  /// protocolProfileBehavior
-  final PostmanProtocolProfileBehavior? _protocolProfileBehavior;
-
-  /// protocolProfileBehavior
-  @override
-  @JsonKey(name: PostmanCollection.protocolProfileBehaviorKey_)
-  PostmanProtocolProfileBehavior? get protocolProfileBehavior {
-    final value = _protocolProfileBehavior;
-    if (value == null) return null;
-    if (_protocolProfileBehavior is EqualUnmodifiableMapView)
-      return _protocolProfileBehavior;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableMapView(value);
-  }
-
-  /// Create a copy of PostmanCollection
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  _$PostmanCollectionCopyWith<_PostmanCollection> get copyWith =>
-      __$PostmanCollectionCopyWithImpl<_PostmanCollection>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$PostmanCollectionToJson(this);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _PostmanCollection &&
-            (identical(other.info, info) || other.info == info) &&
-            const DeepCollectionEquality().equals(other.item, _item) &&
-            const DeepCollectionEquality().equals(other.event, _event) &&
-            const DeepCollectionEquality().equals(other.variable, _variable) &&
-            (identical(other.auth, auth) || other.auth == auth) &&
-            const DeepCollectionEquality().equals(
-              other.protocolProfileBehavior,
-              _protocolProfileBehavior,
-            ));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode {
-    return Object.hash(
-      runtimeType,
-      info,
-      const DeepCollectionEquality().hash(_item),
-      const DeepCollectionEquality().hash(_event),
-      const DeepCollectionEquality().hash(_variable),
-      auth,
-      const DeepCollectionEquality().hash(_protocolProfileBehavior),
-    );
-  }
-
-  @override
-  String toString() {
-    return 'PostmanCollection(info: $info, item: $item, event: $event, variable: $variable, auth: $auth, protocolProfileBehavior: $protocolProfileBehavior)';
-  }
-}
-
-/// @nodoc
-abstract mixin class _$PostmanCollectionCopyWith<$Res>
-    implements $PostmanCollectionCopyWith<$Res> {
-  factory _$PostmanCollectionCopyWith(
-    _PostmanCollection value,
-    $Res Function(_PostmanCollection) _then,
-  ) = __$PostmanCollectionCopyWithImpl;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: PostmanCollection.infoKey_) PostmanInfo info,
-    @JsonKey(name: PostmanCollection.itemKey_) List<PostmanItems> item,
-    @JsonKey(name: PostmanCollection.eventKey_) PostmanEventList? event,
-    @JsonKey(name: PostmanCollection.variableKey_)
-    PostmanVariableList? variable,
-    @JsonKey(name: PostmanCollection.authKey_) PostmanAuth? auth,
-    @JsonKey(name: PostmanCollection.protocolProfileBehaviorKey_)
-    PostmanProtocolProfileBehavior? protocolProfileBehavior,
-  });
-
-  @override
-  $PostmanInfoCopyWith<$Res> get info;
-  @override
-  $PostmanAuthCopyWith<$Res>? get auth;
-}
-
-/// @nodoc
-class __$PostmanCollectionCopyWithImpl<$Res>
-    implements _$PostmanCollectionCopyWith<$Res> {
-  __$PostmanCollectionCopyWithImpl(this._self, this._then);
-
-  final _PostmanCollection _self;
-  final $Res Function(_PostmanCollection) _then;
-
-  /// Create a copy of PostmanCollection
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $Res call({
-    Object? info = null,
-    Object? item = null,
-    Object? event = freezed,
-    Object? variable = freezed,
-    Object? auth = freezed,
-    Object? protocolProfileBehavior = freezed,
-  }) {
-    return _then(
-      _PostmanCollection(
-        info: null == info
-            ? _self.info
-            : info // ignore: cast_nullable_to_non_nullable
-                  as PostmanInfo,
-        item: null == item
-            ? _self._item
-            : item // ignore: cast_nullable_to_non_nullable
-                  as List<PostmanItems>,
-        event: freezed == event
-            ? _self._event
-            : event // ignore: cast_nullable_to_non_nullable
-                  as PostmanEventList?,
-        variable: freezed == variable
-            ? _self._variable
-            : variable // ignore: cast_nullable_to_non_nullable
-                  as PostmanVariableList?,
-        auth: freezed == auth
-            ? _self.auth
-            : auth // ignore: cast_nullable_to_non_nullable
-                  as PostmanAuth?,
-        protocolProfileBehavior: freezed == protocolProfileBehavior
-            ? _self._protocolProfileBehavior
-            : protocolProfileBehavior // ignore: cast_nullable_to_non_nullable
-                  as PostmanProtocolProfileBehavior?,
-      ),
-    );
-  }
-
-  /// Create a copy of PostmanCollection
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $PostmanInfoCopyWith<$Res> get info {
-    return $PostmanInfoCopyWith<$Res>(_self.info, (value) {
-      return _then(_self.copyWith(info: value));
-    });
-  }
-
-  /// Create a copy of PostmanCollection
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $PostmanAuthCopyWith<$Res>? get auth {
-    if (_self.auth == null) {
-      return null;
-    }
-
-    return $PostmanAuthCopyWith<$Res>(_self.auth!, (value) {
-      return _then(_self.copyWith(auth: value));
-    });
   }
 }

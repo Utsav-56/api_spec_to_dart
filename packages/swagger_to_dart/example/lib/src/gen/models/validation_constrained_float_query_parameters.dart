@@ -22,20 +22,21 @@ part 'validation_constrained_float_query_parameters.freezed.dart';
 part 'validation_constrained_float_query_parameters.g.dart';
 
 @freezed
-abstract class ValidationConstrainedFloatQueryParameters
+@jsonSerializable
+class ValidationConstrainedFloatQueryParameters
     with _$ValidationConstrainedFloatQueryParameters {
-  const ValidationConstrainedFloatQueryParameters._();
-
-  @jsonSerializable
-  const factory ValidationConstrainedFloatQueryParameters({
-    /// value
-    @JsonKey(name: ValidationConstrainedFloatQueryParameters.valueKey_)
-    required double value,
-  }) = _ValidationConstrainedFloatQueryParameters;
+  const ValidationConstrainedFloatQueryParameters({required this.value});
 
   factory ValidationConstrainedFloatQueryParameters.fromJson(
     Map<String, dynamic> json,
   ) => _$ValidationConstrainedFloatQueryParametersFromJson(json);
 
+  /// value
+  @JsonKey(name: ValidationConstrainedFloatQueryParameters.valueKey_)
+  final double value;
+
   static const String valueKey_ = 'value';
+
+  Map<String, dynamic> toJson() =>
+      _$ValidationConstrainedFloatQueryParametersToJson(this);
 }

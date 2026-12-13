@@ -63,46 +63,67 @@ part 'cookie.freezed.dart';
 part 'cookie.g.dart';
 
 @freezed
-abstract class Cookie with _$Cookie {
-  const Cookie._();
-
-  @jsonSerializable
-  const factory Cookie({
-    /// domain
-    @JsonKey(name: Cookie.domainKey_) required String domain,
-
-    /// expires
-    @JsonKey(name: Cookie.expiresKey_) String? expires,
-
-    /// maxAge
-    @JsonKey(name: Cookie.maxAgeKey_) String? maxAge,
-
-    /// hostOnly
-    @JsonKey(name: Cookie.hostOnlyKey_) bool? hostOnly,
-
-    /// httpOnly
-    @JsonKey(name: Cookie.httpOnlyKey_) bool? httpOnly,
-
-    /// name
-    @JsonKey(name: Cookie.nameKey_) String? name,
-
-    /// path
-    @JsonKey(name: Cookie.pathKey_) required String path,
-
-    /// secure
-    @JsonKey(name: Cookie.secureKey_) bool? secure,
-
-    /// session
-    @JsonKey(name: Cookie.sessionKey_) bool? session,
-
-    /// value
-    @JsonKey(name: Cookie.valueKey_) String? value,
-
-    /// extensions
-    @JsonKey(name: Cookie.extensionsKey_) List<dynamic>? extensions,
-  }) = _Cookie;
+@jsonSerializable
+class Cookie with _$Cookie {
+  const Cookie({
+    required this.domain,
+    this.expires,
+    this.maxAge,
+    this.hostOnly,
+    this.httpOnly,
+    this.name,
+    required this.path,
+    this.secure,
+    this.session,
+    this.value,
+    this.extensions,
+  });
 
   factory Cookie.fromJson(Map<String, dynamic> json) => _$CookieFromJson(json);
+
+  /// domain
+  @JsonKey(name: Cookie.domainKey_)
+  final String domain;
+
+  /// expires
+  @JsonKey(name: Cookie.expiresKey_)
+  final String? expires;
+
+  /// maxAge
+  @JsonKey(name: Cookie.maxAgeKey_)
+  final String? maxAge;
+
+  /// hostOnly
+  @JsonKey(name: Cookie.hostOnlyKey_)
+  final bool? hostOnly;
+
+  /// httpOnly
+  @JsonKey(name: Cookie.httpOnlyKey_)
+  final bool? httpOnly;
+
+  /// name
+  @JsonKey(name: Cookie.nameKey_)
+  final String? name;
+
+  /// path
+  @JsonKey(name: Cookie.pathKey_)
+  final String path;
+
+  /// secure
+  @JsonKey(name: Cookie.secureKey_)
+  final bool? secure;
+
+  /// session
+  @JsonKey(name: Cookie.sessionKey_)
+  final bool? session;
+
+  /// value
+  @JsonKey(name: Cookie.valueKey_)
+  final String? value;
+
+  /// extensions
+  @JsonKey(name: Cookie.extensionsKey_)
+  final List<dynamic>? extensions;
 
   static const String domainKey_ = 'domain';
 
@@ -125,4 +146,6 @@ abstract class Cookie with _$Cookie {
   static const String valueKey_ = 'value';
 
   static const String extensionsKey_ = 'extensions';
+
+  Map<String, dynamic> toJson() => _$CookieToJson(this);
 }

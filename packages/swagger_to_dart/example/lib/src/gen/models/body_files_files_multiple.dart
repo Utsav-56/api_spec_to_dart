@@ -32,23 +32,24 @@ part 'body_files_files_multiple.freezed.dart';
 part 'body_files_files_multiple.g.dart';
 
 @freezed
-abstract class BodyFilesFilesMultiple with _$BodyFilesFilesMultiple {
-  const BodyFilesFilesMultiple._();
-
-  @jsonSerializable
-  const factory BodyFilesFilesMultiple({
-    /// files
-    @JsonKey(name: BodyFilesFilesMultiple.filesKey_)
-    required List<MultipartFile> files,
-
-    /// notes
-    @JsonKey(name: BodyFilesFilesMultiple.notesKey_) String? notes,
-  }) = _BodyFilesFilesMultiple;
+@jsonSerializable
+class BodyFilesFilesMultiple with _$BodyFilesFilesMultiple {
+  const BodyFilesFilesMultiple({required this.files, this.notes});
 
   factory BodyFilesFilesMultiple.fromJson(Map<String, dynamic> json) =>
       _$BodyFilesFilesMultipleFromJson(json);
 
+  /// files
+  @JsonKey(name: BodyFilesFilesMultiple.filesKey_)
+  final List<MultipartFile> files;
+
+  /// notes
+  @JsonKey(name: BodyFilesFilesMultiple.notesKey_)
+  final String? notes;
+
   static const String filesKey_ = 'files';
 
   static const String notesKey_ = 'notes';
+
+  Map<String, dynamic> toJson() => _$BodyFilesFilesMultipleToJson(this);
 }

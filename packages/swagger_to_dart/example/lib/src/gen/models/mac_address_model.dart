@@ -22,17 +22,18 @@ part 'mac_address_model.freezed.dart';
 part 'mac_address_model.g.dart';
 
 @freezed
-abstract class MACAddressModel with _$MACAddressModel {
-  const MACAddressModel._();
-
-  @jsonSerializable
-  const factory MACAddressModel({
-    /// macAddress
-    @JsonKey(name: MACAddressModel.macAddressKey_) required String macAddress,
-  }) = _MACAddressModel;
+@jsonSerializable
+class MACAddressModel with _$MACAddressModel {
+  const MACAddressModel({required this.macAddress});
 
   factory MACAddressModel.fromJson(Map<String, dynamic> json) =>
       _$MACAddressModelFromJson(json);
 
+  /// macAddress
+  @JsonKey(name: MACAddressModel.macAddressKey_)
+  final String macAddress;
+
   static const String macAddressKey_ = 'mac_address';
+
+  Map<String, dynamic> toJson() => _$MACAddressModelToJson(this);
 }

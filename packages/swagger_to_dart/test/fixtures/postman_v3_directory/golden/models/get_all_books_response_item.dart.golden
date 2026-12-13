@@ -27,26 +27,33 @@ part 'get_all_books_response_item.freezed.dart';
 part 'get_all_books_response_item.g.dart';
 
 @freezed
-abstract class GetAllBooksResponseItem with _$GetAllBooksResponseItem {
-  const GetAllBooksResponseItem._();
-
-  @jsonSerializable
-  const factory GetAllBooksResponseItem({
-    /// id
-    @JsonKey(name: GetAllBooksResponseItem.idKey_) int? id,
-
-    /// title
-    @JsonKey(name: GetAllBooksResponseItem.titleKey_) String? title,
-
-    /// author
-    @JsonKey(name: GetAllBooksResponseItem.authorKey_) String? author,
-
-    /// published
-    @JsonKey(name: GetAllBooksResponseItem.publishedKey_) DateTime? published,
-  }) = _GetAllBooksResponseItem;
+@jsonSerializable
+class GetAllBooksResponseItem with _$GetAllBooksResponseItem {
+  const GetAllBooksResponseItem({
+    this.id,
+    this.title,
+    this.author,
+    this.published,
+  });
 
   factory GetAllBooksResponseItem.fromJson(Map<String, dynamic> json) =>
       _$GetAllBooksResponseItemFromJson(json);
+
+  /// id
+  @JsonKey(name: GetAllBooksResponseItem.idKey_)
+  final int? id;
+
+  /// title
+  @JsonKey(name: GetAllBooksResponseItem.titleKey_)
+  final String? title;
+
+  /// author
+  @JsonKey(name: GetAllBooksResponseItem.authorKey_)
+  final String? author;
+
+  /// published
+  @JsonKey(name: GetAllBooksResponseItem.publishedKey_)
+  final DateTime? published;
 
   static const String idKey_ = 'id';
 
@@ -55,4 +62,6 @@ abstract class GetAllBooksResponseItem with _$GetAllBooksResponseItem {
   static const String authorKey_ = 'author';
 
   static const String publishedKey_ = 'published';
+
+  Map<String, dynamic> toJson() => _$GetAllBooksResponseItemToJson(this);
 }

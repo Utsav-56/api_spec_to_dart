@@ -47,29 +47,38 @@ part 'settings.freezed.dart';
 part 'settings.g.dart';
 
 @freezed
-abstract class Settings with _$Settings {
-  const Settings._();
-
-  @jsonSerializable
-  const factory Settings({
-    /// home
-    @JsonKey(name: Settings.homeKey_) Uri? home,
-
-    /// since
-    @JsonKey(name: Settings.sinceKey_) DateTime? since,
-
-    /// tags
-    @JsonKey(name: Settings.tagsKey_) List<SettingsTags>? tags,
-
-    /// owner
-    @JsonKey(name: Settings.ownerKey_) Owner? owner,
-
-    /// name
-    @Default('kept') @JsonKey(name: Settings.nameKey_) String name,
-  }) = _Settings;
+@jsonSerializable
+class Settings with _$Settings {
+  const Settings({
+    this.home,
+    this.since,
+    this.tags,
+    this.owner,
+    this.name = 'kept',
+  });
 
   factory Settings.fromJson(Map<String, dynamic> json) =>
       _$SettingsFromJson(json);
+
+  /// home
+  @JsonKey(name: Settings.homeKey_)
+  final Uri? home;
+
+  /// since
+  @JsonKey(name: Settings.sinceKey_)
+  final DateTime? since;
+
+  /// tags
+  @JsonKey(name: Settings.tagsKey_)
+  final List<SettingsTags>? tags;
+
+  /// owner
+  @JsonKey(name: Settings.ownerKey_)
+  final Owner? owner;
+
+  /// name
+  @JsonKey(name: Settings.nameKey_)
+  final String name;
 
   static const String homeKey_ = 'home';
 
@@ -80,4 +89,6 @@ abstract class Settings with _$Settings {
   static const String ownerKey_ = 'owner';
 
   static const String nameKey_ = 'name';
+
+  Map<String, dynamic> toJson() => _$SettingsToJson(this);
 }

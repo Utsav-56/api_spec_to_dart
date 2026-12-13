@@ -42,33 +42,37 @@ part 'validation_param_query_query_parameters.freezed.dart';
 part 'validation_param_query_query_parameters.g.dart';
 
 @freezed
-abstract class ValidationParamQueryQueryParameters
+@jsonSerializable
+class ValidationParamQueryQueryParameters
     with _$ValidationParamQueryQueryParameters {
-  const ValidationParamQueryQueryParameters._();
-
-  @jsonSerializable
-  const factory ValidationParamQueryQueryParameters({
-    /// q
-    @JsonKey(name: ValidationParamQueryQueryParameters.qKey_) String? q,
-
-    /// skip
-    @Default(0)
-    @JsonKey(name: ValidationParamQueryQueryParameters.skipKey_)
-    int skip,
-
-    /// limit
-    @Default(10)
-    @JsonKey(name: ValidationParamQueryQueryParameters.limitKey_)
-    int limit,
-  }) = _ValidationParamQueryQueryParameters;
+  const ValidationParamQueryQueryParameters({
+    this.q,
+    this.skip = 0,
+    this.limit = 10,
+  });
 
   factory ValidationParamQueryQueryParameters.fromJson(
     Map<String, dynamic> json,
   ) => _$ValidationParamQueryQueryParametersFromJson(json);
+
+  /// q
+  @JsonKey(name: ValidationParamQueryQueryParameters.qKey_)
+  final String? q;
+
+  /// skip
+  @JsonKey(name: ValidationParamQueryQueryParameters.skipKey_)
+  final int skip;
+
+  /// limit
+  @JsonKey(name: ValidationParamQueryQueryParameters.limitKey_)
+  final int limit;
 
   static const String qKey_ = 'q';
 
   static const String skipKey_ = 'skip';
 
   static const String limitKey_ = 'limit';
+
+  Map<String, dynamic> toJson() =>
+      _$ValidationParamQueryQueryParametersToJson(this);
 }

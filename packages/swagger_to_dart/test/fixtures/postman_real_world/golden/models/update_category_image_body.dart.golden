@@ -21,22 +21,24 @@ part 'update_category_image_body.freezed.dart';
 part 'update_category_image_body.g.dart';
 
 @freezed
-abstract class UpdateCategoryImageBody with _$UpdateCategoryImageBody {
-  const UpdateCategoryImageBody._();
-
-  @jsonSerializable
-  const factory UpdateCategoryImageBody({
-    /// image
-    @JsonKey(name: UpdateCategoryImageBody.imageKey_) MultipartFile? image,
-
-    /// categoryId
-    @JsonKey(name: UpdateCategoryImageBody.categoryIdKey_) int? categoryId,
-  }) = _UpdateCategoryImageBody;
+@jsonSerializable
+class UpdateCategoryImageBody with _$UpdateCategoryImageBody {
+  const UpdateCategoryImageBody({this.image, this.categoryId});
 
   factory UpdateCategoryImageBody.fromJson(Map<String, dynamic> json) =>
       _$UpdateCategoryImageBodyFromJson(json);
 
+  /// image
+  @JsonKey(name: UpdateCategoryImageBody.imageKey_)
+  final MultipartFile? image;
+
+  /// categoryId
+  @JsonKey(name: UpdateCategoryImageBody.categoryIdKey_)
+  final int? categoryId;
+
   static const String imageKey_ = 'image';
 
   static const String categoryIdKey_ = 'category_id';
+
+  Map<String, dynamic> toJson() => _$UpdateCategoryImageBodyToJson(this);
 }

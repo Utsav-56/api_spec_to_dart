@@ -21,17 +21,18 @@ part 'item_response.freezed.dart';
 part 'item_response.g.dart';
 
 @freezed
-abstract class ItemResponse with _$ItemResponse {
-  const ItemResponse._();
-
-  @jsonSerializable
-  const factory ItemResponse({
-    /// name
-    @JsonKey(name: ItemResponse.nameKey_) required String name,
-  }) = _ItemResponse;
+@jsonSerializable
+class ItemResponse with _$ItemResponse {
+  const ItemResponse({required this.name});
 
   factory ItemResponse.fromJson(Map<String, dynamic> json) =>
       _$ItemResponseFromJson(json);
 
+  /// name
+  @JsonKey(name: ItemResponse.nameKey_)
+  final String name;
+
   static const String nameKey_ = 'name';
+
+  Map<String, dynamic> toJson() => _$ItemResponseToJson(this);
 }

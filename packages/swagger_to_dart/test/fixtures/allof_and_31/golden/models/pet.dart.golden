@@ -28,26 +28,29 @@ part 'pet.freezed.dart';
 part 'pet.g.dart';
 
 @freezed
-abstract class Pet with _$Pet {
-  const Pet._();
-
-  @jsonSerializable
-  const factory Pet({
-    /// id
-    @JsonKey(name: Pet.idKey_) required int id,
-
-    /// name
-    @JsonKey(name: Pet.nameKey_) required String name,
-
-    /// owner
-    @JsonKey(name: Pet.ownerKey_) Owner? owner,
-  }) = _Pet;
+@jsonSerializable
+class Pet with _$Pet {
+  const Pet({required this.id, required this.name, this.owner});
 
   factory Pet.fromJson(Map<String, dynamic> json) => _$PetFromJson(json);
+
+  /// id
+  @JsonKey(name: Pet.idKey_)
+  final int id;
+
+  /// name
+  @JsonKey(name: Pet.nameKey_)
+  final String name;
+
+  /// owner
+  @JsonKey(name: Pet.ownerKey_)
+  final Owner? owner;
 
   static const String idKey_ = 'id';
 
   static const String nameKey_ = 'name';
 
   static const String ownerKey_ = 'owner';
+
+  Map<String, dynamic> toJson() => _$PetToJson(this);
 }

@@ -27,17 +27,18 @@ part 'graph_response.freezed.dart';
 part 'graph_response.g.dart';
 
 @freezed
-abstract class GraphResponse with _$GraphResponse {
-  const GraphResponse._();
-
-  @jsonSerializable
-  const factory GraphResponse({
-    /// data
-    @JsonKey(name: GraphResponse.dataKey_) GraphResponseData? data,
-  }) = _GraphResponse;
+@jsonSerializable
+class GraphResponse with _$GraphResponse {
+  const GraphResponse({this.data});
 
   factory GraphResponse.fromJson(Map<String, dynamic> json) =>
       _$GraphResponseFromJson(json);
 
+  /// data
+  @JsonKey(name: GraphResponse.dataKey_)
+  final GraphResponseData? data;
+
   static const String dataKey_ = 'data';
+
+  Map<String, dynamic> toJson() => _$GraphResponseToJson(this);
 }

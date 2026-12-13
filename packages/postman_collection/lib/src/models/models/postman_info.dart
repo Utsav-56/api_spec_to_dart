@@ -38,29 +38,38 @@ part 'postman_info.freezed.dart';
 part 'postman_info.g.dart';
 
 @freezed
-abstract class PostmanInfo with _$PostmanInfo {
-  const PostmanInfo._();
-
-  @jsonSerializable
-  const factory PostmanInfo({
-    /// name
-    @JsonKey(name: PostmanInfo.nameKey_) required String name,
-
-    /// postmanId
-    @JsonKey(name: PostmanInfo.postmanIdKey_) String? postmanId,
-
-    /// description
-    @JsonKey(name: PostmanInfo.descriptionKey_) PostmanDescription? description,
-
-    /// version
-    @JsonKey(name: PostmanInfo.versionKey_) PostmanVersion? version,
-
-    /// schema
-    @JsonKey(name: PostmanInfo.schemaKey_) required String schema,
-  }) = _PostmanInfo;
+@jsonSerializable
+class PostmanInfo with _$PostmanInfo {
+  const PostmanInfo({
+    required this.name,
+    this.postmanId,
+    this.description,
+    this.version,
+    required this.schema,
+  });
 
   factory PostmanInfo.fromJson(Map<String, dynamic> json) =>
       _$PostmanInfoFromJson(json);
+
+  /// name
+  @JsonKey(name: PostmanInfo.nameKey_)
+  final String name;
+
+  /// postmanId
+  @JsonKey(name: PostmanInfo.postmanIdKey_)
+  final String? postmanId;
+
+  /// description
+  @JsonKey(name: PostmanInfo.descriptionKey_)
+  final PostmanDescription? description;
+
+  /// version
+  @JsonKey(name: PostmanInfo.versionKey_)
+  final PostmanVersion? version;
+
+  /// schema
+  @JsonKey(name: PostmanInfo.schemaKey_)
+  final String schema;
 
   static const String nameKey_ = 'name';
 
@@ -71,4 +80,6 @@ abstract class PostmanInfo with _$PostmanInfo {
   static const String versionKey_ = 'version';
 
   static const String schemaKey_ = 'schema';
+
+  Map<String, dynamic> toJson() => _$PostmanInfoToJson(this);
 }

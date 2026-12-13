@@ -49,29 +49,38 @@ part 'postman_certificate.freezed.dart';
 part 'postman_certificate.g.dart';
 
 @freezed
-abstract class PostmanCertificate with _$PostmanCertificate {
-  const PostmanCertificate._();
-
-  @jsonSerializable
-  const factory PostmanCertificate({
-    /// name
-    @JsonKey(name: PostmanCertificate.nameKey_) String? name,
-
-    /// matches
-    @JsonKey(name: PostmanCertificate.matchesKey_) List<String>? matches,
-
-    /// key
-    @JsonKey(name: PostmanCertificate.keyKey_) PostmanCertificateKey? key,
-
-    /// cert
-    @JsonKey(name: PostmanCertificate.certKey_) PostmanCertificateCert? cert,
-
-    /// passphrase
-    @JsonKey(name: PostmanCertificate.passphraseKey_) String? passphrase,
-  }) = _PostmanCertificate;
+@jsonSerializable
+class PostmanCertificate with _$PostmanCertificate {
+  const PostmanCertificate({
+    this.name,
+    this.matches,
+    this.key,
+    this.cert,
+    this.passphrase,
+  });
 
   factory PostmanCertificate.fromJson(Map<String, dynamic> json) =>
       _$PostmanCertificateFromJson(json);
+
+  /// name
+  @JsonKey(name: PostmanCertificate.nameKey_)
+  final String? name;
+
+  /// matches
+  @JsonKey(name: PostmanCertificate.matchesKey_)
+  final List<String>? matches;
+
+  /// key
+  @JsonKey(name: PostmanCertificate.keyKey_)
+  final PostmanCertificateKey? key;
+
+  /// cert
+  @JsonKey(name: PostmanCertificate.certKey_)
+  final PostmanCertificateCert? cert;
+
+  /// passphrase
+  @JsonKey(name: PostmanCertificate.passphraseKey_)
+  final String? passphrase;
 
   static const String nameKey_ = 'name';
 
@@ -82,4 +91,6 @@ abstract class PostmanCertificate with _$PostmanCertificate {
   static const String certKey_ = 'cert';
 
   static const String passphraseKey_ = 'passphrase';
+
+  Map<String, dynamic> toJson() => _$PostmanCertificateToJson(this);
 }

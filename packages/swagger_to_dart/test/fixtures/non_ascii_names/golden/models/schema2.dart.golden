@@ -17,17 +17,18 @@ part 'schema2.freezed.dart';
 part 'schema2.g.dart';
 
 @freezed
-abstract class Schema2 with _$Schema2 {
-  const Schema2._();
-
-  @jsonSerializable
-  const factory Schema2({
-    /// id
-    @JsonKey(name: Schema2.idKey_) int? id,
-  }) = _Schema2;
+@jsonSerializable
+class Schema2 with _$Schema2 {
+  const Schema2({this.id});
 
   factory Schema2.fromJson(Map<String, dynamic> json) =>
       _$Schema2FromJson(json);
 
+  /// id
+  @JsonKey(name: Schema2.idKey_)
+  final int? id;
+
   static const String idKey_ = 'id';
+
+  Map<String, dynamic> toJson() => _$Schema2ToJson(this);
 }

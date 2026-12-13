@@ -108,38 +108,53 @@ part 'url_object_value.freezed.dart';
 part 'url_object_value.g.dart';
 
 @freezed
-abstract class UrlObjectValue with _$UrlObjectValue {
-  const UrlObjectValue._();
-
-  @jsonSerializable
-  const factory UrlObjectValue({
-    /// raw
-    @JsonKey(name: UrlObjectValue.rawKey_) String? raw,
-
-    /// protocol
-    @JsonKey(name: UrlObjectValue.protocolKey_) String? protocol,
-
-    /// host
-    @JsonKey(name: UrlObjectValue.hostKey_) Host? host,
-
-    /// path
-    @JsonKey(name: UrlObjectValue.pathKey_) UrlObjectValuePath? path,
-
-    /// port
-    @JsonKey(name: UrlObjectValue.portKey_) String? port,
-
-    /// query
-    @JsonKey(name: UrlObjectValue.queryKey_) List<QueryParam>? query,
-
-    /// hash
-    @JsonKey(name: UrlObjectValue.hashKey_) String? hash,
-
-    /// variable
-    @JsonKey(name: UrlObjectValue.variableKey_) List<Variable>? variable,
-  }) = _UrlObjectValue;
+@jsonSerializable
+class UrlObjectValue with _$UrlObjectValue {
+  const UrlObjectValue({
+    this.raw,
+    this.protocol,
+    this.host,
+    this.path,
+    this.port,
+    this.query,
+    this.hash,
+    this.variable,
+  });
 
   factory UrlObjectValue.fromJson(Map<String, dynamic> json) =>
       _$UrlObjectValueFromJson(json);
+
+  /// raw
+  @JsonKey(name: UrlObjectValue.rawKey_)
+  final String? raw;
+
+  /// protocol
+  @JsonKey(name: UrlObjectValue.protocolKey_)
+  final String? protocol;
+
+  /// host
+  @JsonKey(name: UrlObjectValue.hostKey_)
+  final Host? host;
+
+  /// path
+  @JsonKey(name: UrlObjectValue.pathKey_)
+  final UrlObjectValuePath? path;
+
+  /// port
+  @JsonKey(name: UrlObjectValue.portKey_)
+  final String? port;
+
+  /// query
+  @JsonKey(name: UrlObjectValue.queryKey_)
+  final List<QueryParam>? query;
+
+  /// hash
+  @JsonKey(name: UrlObjectValue.hashKey_)
+  final String? hash;
+
+  /// variable
+  @JsonKey(name: UrlObjectValue.variableKey_)
+  final List<Variable>? variable;
 
   static const String rawKey_ = 'raw';
 
@@ -156,4 +171,6 @@ abstract class UrlObjectValue with _$UrlObjectValue {
   static const String hashKey_ = 'hash';
 
   static const String variableKey_ = 'variable';
+
+  Map<String, dynamic> toJson() => _$UrlObjectValueToJson(this);
 }

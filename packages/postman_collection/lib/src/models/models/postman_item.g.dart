@@ -6,7 +6,7 @@ part of 'postman_item.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_PostmanItem _$PostmanItemFromJson(Map<String, dynamic> json) => _PostmanItem(
+PostmanItem _$PostmanItemFromJson(Map<String, dynamic> json) => PostmanItem(
   id: json['id'] as String?,
   name: json['name'] as String?,
   description: json['description'] == null
@@ -26,7 +26,7 @@ _PostmanItem _$PostmanItemFromJson(Map<String, dynamic> json) => _PostmanItem(
       json['protocolProfileBehavior'] as Map<String, dynamic>?,
 );
 
-Map<String, dynamic> _$PostmanItemToJson(_PostmanItem instance) =>
+Map<String, dynamic> _$PostmanItemToJson(PostmanItem instance) =>
     <String, dynamic>{
       'id': ?instance.id,
       'name': ?instance.name,

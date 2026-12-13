@@ -23,27 +23,30 @@ part 'update_category_body.freezed.dart';
 part 'update_category_body.g.dart';
 
 @freezed
-abstract class UpdateCategoryBody with _$UpdateCategoryBody {
-  const UpdateCategoryBody._();
-
-  @jsonSerializable
-  const factory UpdateCategoryBody({
-    /// enName
-    @JsonKey(name: UpdateCategoryBody.enNameKey_) String? enName,
-
-    /// arName
-    @JsonKey(name: UpdateCategoryBody.arNameKey_) String? arName,
-
-    /// kurName
-    @JsonKey(name: UpdateCategoryBody.kurNameKey_) String? kurName,
-  }) = _UpdateCategoryBody;
+@jsonSerializable
+class UpdateCategoryBody with _$UpdateCategoryBody {
+  const UpdateCategoryBody({this.enName, this.arName, this.kurName});
 
   factory UpdateCategoryBody.fromJson(Map<String, dynamic> json) =>
       _$UpdateCategoryBodyFromJson(json);
+
+  /// enName
+  @JsonKey(name: UpdateCategoryBody.enNameKey_)
+  final String? enName;
+
+  /// arName
+  @JsonKey(name: UpdateCategoryBody.arNameKey_)
+  final String? arName;
+
+  /// kurName
+  @JsonKey(name: UpdateCategoryBody.kurNameKey_)
+  final String? kurName;
 
   static const String enNameKey_ = 'en_name';
 
   static const String arNameKey_ = 'ar_name';
 
   static const String kurNameKey_ = 'kur_name';
+
+  Map<String, dynamic> toJson() => _$UpdateCategoryBodyToJson(this);
 }

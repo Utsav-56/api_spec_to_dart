@@ -20,18 +20,18 @@ part 'assign_category_to_seller_body.freezed.dart';
 part 'assign_category_to_seller_body.g.dart';
 
 @freezed
-abstract class AssignCategoryToSellerBody with _$AssignCategoryToSellerBody {
-  const AssignCategoryToSellerBody._();
-
-  @jsonSerializable
-  const factory AssignCategoryToSellerBody({
-    /// categories
-    @JsonKey(name: AssignCategoryToSellerBody.categoriesKey_)
-    List<int>? categories,
-  }) = _AssignCategoryToSellerBody;
+@jsonSerializable
+class AssignCategoryToSellerBody with _$AssignCategoryToSellerBody {
+  const AssignCategoryToSellerBody({this.categories});
 
   factory AssignCategoryToSellerBody.fromJson(Map<String, dynamic> json) =>
       _$AssignCategoryToSellerBodyFromJson(json);
 
+  /// categories
+  @JsonKey(name: AssignCategoryToSellerBody.categoriesKey_)
+  final List<int>? categories;
+
   static const String categoriesKey_ = 'categories';
+
+  Map<String, dynamic> toJson() => _$AssignCategoryToSellerBodyToJson(this);
 }

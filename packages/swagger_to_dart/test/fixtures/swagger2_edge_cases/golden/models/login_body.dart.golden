@@ -27,27 +27,30 @@ part 'login_body.freezed.dart';
 part 'login_body.g.dart';
 
 @freezed
-abstract class LoginBody with _$LoginBody {
-  const LoginBody._();
-
-  @jsonSerializable
-  const factory LoginBody({
-    /// username
-    @JsonKey(name: LoginBody.usernameKey_) required String username,
-
-    /// remember
-    @Default(false) @JsonKey(name: LoginBody.rememberKey_) bool remember,
-
-    /// note
-    @JsonKey(name: LoginBody.noteKey_) String? note,
-  }) = _LoginBody;
+@jsonSerializable
+class LoginBody with _$LoginBody {
+  const LoginBody({required this.username, this.remember = false, this.note});
 
   factory LoginBody.fromJson(Map<String, dynamic> json) =>
       _$LoginBodyFromJson(json);
+
+  /// username
+  @JsonKey(name: LoginBody.usernameKey_)
+  final String username;
+
+  /// remember
+  @JsonKey(name: LoginBody.rememberKey_)
+  final bool remember;
+
+  /// note
+  @JsonKey(name: LoginBody.noteKey_)
+  final String? note;
 
   static const String usernameKey_ = 'username';
 
   static const String rememberKey_ = 'remember';
 
   static const String noteKey_ = 'note';
+
+  Map<String, dynamic> toJson() => _$LoginBodyToJson(this);
 }

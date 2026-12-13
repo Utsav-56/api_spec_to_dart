@@ -38,37 +38,52 @@ part 'owner.freezed.dart';
 part 'owner.g.dart';
 
 @freezed
-abstract class Owner with _$Owner {
-  const Owner._();
-
-  @jsonSerializable
-  const factory Owner({
-    /// pets
-    @JsonKey(name: Owner.petsKey_) Pets? pets,
-
-    /// tags
-    @JsonKey(name: Owner.tagsKey_) Tags? tags,
-
-    /// id
-    @JsonKey(name: Owner.idKey_) PetId? id,
-
-    /// best
-    @JsonKey(name: Owner.bestKey_) Animal? best,
-
-    /// levels
-    @JsonKey(name: Owner.levelsKey_) Levels? levels,
-
-    /// method
-    @JsonKey(name: Owner.methodKey_) Method2? method,
-
-    /// scalar
-    @JsonKey(name: Owner.scalarKey_) Scalar? scalar,
-
-    /// behavior
-    @JsonKey(name: Owner.behaviorKey_) Behavior? behavior,
-  }) = _Owner;
+@jsonSerializable
+class Owner with _$Owner {
+  const Owner({
+    this.pets,
+    this.tags,
+    this.id,
+    this.best,
+    this.levels,
+    this.method,
+    this.scalar,
+    this.behavior,
+  });
 
   factory Owner.fromJson(Map<String, dynamic> json) => _$OwnerFromJson(json);
+
+  /// pets
+  @JsonKey(name: Owner.petsKey_)
+  final Pets? pets;
+
+  /// tags
+  @JsonKey(name: Owner.tagsKey_)
+  final Tags? tags;
+
+  /// id
+  @JsonKey(name: Owner.idKey_)
+  final PetId? id;
+
+  /// best
+  @JsonKey(name: Owner.bestKey_)
+  final Animal? best;
+
+  /// levels
+  @JsonKey(name: Owner.levelsKey_)
+  final Levels? levels;
+
+  /// method
+  @JsonKey(name: Owner.methodKey_)
+  final Method2? method;
+
+  /// scalar
+  @JsonKey(name: Owner.scalarKey_)
+  final Scalar? scalar;
+
+  /// behavior
+  @JsonKey(name: Owner.behaviorKey_)
+  final Behavior? behavior;
 
   static const String petsKey_ = 'pets';
 
@@ -85,4 +100,6 @@ abstract class Owner with _$Owner {
   static const String scalarKey_ = 'scalar';
 
   static const String behaviorKey_ = 'behavior';
+
+  Map<String, dynamic> toJson() => _$OwnerToJson(this);
 }

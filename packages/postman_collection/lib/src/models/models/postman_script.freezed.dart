@@ -14,26 +14,6 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$PostmanScript {
-  /// id
-  @JsonKey(name: PostmanScript.idKey_)
-  String? get id;
-
-  /// type
-  @JsonKey(name: PostmanScript.typeKey_)
-  String? get type;
-
-  /// exec
-  @JsonKey(name: PostmanScript.execKey_)
-  PostmanScriptExec? get exec;
-
-  /// src
-  @JsonKey(name: PostmanScript.srcKey_)
-  PostmanUrl? get src;
-
-  /// name
-  @JsonKey(name: PostmanScript.nameKey_)
-  String? get name;
-
   /// Create a copy of PostmanScript
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -43,9 +23,6 @@ mixin _$PostmanScript {
         this as PostmanScript,
         _$identity,
       );
-
-  /// Serializes this PostmanScript to a JSON map.
-  Map<String, dynamic> toJson();
 
   @override
   bool operator ==(Object other) {
@@ -89,11 +66,11 @@ abstract mixin class $PostmanScriptCopyWith<$Res> {
   ) = _$PostmanScriptCopyWithImpl;
   @useResult
   $Res call({
-    @JsonKey(name: PostmanScript.idKey_) String? id,
-    @JsonKey(name: PostmanScript.typeKey_) String? type,
-    @JsonKey(name: PostmanScript.execKey_) PostmanScriptExec? exec,
-    @JsonKey(name: PostmanScript.srcKey_) PostmanUrl? src,
-    @JsonKey(name: PostmanScript.nameKey_) String? name,
+    String? id,
+    String? type,
+    PostmanScriptExec? exec,
+    PostmanUrl? src,
+    String? name,
   });
 }
 
@@ -158,14 +135,9 @@ extension PostmanScriptPatterns on PostmanScript {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>(
-    TResult Function(_PostmanScript value)? $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanScript() when $default != null:
-        return $default(_that);
       case _:
         return orElse();
     }
@@ -185,13 +157,9 @@ extension PostmanScriptPatterns on PostmanScript {
   /// ```
 
   @optionalTypeArgs
-  TResult map<TResult extends Object?>(
-    TResult Function(_PostmanScript value) $default,
-  ) {
+  TResult map<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanScript():
-        return $default(_that);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -210,13 +178,9 @@ extension PostmanScriptPatterns on PostmanScript {
   /// ```
 
   @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>(
-    TResult? Function(_PostmanScript value)? $default,
-  ) {
+  TResult? mapOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanScript() when $default != null:
-        return $default(_that);
       case _:
         return null;
     }
@@ -235,27 +199,9 @@ extension PostmanScriptPatterns on PostmanScript {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanScript.idKey_) String? id,
-      @JsonKey(name: PostmanScript.typeKey_) String? type,
-      @JsonKey(name: PostmanScript.execKey_) PostmanScriptExec? exec,
-      @JsonKey(name: PostmanScript.srcKey_) PostmanUrl? src,
-      @JsonKey(name: PostmanScript.nameKey_) String? name,
-    )?
-    $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanScript() when $default != null:
-        return $default(
-          _that.id,
-          _that.type,
-          _that.exec,
-          _that.src,
-          _that.name,
-        );
       case _:
         return orElse();
     }
@@ -275,26 +221,9 @@ extension PostmanScriptPatterns on PostmanScript {
   /// ```
 
   @optionalTypeArgs
-  TResult when<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanScript.idKey_) String? id,
-      @JsonKey(name: PostmanScript.typeKey_) String? type,
-      @JsonKey(name: PostmanScript.execKey_) PostmanScriptExec? exec,
-      @JsonKey(name: PostmanScript.srcKey_) PostmanUrl? src,
-      @JsonKey(name: PostmanScript.nameKey_) String? name,
-    )
-    $default,
-  ) {
+  TResult when<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanScript():
-        return $default(
-          _that.id,
-          _that.type,
-          _that.exec,
-          _that.src,
-          _that.name,
-        );
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -313,168 +242,11 @@ extension PostmanScriptPatterns on PostmanScript {
   /// ```
 
   @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-      @JsonKey(name: PostmanScript.idKey_) String? id,
-      @JsonKey(name: PostmanScript.typeKey_) String? type,
-      @JsonKey(name: PostmanScript.execKey_) PostmanScriptExec? exec,
-      @JsonKey(name: PostmanScript.srcKey_) PostmanUrl? src,
-      @JsonKey(name: PostmanScript.nameKey_) String? name,
-    )?
-    $default,
-  ) {
+  TResult? whenOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanScript() when $default != null:
-        return $default(
-          _that.id,
-          _that.type,
-          _that.exec,
-          _that.src,
-          _that.name,
-        );
       case _:
         return null;
     }
-  }
-}
-
-/// @nodoc
-
-@jsonSerializable
-class _PostmanScript extends PostmanScript {
-  const _PostmanScript({
-    @JsonKey(name: PostmanScript.idKey_) this.id,
-    @JsonKey(name: PostmanScript.typeKey_) this.type,
-    @JsonKey(name: PostmanScript.execKey_) this.exec,
-    @JsonKey(name: PostmanScript.srcKey_) this.src,
-    @JsonKey(name: PostmanScript.nameKey_) this.name,
-  }) : super._();
-  factory _PostmanScript.fromJson(Map<String, dynamic> json) =>
-      _$PostmanScriptFromJson(json);
-
-  /// id
-  @override
-  @JsonKey(name: PostmanScript.idKey_)
-  final String? id;
-
-  /// type
-  @override
-  @JsonKey(name: PostmanScript.typeKey_)
-  final String? type;
-
-  /// exec
-  @override
-  @JsonKey(name: PostmanScript.execKey_)
-  final PostmanScriptExec? exec;
-
-  /// src
-  @override
-  @JsonKey(name: PostmanScript.srcKey_)
-  final PostmanUrl? src;
-
-  /// name
-  @override
-  @JsonKey(name: PostmanScript.nameKey_)
-  final String? name;
-
-  /// Create a copy of PostmanScript
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  _$PostmanScriptCopyWith<_PostmanScript> get copyWith =>
-      __$PostmanScriptCopyWithImpl<_PostmanScript>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$PostmanScriptToJson(this);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _PostmanScript &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.type, type) || other.type == type) &&
-            (identical(other.exec, exec) || other.exec == exec) &&
-            (identical(other.src, src) || other.src == src) &&
-            (identical(other.name, name) || other.name == name));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode {
-    return Object.hash(runtimeType, id, type, exec, src, name);
-  }
-
-  @override
-  String toString() {
-    return 'PostmanScript(id: $id, type: $type, exec: $exec, src: $src, name: $name)';
-  }
-}
-
-/// @nodoc
-abstract mixin class _$PostmanScriptCopyWith<$Res>
-    implements $PostmanScriptCopyWith<$Res> {
-  factory _$PostmanScriptCopyWith(
-    _PostmanScript value,
-    $Res Function(_PostmanScript) _then,
-  ) = __$PostmanScriptCopyWithImpl;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: PostmanScript.idKey_) String? id,
-    @JsonKey(name: PostmanScript.typeKey_) String? type,
-    @JsonKey(name: PostmanScript.execKey_) PostmanScriptExec? exec,
-    @JsonKey(name: PostmanScript.srcKey_) PostmanUrl? src,
-    @JsonKey(name: PostmanScript.nameKey_) String? name,
-  });
-}
-
-/// @nodoc
-class __$PostmanScriptCopyWithImpl<$Res>
-    implements _$PostmanScriptCopyWith<$Res> {
-  __$PostmanScriptCopyWithImpl(this._self, this._then);
-
-  final _PostmanScript _self;
-  final $Res Function(_PostmanScript) _then;
-
-  /// Create a copy of PostmanScript
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $Res call({
-    Object? id = freezed,
-    Object? type = freezed,
-    Object? exec = freezed,
-    Object? src = freezed,
-    Object? name = freezed,
-  }) {
-    return _then(
-      _PostmanScript(
-        id: freezed == id
-            ? _self.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        type: freezed == type
-            ? _self.type
-            : type // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        exec: freezed == exec
-            ? _self.exec
-            : exec // ignore: cast_nullable_to_non_nullable
-                  as PostmanScriptExec?,
-        src: freezed == src
-            ? _self.src
-            : src // ignore: cast_nullable_to_non_nullable
-                  as PostmanUrl?,
-        name: freezed == name
-            ? _self.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
   }
 }

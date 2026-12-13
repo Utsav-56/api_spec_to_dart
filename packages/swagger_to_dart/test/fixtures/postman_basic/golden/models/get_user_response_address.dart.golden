@@ -17,17 +17,18 @@ part 'get_user_response_address.freezed.dart';
 part 'get_user_response_address.g.dart';
 
 @freezed
-abstract class GetUserResponseAddress with _$GetUserResponseAddress {
-  const GetUserResponseAddress._();
-
-  @jsonSerializable
-  const factory GetUserResponseAddress({
-    /// city
-    @JsonKey(name: GetUserResponseAddress.cityKey_) String? city,
-  }) = _GetUserResponseAddress;
+@jsonSerializable
+class GetUserResponseAddress with _$GetUserResponseAddress {
+  const GetUserResponseAddress({this.city});
 
   factory GetUserResponseAddress.fromJson(Map<String, dynamic> json) =>
       _$GetUserResponseAddressFromJson(json);
 
+  /// city
+  @JsonKey(name: GetUserResponseAddress.cityKey_)
+  final String? city;
+
   static const String cityKey_ = 'city';
+
+  Map<String, dynamic> toJson() => _$GetUserResponseAddressToJson(this);
 }

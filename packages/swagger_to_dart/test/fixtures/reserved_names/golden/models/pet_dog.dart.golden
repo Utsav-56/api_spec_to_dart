@@ -17,16 +17,17 @@ part 'pet_dog.freezed.dart';
 part 'pet_dog.g.dart';
 
 @freezed
-abstract class PetDog with _$PetDog {
-  const PetDog._();
-
-  @jsonSerializable
-  const factory PetDog({
-    /// x
-    @JsonKey(name: PetDog.xKey_) String? x,
-  }) = _PetDog;
+@jsonSerializable
+class PetDog with _$PetDog {
+  const PetDog({this.x});
 
   factory PetDog.fromJson(Map<String, dynamic> json) => _$PetDogFromJson(json);
 
+  /// x
+  @JsonKey(name: PetDog.xKey_)
+  final String? x;
+
   static const String xKey_ = 'x';
+
+  Map<String, dynamic> toJson() => _$PetDogToJson(this);
 }

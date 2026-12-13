@@ -34,22 +34,24 @@ part 'payment_card_model.freezed.dart';
 part 'payment_card_model.g.dart';
 
 @freezed
-abstract class PaymentCardModel with _$PaymentCardModel {
-  const PaymentCardModel._();
-
-  @jsonSerializable
-  const factory PaymentCardModel({
-    /// cardNumber
-    @JsonKey(name: PaymentCardModel.cardNumberKey_) required String cardNumber,
-
-    /// cardBrand
-    @JsonKey(name: PaymentCardModel.cardBrandKey_) PaymentCardBrand? cardBrand,
-  }) = _PaymentCardModel;
+@jsonSerializable
+class PaymentCardModel with _$PaymentCardModel {
+  const PaymentCardModel({required this.cardNumber, this.cardBrand});
 
   factory PaymentCardModel.fromJson(Map<String, dynamic> json) =>
       _$PaymentCardModelFromJson(json);
 
+  /// cardNumber
+  @JsonKey(name: PaymentCardModel.cardNumberKey_)
+  final String cardNumber;
+
+  /// cardBrand
+  @JsonKey(name: PaymentCardModel.cardBrandKey_)
+  final PaymentCardBrand? cardBrand;
+
   static const String cardNumberKey_ = 'card_number';
 
   static const String cardBrandKey_ = 'card_brand';
+
+  Map<String, dynamic> toJson() => _$PaymentCardModelToJson(this);
 }

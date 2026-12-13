@@ -21,26 +21,30 @@ part 'update_account_image_all_fields_are_mandatory_body.freezed.dart';
 part 'update_account_image_all_fields_are_mandatory_body.g.dart';
 
 @freezed
-abstract class UpdateAccountImageAllFieldsAreMandatoryBody
+@jsonSerializable
+class UpdateAccountImageAllFieldsAreMandatoryBody
     with _$UpdateAccountImageAllFieldsAreMandatoryBody {
-  const UpdateAccountImageAllFieldsAreMandatoryBody._();
-
-  @jsonSerializable
-  const factory UpdateAccountImageAllFieldsAreMandatoryBody({
-    /// image
-    @JsonKey(name: UpdateAccountImageAllFieldsAreMandatoryBody.imageKey_)
-    MultipartFile? image,
-
-    /// accountId
-    @JsonKey(name: UpdateAccountImageAllFieldsAreMandatoryBody.accountIdKey_)
-    int? accountId,
-  }) = _UpdateAccountImageAllFieldsAreMandatoryBody;
+  const UpdateAccountImageAllFieldsAreMandatoryBody({
+    this.image,
+    this.accountId,
+  });
 
   factory UpdateAccountImageAllFieldsAreMandatoryBody.fromJson(
     Map<String, dynamic> json,
   ) => _$UpdateAccountImageAllFieldsAreMandatoryBodyFromJson(json);
 
+  /// image
+  @JsonKey(name: UpdateAccountImageAllFieldsAreMandatoryBody.imageKey_)
+  final MultipartFile? image;
+
+  /// accountId
+  @JsonKey(name: UpdateAccountImageAllFieldsAreMandatoryBody.accountIdKey_)
+  final int? accountId;
+
   static const String imageKey_ = 'image';
 
   static const String accountIdKey_ = 'account_id';
+
+  Map<String, dynamic> toJson() =>
+      _$UpdateAccountImageAllFieldsAreMandatoryBodyToJson(this);
 }

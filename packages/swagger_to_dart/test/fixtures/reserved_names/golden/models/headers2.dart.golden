@@ -17,17 +17,18 @@ part 'headers2.freezed.dart';
 part 'headers2.g.dart';
 
 @freezed
-abstract class Headers2 with _$Headers2 {
-  const Headers2._();
-
-  @jsonSerializable
-  const factory Headers2({
-    /// accept
-    @JsonKey(name: Headers2.acceptKey_) String? accept,
-  }) = _Headers2;
+@jsonSerializable
+class Headers2 with _$Headers2 {
+  const Headers2({this.accept});
 
   factory Headers2.fromJson(Map<String, dynamic> json) =>
       _$Headers2FromJson(json);
 
+  /// accept
+  @JsonKey(name: Headers2.acceptKey_)
+  final String? accept;
+
   static const String acceptKey_ = 'accept';
+
+  Map<String, dynamic> toJson() => _$Headers2ToJson(this);
 }

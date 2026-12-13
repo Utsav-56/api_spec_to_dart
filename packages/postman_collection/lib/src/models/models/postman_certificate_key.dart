@@ -18,17 +18,18 @@ part 'postman_certificate_key.freezed.dart';
 part 'postman_certificate_key.g.dart';
 
 @freezed
-abstract class PostmanCertificateKey with _$PostmanCertificateKey {
-  const PostmanCertificateKey._();
-
-  @jsonSerializable
-  const factory PostmanCertificateKey({
-    /// src
-    @JsonKey(name: PostmanCertificateKey.srcKey_) dynamic src,
-  }) = _PostmanCertificateKey;
+@jsonSerializable
+class PostmanCertificateKey with _$PostmanCertificateKey {
+  const PostmanCertificateKey({this.src});
 
   factory PostmanCertificateKey.fromJson(Map<String, dynamic> json) =>
       _$PostmanCertificateKeyFromJson(json);
 
+  /// src
+  @JsonKey(name: PostmanCertificateKey.srcKey_)
+  final dynamic src;
+
   static const String srcKey_ = 'src';
+
+  Map<String, dynamic> toJson() => _$PostmanCertificateKeyToJson(this);
 }

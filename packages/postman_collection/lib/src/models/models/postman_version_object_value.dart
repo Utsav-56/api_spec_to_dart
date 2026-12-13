@@ -37,29 +37,38 @@ part 'postman_version_object_value.freezed.dart';
 part 'postman_version_object_value.g.dart';
 
 @freezed
-abstract class PostmanVersionObjectValue with _$PostmanVersionObjectValue {
-  const PostmanVersionObjectValue._();
-
-  @jsonSerializable
-  const factory PostmanVersionObjectValue({
-    /// major
-    @JsonKey(name: PostmanVersionObjectValue.majorKey_) required int major,
-
-    /// minor
-    @JsonKey(name: PostmanVersionObjectValue.minorKey_) required int minor,
-
-    /// patch
-    @JsonKey(name: PostmanVersionObjectValue.patchKey_) required int patch,
-
-    /// identifier
-    @JsonKey(name: PostmanVersionObjectValue.identifierKey_) String? identifier,
-
-    /// meta
-    @JsonKey(name: PostmanVersionObjectValue.metaKey_) dynamic meta,
-  }) = _PostmanVersionObjectValue;
+@jsonSerializable
+class PostmanVersionObjectValue with _$PostmanVersionObjectValue {
+  const PostmanVersionObjectValue({
+    required this.major,
+    required this.minor,
+    required this.patch,
+    this.identifier,
+    this.meta,
+  });
 
   factory PostmanVersionObjectValue.fromJson(Map<String, dynamic> json) =>
       _$PostmanVersionObjectValueFromJson(json);
+
+  /// major
+  @JsonKey(name: PostmanVersionObjectValue.majorKey_)
+  final int major;
+
+  /// minor
+  @JsonKey(name: PostmanVersionObjectValue.minorKey_)
+  final int minor;
+
+  /// patch
+  @JsonKey(name: PostmanVersionObjectValue.patchKey_)
+  final int patch;
+
+  /// identifier
+  @JsonKey(name: PostmanVersionObjectValue.identifierKey_)
+  final String? identifier;
+
+  /// meta
+  @JsonKey(name: PostmanVersionObjectValue.metaKey_)
+  final dynamic meta;
 
   static const String majorKey_ = 'major';
 
@@ -70,4 +79,6 @@ abstract class PostmanVersionObjectValue with _$PostmanVersionObjectValue {
   static const String identifierKey_ = 'identifier';
 
   static const String metaKey_ = 'meta';
+
+  Map<String, dynamic> toJson() => _$PostmanVersionObjectValueToJson(this);
 }

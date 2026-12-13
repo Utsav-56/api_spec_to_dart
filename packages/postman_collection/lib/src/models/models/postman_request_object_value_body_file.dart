@@ -29,25 +29,27 @@ part 'postman_request_object_value_body_file.freezed.dart';
 part 'postman_request_object_value_body_file.g.dart';
 
 @freezed
-abstract class PostmanRequestObjectValueBodyFile
+@jsonSerializable
+class PostmanRequestObjectValueBodyFile
     with _$PostmanRequestObjectValueBodyFile {
-  const PostmanRequestObjectValueBodyFile._();
-
-  @jsonSerializable
-  const factory PostmanRequestObjectValueBodyFile({
-    /// src
-    @JsonKey(name: PostmanRequestObjectValueBodyFile.srcKey_) String? src,
-
-    /// content
-    @JsonKey(name: PostmanRequestObjectValueBodyFile.contentKey_)
-    String? content,
-  }) = _PostmanRequestObjectValueBodyFile;
+  const PostmanRequestObjectValueBodyFile({this.src, this.content});
 
   factory PostmanRequestObjectValueBodyFile.fromJson(
     Map<String, dynamic> json,
   ) => _$PostmanRequestObjectValueBodyFileFromJson(json);
 
+  /// src
+  @JsonKey(name: PostmanRequestObjectValueBodyFile.srcKey_)
+  final String? src;
+
+  /// content
+  @JsonKey(name: PostmanRequestObjectValueBodyFile.contentKey_)
+  final String? content;
+
   static const String srcKey_ = 'src';
 
   static const String contentKey_ = 'content';
+
+  Map<String, dynamic> toJson() =>
+      _$PostmanRequestObjectValueBodyFileToJson(this);
 }

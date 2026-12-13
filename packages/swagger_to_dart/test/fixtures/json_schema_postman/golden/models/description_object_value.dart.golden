@@ -26,27 +26,30 @@ part 'description_object_value.freezed.dart';
 part 'description_object_value.g.dart';
 
 @freezed
-abstract class DescriptionObjectValue with _$DescriptionObjectValue {
-  const DescriptionObjectValue._();
-
-  @jsonSerializable
-  const factory DescriptionObjectValue({
-    /// content
-    @JsonKey(name: DescriptionObjectValue.contentKey_) String? content,
-
-    /// type
-    @JsonKey(name: DescriptionObjectValue.typeKey_) String? type,
-
-    /// version
-    @JsonKey(name: DescriptionObjectValue.versionKey_) dynamic version,
-  }) = _DescriptionObjectValue;
+@jsonSerializable
+class DescriptionObjectValue with _$DescriptionObjectValue {
+  const DescriptionObjectValue({this.content, this.type, this.version});
 
   factory DescriptionObjectValue.fromJson(Map<String, dynamic> json) =>
       _$DescriptionObjectValueFromJson(json);
+
+  /// content
+  @JsonKey(name: DescriptionObjectValue.contentKey_)
+  final String? content;
+
+  /// type
+  @JsonKey(name: DescriptionObjectValue.typeKey_)
+  final String? type;
+
+  /// version
+  @JsonKey(name: DescriptionObjectValue.versionKey_)
+  final dynamic version;
 
   static const String contentKey_ = 'content';
 
   static const String typeKey_ = 'type';
 
   static const String versionKey_ = 'version';
+
+  Map<String, dynamic> toJson() => _$DescriptionObjectValueToJson(this);
 }

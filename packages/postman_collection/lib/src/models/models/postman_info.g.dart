@@ -6,7 +6,7 @@ part of 'postman_info.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_PostmanInfo _$PostmanInfoFromJson(Map<String, dynamic> json) => _PostmanInfo(
+PostmanInfo _$PostmanInfoFromJson(Map<String, dynamic> json) => PostmanInfo(
   name: json['name'] as String,
   postmanId: json['_postman_id'] as String?,
   description: json['description'] == null
@@ -18,7 +18,7 @@ _PostmanInfo _$PostmanInfoFromJson(Map<String, dynamic> json) => _PostmanInfo(
   schema: json['schema'] as String,
 );
 
-Map<String, dynamic> _$PostmanInfoToJson(_PostmanInfo instance) =>
+Map<String, dynamic> _$PostmanInfoToJson(PostmanInfo instance) =>
     <String, dynamic>{
       'name': instance.name,
       '_postman_id': ?instance.postmanId,

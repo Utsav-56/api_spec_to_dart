@@ -31,22 +31,24 @@ part 'search_response.freezed.dart';
 part 'search_response.g.dart';
 
 @freezed
-abstract class SearchResponse with _$SearchResponse {
-  const SearchResponse._();
-
-  @jsonSerializable
-  const factory SearchResponse({
-    /// hits
-    @JsonKey(name: SearchResponse.hitsKey_) List<SearchResponseHitsItem>? hits,
-
-    /// total
-    @JsonKey(name: SearchResponse.totalKey_) int? total,
-  }) = _SearchResponse;
+@jsonSerializable
+class SearchResponse with _$SearchResponse {
+  const SearchResponse({this.hits, this.total});
 
   factory SearchResponse.fromJson(Map<String, dynamic> json) =>
       _$SearchResponseFromJson(json);
 
+  /// hits
+  @JsonKey(name: SearchResponse.hitsKey_)
+  final List<SearchResponseHitsItem>? hits;
+
+  /// total
+  @JsonKey(name: SearchResponse.totalKey_)
+  final int? total;
+
   static const String hitsKey_ = 'hits';
 
   static const String totalKey_ = 'total';
+
+  Map<String, dynamic> toJson() => _$SearchResponseToJson(this);
 }

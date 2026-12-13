@@ -39,33 +39,37 @@ part 'advanced_depends_query_query_parameters.freezed.dart';
 part 'advanced_depends_query_query_parameters.g.dart';
 
 @freezed
-abstract class AdvancedDependsQueryQueryParameters
+@jsonSerializable
+class AdvancedDependsQueryQueryParameters
     with _$AdvancedDependsQueryQueryParameters {
-  const AdvancedDependsQueryQueryParameters._();
-
-  @jsonSerializable
-  const factory AdvancedDependsQueryQueryParameters({
-    /// q
-    @JsonKey(name: AdvancedDependsQueryQueryParameters.qKey_) String? q,
-
-    /// skip
-    @Default(0)
-    @JsonKey(name: AdvancedDependsQueryQueryParameters.skipKey_)
-    int skip,
-
-    /// limit
-    @Default(100)
-    @JsonKey(name: AdvancedDependsQueryQueryParameters.limitKey_)
-    int limit,
-  }) = _AdvancedDependsQueryQueryParameters;
+  const AdvancedDependsQueryQueryParameters({
+    this.q,
+    this.skip = 0,
+    this.limit = 100,
+  });
 
   factory AdvancedDependsQueryQueryParameters.fromJson(
     Map<String, dynamic> json,
   ) => _$AdvancedDependsQueryQueryParametersFromJson(json);
+
+  /// q
+  @JsonKey(name: AdvancedDependsQueryQueryParameters.qKey_)
+  final String? q;
+
+  /// skip
+  @JsonKey(name: AdvancedDependsQueryQueryParameters.skipKey_)
+  final int skip;
+
+  /// limit
+  @JsonKey(name: AdvancedDependsQueryQueryParameters.limitKey_)
+  final int limit;
 
   static const String qKey_ = 'q';
 
   static const String skipKey_ = 'skip';
 
   static const String limitKey_ = 'limit';
+
+  Map<String, dynamic> toJson() =>
+      _$AdvancedDependsQueryQueryParametersToJson(this);
 }

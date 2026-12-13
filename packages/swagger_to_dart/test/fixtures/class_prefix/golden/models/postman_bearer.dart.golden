@@ -23,22 +23,24 @@ part 'postman_bearer.freezed.dart';
 part 'postman_bearer.g.dart';
 
 @freezed
-abstract class PostmanBearer with _$PostmanBearer {
-  const PostmanBearer._();
-
-  @jsonSerializable
-  const factory PostmanBearer({
-    /// type
-    @JsonKey(name: PostmanBearer.typeKey_) required String type,
-
-    /// token
-    @JsonKey(name: PostmanBearer.tokenKey_) String? token,
-  }) = _PostmanBearer;
+@jsonSerializable
+class PostmanBearer with _$PostmanBearer {
+  const PostmanBearer({required this.type, this.token});
 
   factory PostmanBearer.fromJson(Map<String, dynamic> json) =>
       _$PostmanBearerFromJson(json);
 
+  /// type
+  @JsonKey(name: PostmanBearer.typeKey_)
+  final String type;
+
+  /// token
+  @JsonKey(name: PostmanBearer.tokenKey_)
+  final String? token;
+
   static const String typeKey_ = 'type';
 
   static const String tokenKey_ = 'token';
+
+  Map<String, dynamic> toJson() => _$PostmanBearerToJson(this);
 }

@@ -6,8 +6,8 @@ part of 'postman_variable.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_PostmanVariable _$PostmanVariableFromJson(Map<String, dynamic> json) =>
-    _PostmanVariable(
+PostmanVariable _$PostmanVariableFromJson(Map<String, dynamic> json) =>
+    PostmanVariable(
       id: json['id'] as String?,
       key: json['key'] as String?,
       value: json['value'],
@@ -22,7 +22,7 @@ _PostmanVariable _$PostmanVariableFromJson(Map<String, dynamic> json) =>
       disabled: json['disabled'] as bool? ?? false,
     );
 
-Map<String, dynamic> _$PostmanVariableToJson(_PostmanVariable instance) =>
+Map<String, dynamic> _$PostmanVariableToJson(PostmanVariable instance) =>
     <String, dynamic>{
       'id': ?instance.id,
       'key': ?instance.key,

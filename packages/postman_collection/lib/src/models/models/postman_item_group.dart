@@ -59,37 +59,48 @@ part 'postman_item_group.freezed.dart';
 part 'postman_item_group.g.dart';
 
 @freezed
-abstract class PostmanItemGroup with _$PostmanItemGroup {
-  const PostmanItemGroup._();
-
-  @jsonSerializable
-  const factory PostmanItemGroup({
-    /// name
-    @JsonKey(name: PostmanItemGroup.nameKey_) String? name,
-
-    /// description
-    @JsonKey(name: PostmanItemGroup.descriptionKey_)
-    PostmanDescription? description,
-
-    /// variable
-    @JsonKey(name: PostmanItemGroup.variableKey_) PostmanVariableList? variable,
-
-    /// item
-    @JsonKey(name: PostmanItemGroup.itemKey_) required List<PostmanItems> item,
-
-    /// event
-    @JsonKey(name: PostmanItemGroup.eventKey_) PostmanEventList? event,
-
-    /// auth
-    @JsonKey(name: PostmanItemGroup.authKey_) PostmanAuth? auth,
-
-    /// protocolProfileBehavior
-    @JsonKey(name: PostmanItemGroup.protocolProfileBehaviorKey_)
-    PostmanProtocolProfileBehavior? protocolProfileBehavior,
-  }) = _PostmanItemGroup;
+@jsonSerializable
+class PostmanItemGroup with _$PostmanItemGroup {
+  const PostmanItemGroup({
+    this.name,
+    this.description,
+    this.variable,
+    required this.item,
+    this.event,
+    this.auth,
+    this.protocolProfileBehavior,
+  });
 
   factory PostmanItemGroup.fromJson(Map<String, dynamic> json) =>
       _$PostmanItemGroupFromJson(json);
+
+  /// name
+  @JsonKey(name: PostmanItemGroup.nameKey_)
+  final String? name;
+
+  /// description
+  @JsonKey(name: PostmanItemGroup.descriptionKey_)
+  final PostmanDescription? description;
+
+  /// variable
+  @JsonKey(name: PostmanItemGroup.variableKey_)
+  final PostmanVariableList? variable;
+
+  /// item
+  @JsonKey(name: PostmanItemGroup.itemKey_)
+  final List<PostmanItems> item;
+
+  /// event
+  @JsonKey(name: PostmanItemGroup.eventKey_)
+  final PostmanEventList? event;
+
+  /// auth
+  @JsonKey(name: PostmanItemGroup.authKey_)
+  final PostmanAuth? auth;
+
+  /// protocolProfileBehavior
+  @JsonKey(name: PostmanItemGroup.protocolProfileBehaviorKey_)
+  final PostmanProtocolProfileBehavior? protocolProfileBehavior;
 
   static const String nameKey_ = 'name';
 
@@ -104,4 +115,6 @@ abstract class PostmanItemGroup with _$PostmanItemGroup {
   static const String authKey_ = 'auth';
 
   static const String protocolProfileBehaviorKey_ = 'protocolProfileBehavior';
+
+  Map<String, dynamic> toJson() => _$PostmanItemGroupToJson(this);
 }

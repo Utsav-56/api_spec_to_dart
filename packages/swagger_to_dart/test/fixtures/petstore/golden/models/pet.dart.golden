@@ -31,25 +31,27 @@ part 'pet.freezed.dart';
 part 'pet.g.dart';
 
 @freezed
-abstract class Pet with _$Pet {
-  const Pet._();
-
-  @jsonSerializable
-  const factory Pet({
-    /// id
-    @JsonKey(name: Pet.idKey_) required int id,
-
-    /// name
-    @JsonKey(name: Pet.nameKey_) required String name,
-
-    /// tag
-    @JsonKey(name: Pet.tagKey_) String? tag,
-
-    /// status
-    @JsonKey(name: Pet.statusKey_) PetStatus? status,
-  }) = _Pet;
+@jsonSerializable
+class Pet with _$Pet {
+  const Pet({required this.id, required this.name, this.tag, this.status});
 
   factory Pet.fromJson(Map<String, dynamic> json) => _$PetFromJson(json);
+
+  /// id
+  @JsonKey(name: Pet.idKey_)
+  final int id;
+
+  /// name
+  @JsonKey(name: Pet.nameKey_)
+  final String name;
+
+  /// tag
+  @JsonKey(name: Pet.tagKey_)
+  final String? tag;
+
+  /// status
+  @JsonKey(name: Pet.statusKey_)
+  final PetStatus? status;
 
   static const String idKey_ = 'id';
 
@@ -58,4 +60,6 @@ abstract class Pet with _$Pet {
   static const String tagKey_ = 'tag';
 
   static const String statusKey_ = 'status';
+
+  Map<String, dynamic> toJson() => _$PetToJson(this);
 }

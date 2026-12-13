@@ -6,8 +6,8 @@ part of 'postman_header.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_PostmanHeader _$PostmanHeaderFromJson(Map<String, dynamic> json) =>
-    _PostmanHeader(
+PostmanHeader _$PostmanHeaderFromJson(Map<String, dynamic> json) =>
+    PostmanHeader(
       key: json['key'] as String,
       value: json['value'] as String,
       disabled: json['disabled'] as bool? ?? false,
@@ -16,7 +16,7 @@ _PostmanHeader _$PostmanHeaderFromJson(Map<String, dynamic> json) =>
           : PostmanDescription.fromJson(json['description']),
     );
 
-Map<String, dynamic> _$PostmanHeaderToJson(_PostmanHeader instance) =>
+Map<String, dynamic> _$PostmanHeaderToJson(PostmanHeader instance) =>
     <String, dynamic>{
       'key': instance.key,
       'value': instance.value,

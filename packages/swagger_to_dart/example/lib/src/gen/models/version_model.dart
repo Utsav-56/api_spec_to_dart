@@ -23,17 +23,18 @@ part 'version_model.freezed.dart';
 part 'version_model.g.dart';
 
 @freezed
-abstract class VersionModel with _$VersionModel {
-  const VersionModel._();
-
-  @jsonSerializable
-  const factory VersionModel({
-    /// version
-    @JsonKey(name: VersionModel.versionKey_) required String version,
-  }) = _VersionModel;
+@jsonSerializable
+class VersionModel with _$VersionModel {
+  const VersionModel({required this.version});
 
   factory VersionModel.fromJson(Map<String, dynamic> json) =>
       _$VersionModelFromJson(json);
 
+  /// version
+  @JsonKey(name: VersionModel.versionKey_)
+  final String version;
+
   static const String versionKey_ = 'version';
+
+  Map<String, dynamic> toJson() => _$VersionModelToJson(this);
 }

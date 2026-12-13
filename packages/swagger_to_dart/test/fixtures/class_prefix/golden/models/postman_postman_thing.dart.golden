@@ -18,17 +18,18 @@ part 'postman_postman_thing.freezed.dart';
 part 'postman_postman_thing.g.dart';
 
 @freezed
-abstract class PostmanPostmanThing with _$PostmanPostmanThing {
-  const PostmanPostmanThing._();
-
-  @jsonSerializable
-  const factory PostmanPostmanThing({
-    /// v
-    @JsonKey(name: PostmanPostmanThing.vKey_) String? v,
-  }) = _PostmanPostmanThing;
+@jsonSerializable
+class PostmanPostmanThing with _$PostmanPostmanThing {
+  const PostmanPostmanThing({this.v});
 
   factory PostmanPostmanThing.fromJson(Map<String, dynamic> json) =>
       _$PostmanPostmanThingFromJson(json);
 
+  /// v
+  @JsonKey(name: PostmanPostmanThing.vKey_)
+  final String? v;
+
   static const String vKey_ = 'v';
+
+  Map<String, dynamic> toJson() => _$PostmanPostmanThingToJson(this);
 }

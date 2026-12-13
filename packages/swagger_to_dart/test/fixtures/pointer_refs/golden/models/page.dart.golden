@@ -28,21 +28,23 @@ part 'page.freezed.dart';
 part 'page.g.dart';
 
 @freezed
-abstract class Page with _$Page {
-  const Page._();
-
-  @jsonSerializable
-  const factory Page({
-    /// items
-    @JsonKey(name: Page.itemsKey_) List<Pet>? items,
-
-    /// meta
-    @JsonKey(name: Page.metaKey_) PageMeta? meta,
-  }) = _Page;
+@jsonSerializable
+class Page with _$Page {
+  const Page({this.items, this.meta});
 
   factory Page.fromJson(Map<String, dynamic> json) => _$PageFromJson(json);
+
+  /// items
+  @JsonKey(name: Page.itemsKey_)
+  final List<Pet>? items;
+
+  /// meta
+  @JsonKey(name: Page.metaKey_)
+  final PageMeta? meta;
 
   static const String itemsKey_ = 'items';
 
   static const String metaKey_ = 'meta';
+
+  Map<String, dynamic> toJson() => _$PageToJson(this);
 }

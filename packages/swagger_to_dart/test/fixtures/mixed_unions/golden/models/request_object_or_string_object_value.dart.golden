@@ -17,19 +17,20 @@ part 'request_object_or_string_object_value.freezed.dart';
 part 'request_object_or_string_object_value.g.dart';
 
 @freezed
-abstract class RequestObjectOrStringObjectValue
-    with _$RequestObjectOrStringObjectValue {
-  const RequestObjectOrStringObjectValue._();
-
-  @jsonSerializable
-  const factory RequestObjectOrStringObjectValue({
-    /// a
-    @JsonKey(name: RequestObjectOrStringObjectValue.aKey_) String? a,
-  }) = _RequestObjectOrStringObjectValue;
+@jsonSerializable
+class RequestObjectOrStringObjectValue with _$RequestObjectOrStringObjectValue {
+  const RequestObjectOrStringObjectValue({this.a});
 
   factory RequestObjectOrStringObjectValue.fromJson(
     Map<String, dynamic> json,
   ) => _$RequestObjectOrStringObjectValueFromJson(json);
 
+  /// a
+  @JsonKey(name: RequestObjectOrStringObjectValue.aKey_)
+  final String? a;
+
   static const String aKey_ = 'a';
+
+  Map<String, dynamic> toJson() =>
+      _$RequestObjectOrStringObjectValueToJson(this);
 }

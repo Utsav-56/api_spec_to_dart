@@ -28,23 +28,24 @@ part 'create_order_body.freezed.dart';
 part 'create_order_body.g.dart';
 
 @freezed
-abstract class CreateOrderBody with _$CreateOrderBody {
-  const CreateOrderBody._();
-
-  @jsonSerializable
-  const factory CreateOrderBody({
-    /// empty
-    @JsonKey(name: CreateOrderBody.emptyKey_) String? empty,
-
-    /// items
-    @JsonKey(name: CreateOrderBody.itemsKey_)
-    List<CreateOrderBodyItemsItem>? items,
-  }) = _CreateOrderBody;
+@jsonSerializable
+class CreateOrderBody with _$CreateOrderBody {
+  const CreateOrderBody({this.empty, this.items});
 
   factory CreateOrderBody.fromJson(Map<String, dynamic> json) =>
       _$CreateOrderBodyFromJson(json);
 
+  /// empty
+  @JsonKey(name: CreateOrderBody.emptyKey_)
+  final String? empty;
+
+  /// items
+  @JsonKey(name: CreateOrderBody.itemsKey_)
+  final List<CreateOrderBodyItemsItem>? items;
+
   static const String emptyKey_ = 'ملاحظة';
 
   static const String itemsKey_ = 'items';
+
+  Map<String, dynamic> toJson() => _$CreateOrderBodyToJson(this);
 }

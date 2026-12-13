@@ -49,29 +49,38 @@ part 'certificate.freezed.dart';
 part 'certificate.g.dart';
 
 @freezed
-abstract class Certificate with _$Certificate {
-  const Certificate._();
-
-  @jsonSerializable
-  const factory Certificate({
-    /// name
-    @JsonKey(name: Certificate.nameKey_) String? name,
-
-    /// matches
-    @JsonKey(name: Certificate.matchesKey_) List<String>? matches,
-
-    /// key
-    @JsonKey(name: Certificate.keyKey_) CertificateKey? key,
-
-    /// cert
-    @JsonKey(name: Certificate.certKey_) CertificateCert? cert,
-
-    /// passphrase
-    @JsonKey(name: Certificate.passphraseKey_) String? passphrase,
-  }) = _Certificate;
+@jsonSerializable
+class Certificate with _$Certificate {
+  const Certificate({
+    this.name,
+    this.matches,
+    this.key,
+    this.cert,
+    this.passphrase,
+  });
 
   factory Certificate.fromJson(Map<String, dynamic> json) =>
       _$CertificateFromJson(json);
+
+  /// name
+  @JsonKey(name: Certificate.nameKey_)
+  final String? name;
+
+  /// matches
+  @JsonKey(name: Certificate.matchesKey_)
+  final List<String>? matches;
+
+  /// key
+  @JsonKey(name: Certificate.keyKey_)
+  final CertificateKey? key;
+
+  /// cert
+  @JsonKey(name: Certificate.certKey_)
+  final CertificateCert? cert;
+
+  /// passphrase
+  @JsonKey(name: Certificate.passphraseKey_)
+  final String? passphrase;
 
   static const String nameKey_ = 'name';
 
@@ -82,4 +91,6 @@ abstract class Certificate with _$Certificate {
   static const String certKey_ = 'cert';
 
   static const String passphraseKey_ = 'passphrase';
+
+  Map<String, dynamic> toJson() => _$CertificateToJson(this);
 }

@@ -18,17 +18,18 @@ part 'postman_function.freezed.dart';
 part 'postman_function.g.dart';
 
 @freezed
-abstract class PostmanFunction with _$PostmanFunction {
-  const PostmanFunction._();
-
-  @jsonSerializable
-  const factory PostmanFunction({
-    /// script
-    @JsonKey(name: PostmanFunction.scriptKey_) String? script,
-  }) = _PostmanFunction;
+@jsonSerializable
+class PostmanFunction with _$PostmanFunction {
+  const PostmanFunction({this.script});
 
   factory PostmanFunction.fromJson(Map<String, dynamic> json) =>
       _$PostmanFunctionFromJson(json);
 
+  /// script
+  @JsonKey(name: PostmanFunction.scriptKey_)
+  final String? script;
+
   static const String scriptKey_ = 'script';
+
+  Map<String, dynamic> toJson() => _$PostmanFunctionToJson(this);
 }

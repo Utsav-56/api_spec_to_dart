@@ -48,38 +48,52 @@ part 'item.freezed.dart';
 part 'item.g.dart';
 
 @freezed
-abstract class Item with _$Item {
-  const Item._();
-
-  @jsonSerializable
-  const factory Item({
-    /// id
-    @JsonKey(name: Item.idKey_) String? id,
-
-    /// name
-    @JsonKey(name: Item.nameKey_) String? name,
-
-    /// description
-    @JsonKey(name: Item.descriptionKey_) Description? description,
-
-    /// variable
-    @JsonKey(name: Item.variableKey_) VariableList? variable,
-
-    /// event
-    @JsonKey(name: Item.eventKey_) EventList? event,
-
-    /// request
-    @JsonKey(name: Item.requestKey_) required Request request,
-
-    /// response
-    @JsonKey(name: Item.responseKey_) List<Response2>? response,
-
-    /// protocolProfileBehavior
-    @JsonKey(name: Item.protocolProfileBehaviorKey_)
-    ProtocolProfileBehavior? protocolProfileBehavior,
-  }) = _Item;
+@jsonSerializable
+class Item with _$Item {
+  const Item({
+    this.id,
+    this.name,
+    this.description,
+    this.variable,
+    this.event,
+    required this.request,
+    this.response,
+    this.protocolProfileBehavior,
+  });
 
   factory Item.fromJson(Map<String, dynamic> json) => _$ItemFromJson(json);
+
+  /// id
+  @JsonKey(name: Item.idKey_)
+  final String? id;
+
+  /// name
+  @JsonKey(name: Item.nameKey_)
+  final String? name;
+
+  /// description
+  @JsonKey(name: Item.descriptionKey_)
+  final Description? description;
+
+  /// variable
+  @JsonKey(name: Item.variableKey_)
+  final VariableList? variable;
+
+  /// event
+  @JsonKey(name: Item.eventKey_)
+  final EventList? event;
+
+  /// request
+  @JsonKey(name: Item.requestKey_)
+  final Request request;
+
+  /// response
+  @JsonKey(name: Item.responseKey_)
+  final List<Response2>? response;
+
+  /// protocolProfileBehavior
+  @JsonKey(name: Item.protocolProfileBehaviorKey_)
+  final ProtocolProfileBehavior? protocolProfileBehavior;
 
   static const String idKey_ = 'id';
 
@@ -96,4 +110,6 @@ abstract class Item with _$Item {
   static const String responseKey_ = 'response';
 
   static const String protocolProfileBehaviorKey_ = 'protocolProfileBehavior';
+
+  Map<String, dynamic> toJson() => _$ItemToJson(this);
 }

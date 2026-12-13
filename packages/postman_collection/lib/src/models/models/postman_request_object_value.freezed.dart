@@ -14,38 +14,6 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$PostmanRequestObjectValue {
-  /// url
-  @JsonKey(name: PostmanRequestObjectValue.urlKey_)
-  PostmanUrl? get url;
-
-  /// auth
-  @JsonKey(name: PostmanRequestObjectValue.authKey_)
-  PostmanAuth? get auth;
-
-  /// proxy
-  @JsonKey(name: PostmanRequestObjectValue.proxyKey_)
-  PostmanProxyConfig? get proxy;
-
-  /// certificate
-  @JsonKey(name: PostmanRequestObjectValue.certificateKey_)
-  PostmanCertificate? get certificate;
-
-  /// method
-  @JsonKey(name: PostmanRequestObjectValue.methodKey_)
-  String? get method;
-
-  /// description
-  @JsonKey(name: PostmanRequestObjectValue.descriptionKey_)
-  PostmanDescription? get description;
-
-  /// header
-  @JsonKey(name: PostmanRequestObjectValue.headerKey_)
-  PostmanRequestObjectValueHeader? get header;
-
-  /// body
-  @JsonKey(name: PostmanRequestObjectValue.bodyKey_)
-  PostmanRequestObjectValueBody? get body;
-
   /// Create a copy of PostmanRequestObjectValue
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -55,9 +23,6 @@ mixin _$PostmanRequestObjectValue {
         this as PostmanRequestObjectValue,
         _$identity,
       );
-
-  /// Serializes this PostmanRequestObjectValue to a JSON map.
-  Map<String, dynamic> toJson();
 
   @override
   bool operator ==(Object other) {
@@ -112,18 +77,13 @@ abstract mixin class $PostmanRequestObjectValueCopyWith<$Res> {
   ) = _$PostmanRequestObjectValueCopyWithImpl;
   @useResult
   $Res call({
-    @JsonKey(name: PostmanRequestObjectValue.urlKey_) PostmanUrl? url,
-    @JsonKey(name: PostmanRequestObjectValue.authKey_) PostmanAuth? auth,
-    @JsonKey(name: PostmanRequestObjectValue.proxyKey_)
+    PostmanUrl? url,
+    PostmanAuth? auth,
     PostmanProxyConfig? proxy,
-    @JsonKey(name: PostmanRequestObjectValue.certificateKey_)
     PostmanCertificate? certificate,
-    @JsonKey(name: PostmanRequestObjectValue.methodKey_) String? method,
-    @JsonKey(name: PostmanRequestObjectValue.descriptionKey_)
+    String? method,
     PostmanDescription? description,
-    @JsonKey(name: PostmanRequestObjectValue.headerKey_)
     PostmanRequestObjectValueHeader? header,
-    @JsonKey(name: PostmanRequestObjectValue.bodyKey_)
     PostmanRequestObjectValueBody? body,
   });
 
@@ -265,14 +225,9 @@ extension PostmanRequestObjectValuePatterns on PostmanRequestObjectValue {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>(
-    TResult Function(_PostmanRequestObjectValue value)? $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanRequestObjectValue() when $default != null:
-        return $default(_that);
       case _:
         return orElse();
     }
@@ -292,13 +247,9 @@ extension PostmanRequestObjectValuePatterns on PostmanRequestObjectValue {
   /// ```
 
   @optionalTypeArgs
-  TResult map<TResult extends Object?>(
-    TResult Function(_PostmanRequestObjectValue value) $default,
-  ) {
+  TResult map<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanRequestObjectValue():
-        return $default(_that);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -317,13 +268,9 @@ extension PostmanRequestObjectValuePatterns on PostmanRequestObjectValue {
   /// ```
 
   @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>(
-    TResult? Function(_PostmanRequestObjectValue value)? $default,
-  ) {
+  TResult? mapOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanRequestObjectValue() when $default != null:
-        return $default(_that);
       case _:
         return null;
     }
@@ -342,38 +289,9 @@ extension PostmanRequestObjectValuePatterns on PostmanRequestObjectValue {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanRequestObjectValue.urlKey_) PostmanUrl? url,
-      @JsonKey(name: PostmanRequestObjectValue.authKey_) PostmanAuth? auth,
-      @JsonKey(name: PostmanRequestObjectValue.proxyKey_)
-      PostmanProxyConfig? proxy,
-      @JsonKey(name: PostmanRequestObjectValue.certificateKey_)
-      PostmanCertificate? certificate,
-      @JsonKey(name: PostmanRequestObjectValue.methodKey_) String? method,
-      @JsonKey(name: PostmanRequestObjectValue.descriptionKey_)
-      PostmanDescription? description,
-      @JsonKey(name: PostmanRequestObjectValue.headerKey_)
-      PostmanRequestObjectValueHeader? header,
-      @JsonKey(name: PostmanRequestObjectValue.bodyKey_)
-      PostmanRequestObjectValueBody? body,
-    )?
-    $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanRequestObjectValue() when $default != null:
-        return $default(
-          _that.url,
-          _that.auth,
-          _that.proxy,
-          _that.certificate,
-          _that.method,
-          _that.description,
-          _that.header,
-          _that.body,
-        );
       case _:
         return orElse();
     }
@@ -393,37 +311,9 @@ extension PostmanRequestObjectValuePatterns on PostmanRequestObjectValue {
   /// ```
 
   @optionalTypeArgs
-  TResult when<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanRequestObjectValue.urlKey_) PostmanUrl? url,
-      @JsonKey(name: PostmanRequestObjectValue.authKey_) PostmanAuth? auth,
-      @JsonKey(name: PostmanRequestObjectValue.proxyKey_)
-      PostmanProxyConfig? proxy,
-      @JsonKey(name: PostmanRequestObjectValue.certificateKey_)
-      PostmanCertificate? certificate,
-      @JsonKey(name: PostmanRequestObjectValue.methodKey_) String? method,
-      @JsonKey(name: PostmanRequestObjectValue.descriptionKey_)
-      PostmanDescription? description,
-      @JsonKey(name: PostmanRequestObjectValue.headerKey_)
-      PostmanRequestObjectValueHeader? header,
-      @JsonKey(name: PostmanRequestObjectValue.bodyKey_)
-      PostmanRequestObjectValueBody? body,
-    )
-    $default,
-  ) {
+  TResult when<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanRequestObjectValue():
-        return $default(
-          _that.url,
-          _that.auth,
-          _that.proxy,
-          _that.certificate,
-          _that.method,
-          _that.description,
-          _that.header,
-          _that.body,
-        );
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -442,304 +332,11 @@ extension PostmanRequestObjectValuePatterns on PostmanRequestObjectValue {
   /// ```
 
   @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-      @JsonKey(name: PostmanRequestObjectValue.urlKey_) PostmanUrl? url,
-      @JsonKey(name: PostmanRequestObjectValue.authKey_) PostmanAuth? auth,
-      @JsonKey(name: PostmanRequestObjectValue.proxyKey_)
-      PostmanProxyConfig? proxy,
-      @JsonKey(name: PostmanRequestObjectValue.certificateKey_)
-      PostmanCertificate? certificate,
-      @JsonKey(name: PostmanRequestObjectValue.methodKey_) String? method,
-      @JsonKey(name: PostmanRequestObjectValue.descriptionKey_)
-      PostmanDescription? description,
-      @JsonKey(name: PostmanRequestObjectValue.headerKey_)
-      PostmanRequestObjectValueHeader? header,
-      @JsonKey(name: PostmanRequestObjectValue.bodyKey_)
-      PostmanRequestObjectValueBody? body,
-    )?
-    $default,
-  ) {
+  TResult? whenOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanRequestObjectValue() when $default != null:
-        return $default(
-          _that.url,
-          _that.auth,
-          _that.proxy,
-          _that.certificate,
-          _that.method,
-          _that.description,
-          _that.header,
-          _that.body,
-        );
       case _:
         return null;
     }
-  }
-}
-
-/// @nodoc
-
-@jsonSerializable
-class _PostmanRequestObjectValue extends PostmanRequestObjectValue {
-  const _PostmanRequestObjectValue({
-    @JsonKey(name: PostmanRequestObjectValue.urlKey_) this.url,
-    @JsonKey(name: PostmanRequestObjectValue.authKey_) this.auth,
-    @JsonKey(name: PostmanRequestObjectValue.proxyKey_) this.proxy,
-    @JsonKey(name: PostmanRequestObjectValue.certificateKey_) this.certificate,
-    @JsonKey(name: PostmanRequestObjectValue.methodKey_) this.method,
-    @JsonKey(name: PostmanRequestObjectValue.descriptionKey_) this.description,
-    @JsonKey(name: PostmanRequestObjectValue.headerKey_) this.header,
-    @JsonKey(name: PostmanRequestObjectValue.bodyKey_) this.body,
-  }) : super._();
-  factory _PostmanRequestObjectValue.fromJson(Map<String, dynamic> json) =>
-      _$PostmanRequestObjectValueFromJson(json);
-
-  /// url
-  @override
-  @JsonKey(name: PostmanRequestObjectValue.urlKey_)
-  final PostmanUrl? url;
-
-  /// auth
-  @override
-  @JsonKey(name: PostmanRequestObjectValue.authKey_)
-  final PostmanAuth? auth;
-
-  /// proxy
-  @override
-  @JsonKey(name: PostmanRequestObjectValue.proxyKey_)
-  final PostmanProxyConfig? proxy;
-
-  /// certificate
-  @override
-  @JsonKey(name: PostmanRequestObjectValue.certificateKey_)
-  final PostmanCertificate? certificate;
-
-  /// method
-  @override
-  @JsonKey(name: PostmanRequestObjectValue.methodKey_)
-  final String? method;
-
-  /// description
-  @override
-  @JsonKey(name: PostmanRequestObjectValue.descriptionKey_)
-  final PostmanDescription? description;
-
-  /// header
-  @override
-  @JsonKey(name: PostmanRequestObjectValue.headerKey_)
-  final PostmanRequestObjectValueHeader? header;
-
-  /// body
-  @override
-  @JsonKey(name: PostmanRequestObjectValue.bodyKey_)
-  final PostmanRequestObjectValueBody? body;
-
-  /// Create a copy of PostmanRequestObjectValue
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  _$PostmanRequestObjectValueCopyWith<_PostmanRequestObjectValue>
-  get copyWith =>
-      __$PostmanRequestObjectValueCopyWithImpl<_PostmanRequestObjectValue>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$PostmanRequestObjectValueToJson(this);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _PostmanRequestObjectValue &&
-            (identical(other.url, url) || other.url == url) &&
-            (identical(other.auth, auth) || other.auth == auth) &&
-            (identical(other.proxy, proxy) || other.proxy == proxy) &&
-            (identical(other.certificate, certificate) ||
-                other.certificate == certificate) &&
-            (identical(other.method, method) || other.method == method) &&
-            (identical(other.description, description) ||
-                other.description == description) &&
-            (identical(other.header, header) || other.header == header) &&
-            (identical(other.body, body) || other.body == body));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode {
-    return Object.hash(
-      runtimeType,
-      url,
-      auth,
-      proxy,
-      certificate,
-      method,
-      description,
-      header,
-      body,
-    );
-  }
-
-  @override
-  String toString() {
-    return 'PostmanRequestObjectValue(url: $url, auth: $auth, proxy: $proxy, certificate: $certificate, method: $method, description: $description, header: $header, body: $body)';
-  }
-}
-
-/// @nodoc
-abstract mixin class _$PostmanRequestObjectValueCopyWith<$Res>
-    implements $PostmanRequestObjectValueCopyWith<$Res> {
-  factory _$PostmanRequestObjectValueCopyWith(
-    _PostmanRequestObjectValue value,
-    $Res Function(_PostmanRequestObjectValue) _then,
-  ) = __$PostmanRequestObjectValueCopyWithImpl;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: PostmanRequestObjectValue.urlKey_) PostmanUrl? url,
-    @JsonKey(name: PostmanRequestObjectValue.authKey_) PostmanAuth? auth,
-    @JsonKey(name: PostmanRequestObjectValue.proxyKey_)
-    PostmanProxyConfig? proxy,
-    @JsonKey(name: PostmanRequestObjectValue.certificateKey_)
-    PostmanCertificate? certificate,
-    @JsonKey(name: PostmanRequestObjectValue.methodKey_) String? method,
-    @JsonKey(name: PostmanRequestObjectValue.descriptionKey_)
-    PostmanDescription? description,
-    @JsonKey(name: PostmanRequestObjectValue.headerKey_)
-    PostmanRequestObjectValueHeader? header,
-    @JsonKey(name: PostmanRequestObjectValue.bodyKey_)
-    PostmanRequestObjectValueBody? body,
-  });
-
-  @override
-  $PostmanAuthCopyWith<$Res>? get auth;
-  @override
-  $PostmanProxyConfigCopyWith<$Res>? get proxy;
-  @override
-  $PostmanCertificateCopyWith<$Res>? get certificate;
-  @override
-  $PostmanRequestObjectValueBodyCopyWith<$Res>? get body;
-}
-
-/// @nodoc
-class __$PostmanRequestObjectValueCopyWithImpl<$Res>
-    implements _$PostmanRequestObjectValueCopyWith<$Res> {
-  __$PostmanRequestObjectValueCopyWithImpl(this._self, this._then);
-
-  final _PostmanRequestObjectValue _self;
-  final $Res Function(_PostmanRequestObjectValue) _then;
-
-  /// Create a copy of PostmanRequestObjectValue
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $Res call({
-    Object? url = freezed,
-    Object? auth = freezed,
-    Object? proxy = freezed,
-    Object? certificate = freezed,
-    Object? method = freezed,
-    Object? description = freezed,
-    Object? header = freezed,
-    Object? body = freezed,
-  }) {
-    return _then(
-      _PostmanRequestObjectValue(
-        url: freezed == url
-            ? _self.url
-            : url // ignore: cast_nullable_to_non_nullable
-                  as PostmanUrl?,
-        auth: freezed == auth
-            ? _self.auth
-            : auth // ignore: cast_nullable_to_non_nullable
-                  as PostmanAuth?,
-        proxy: freezed == proxy
-            ? _self.proxy
-            : proxy // ignore: cast_nullable_to_non_nullable
-                  as PostmanProxyConfig?,
-        certificate: freezed == certificate
-            ? _self.certificate
-            : certificate // ignore: cast_nullable_to_non_nullable
-                  as PostmanCertificate?,
-        method: freezed == method
-            ? _self.method
-            : method // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        description: freezed == description
-            ? _self.description
-            : description // ignore: cast_nullable_to_non_nullable
-                  as PostmanDescription?,
-        header: freezed == header
-            ? _self.header
-            : header // ignore: cast_nullable_to_non_nullable
-                  as PostmanRequestObjectValueHeader?,
-        body: freezed == body
-            ? _self.body
-            : body // ignore: cast_nullable_to_non_nullable
-                  as PostmanRequestObjectValueBody?,
-      ),
-    );
-  }
-
-  /// Create a copy of PostmanRequestObjectValue
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $PostmanAuthCopyWith<$Res>? get auth {
-    if (_self.auth == null) {
-      return null;
-    }
-
-    return $PostmanAuthCopyWith<$Res>(_self.auth!, (value) {
-      return _then(_self.copyWith(auth: value));
-    });
-  }
-
-  /// Create a copy of PostmanRequestObjectValue
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $PostmanProxyConfigCopyWith<$Res>? get proxy {
-    if (_self.proxy == null) {
-      return null;
-    }
-
-    return $PostmanProxyConfigCopyWith<$Res>(_self.proxy!, (value) {
-      return _then(_self.copyWith(proxy: value));
-    });
-  }
-
-  /// Create a copy of PostmanRequestObjectValue
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $PostmanCertificateCopyWith<$Res>? get certificate {
-    if (_self.certificate == null) {
-      return null;
-    }
-
-    return $PostmanCertificateCopyWith<$Res>(_self.certificate!, (value) {
-      return _then(_self.copyWith(certificate: value));
-    });
-  }
-
-  /// Create a copy of PostmanRequestObjectValue
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $PostmanRequestObjectValueBodyCopyWith<$Res>? get body {
-    if (_self.body == null) {
-      return null;
-    }
-
-    return $PostmanRequestObjectValueBodyCopyWith<$Res>(_self.body!, (value) {
-      return _then(_self.copyWith(body: value));
-    });
   }
 }

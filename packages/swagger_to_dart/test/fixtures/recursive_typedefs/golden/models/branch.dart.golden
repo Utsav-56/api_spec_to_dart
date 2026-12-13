@@ -17,16 +17,17 @@ part 'branch.freezed.dart';
 part 'branch.g.dart';
 
 @freezed
-abstract class Branch with _$Branch {
-  const Branch._();
-
-  @jsonSerializable
-  const factory Branch({
-    /// children
-    @JsonKey(name: Branch.childrenKey_) Forest? children,
-  }) = _Branch;
+@jsonSerializable
+class Branch with _$Branch {
+  const Branch({this.children});
 
   factory Branch.fromJson(Map<String, dynamic> json) => _$BranchFromJson(json);
 
+  /// children
+  @JsonKey(name: Branch.childrenKey_)
+  final Forest? children;
+
   static const String childrenKey_ = 'children';
+
+  Map<String, dynamic> toJson() => _$BranchToJson(this);
 }

@@ -14,22 +14,6 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$PostmanUrlEncodedParameter {
-  /// key
-  @JsonKey(name: PostmanUrlEncodedParameter.keyKey_)
-  String get key;
-
-  /// value
-  @JsonKey(name: PostmanUrlEncodedParameter.valueKey_)
-  String? get value;
-
-  /// disabled
-  @JsonKey(name: PostmanUrlEncodedParameter.disabledKey_)
-  bool get disabled;
-
-  /// description
-  @JsonKey(name: PostmanUrlEncodedParameter.descriptionKey_)
-  PostmanDescription? get description;
-
   /// Create a copy of PostmanUrlEncodedParameter
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -40,9 +24,6 @@ mixin _$PostmanUrlEncodedParameter {
         this as PostmanUrlEncodedParameter,
         _$identity,
       );
-
-  /// Serializes this PostmanUrlEncodedParameter to a JSON map.
-  Map<String, dynamic> toJson();
 
   @override
   bool operator ==(Object other) {
@@ -87,10 +68,9 @@ abstract mixin class $PostmanUrlEncodedParameterCopyWith<$Res> {
   ) = _$PostmanUrlEncodedParameterCopyWithImpl;
   @useResult
   $Res call({
-    @JsonKey(name: PostmanUrlEncodedParameter.keyKey_) String key,
-    @JsonKey(name: PostmanUrlEncodedParameter.valueKey_) String? value,
-    @JsonKey(name: PostmanUrlEncodedParameter.disabledKey_) bool disabled,
-    @JsonKey(name: PostmanUrlEncodedParameter.descriptionKey_)
+    String key,
+    String? value,
+    bool disabled,
     PostmanDescription? description,
   });
 }
@@ -151,14 +131,9 @@ extension PostmanUrlEncodedParameterPatterns on PostmanUrlEncodedParameter {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>(
-    TResult Function(_PostmanUrlEncodedParameter value)? $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanUrlEncodedParameter() when $default != null:
-        return $default(_that);
       case _:
         return orElse();
     }
@@ -178,13 +153,9 @@ extension PostmanUrlEncodedParameterPatterns on PostmanUrlEncodedParameter {
   /// ```
 
   @optionalTypeArgs
-  TResult map<TResult extends Object?>(
-    TResult Function(_PostmanUrlEncodedParameter value) $default,
-  ) {
+  TResult map<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanUrlEncodedParameter():
-        return $default(_that);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -203,13 +174,9 @@ extension PostmanUrlEncodedParameterPatterns on PostmanUrlEncodedParameter {
   /// ```
 
   @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>(
-    TResult? Function(_PostmanUrlEncodedParameter value)? $default,
-  ) {
+  TResult? mapOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanUrlEncodedParameter() when $default != null:
-        return $default(_that);
       case _:
         return null;
     }
@@ -228,26 +195,9 @@ extension PostmanUrlEncodedParameterPatterns on PostmanUrlEncodedParameter {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanUrlEncodedParameter.keyKey_) String key,
-      @JsonKey(name: PostmanUrlEncodedParameter.valueKey_) String? value,
-      @JsonKey(name: PostmanUrlEncodedParameter.disabledKey_) bool disabled,
-      @JsonKey(name: PostmanUrlEncodedParameter.descriptionKey_)
-      PostmanDescription? description,
-    )?
-    $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanUrlEncodedParameter() when $default != null:
-        return $default(
-          _that.key,
-          _that.value,
-          _that.disabled,
-          _that.description,
-        );
       case _:
         return orElse();
     }
@@ -267,25 +217,9 @@ extension PostmanUrlEncodedParameterPatterns on PostmanUrlEncodedParameter {
   /// ```
 
   @optionalTypeArgs
-  TResult when<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanUrlEncodedParameter.keyKey_) String key,
-      @JsonKey(name: PostmanUrlEncodedParameter.valueKey_) String? value,
-      @JsonKey(name: PostmanUrlEncodedParameter.disabledKey_) bool disabled,
-      @JsonKey(name: PostmanUrlEncodedParameter.descriptionKey_)
-      PostmanDescription? description,
-    )
-    $default,
-  ) {
+  TResult when<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanUrlEncodedParameter():
-        return $default(
-          _that.key,
-          _that.value,
-          _that.disabled,
-          _that.description,
-        );
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -304,162 +238,11 @@ extension PostmanUrlEncodedParameterPatterns on PostmanUrlEncodedParameter {
   /// ```
 
   @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-      @JsonKey(name: PostmanUrlEncodedParameter.keyKey_) String key,
-      @JsonKey(name: PostmanUrlEncodedParameter.valueKey_) String? value,
-      @JsonKey(name: PostmanUrlEncodedParameter.disabledKey_) bool disabled,
-      @JsonKey(name: PostmanUrlEncodedParameter.descriptionKey_)
-      PostmanDescription? description,
-    )?
-    $default,
-  ) {
+  TResult? whenOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanUrlEncodedParameter() when $default != null:
-        return $default(
-          _that.key,
-          _that.value,
-          _that.disabled,
-          _that.description,
-        );
       case _:
         return null;
     }
-  }
-}
-
-/// @nodoc
-
-@jsonSerializable
-class _PostmanUrlEncodedParameter extends PostmanUrlEncodedParameter {
-  const _PostmanUrlEncodedParameter({
-    @JsonKey(name: PostmanUrlEncodedParameter.keyKey_) required this.key,
-    @JsonKey(name: PostmanUrlEncodedParameter.valueKey_) this.value,
-    @JsonKey(name: PostmanUrlEncodedParameter.disabledKey_)
-    this.disabled = false,
-    @JsonKey(name: PostmanUrlEncodedParameter.descriptionKey_) this.description,
-  }) : super._();
-  factory _PostmanUrlEncodedParameter.fromJson(Map<String, dynamic> json) =>
-      _$PostmanUrlEncodedParameterFromJson(json);
-
-  /// key
-  @override
-  @JsonKey(name: PostmanUrlEncodedParameter.keyKey_)
-  final String key;
-
-  /// value
-  @override
-  @JsonKey(name: PostmanUrlEncodedParameter.valueKey_)
-  final String? value;
-
-  /// disabled
-  @override
-  @JsonKey(name: PostmanUrlEncodedParameter.disabledKey_)
-  final bool disabled;
-
-  /// description
-  @override
-  @JsonKey(name: PostmanUrlEncodedParameter.descriptionKey_)
-  final PostmanDescription? description;
-
-  /// Create a copy of PostmanUrlEncodedParameter
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  _$PostmanUrlEncodedParameterCopyWith<_PostmanUrlEncodedParameter>
-  get copyWith =>
-      __$PostmanUrlEncodedParameterCopyWithImpl<_PostmanUrlEncodedParameter>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$PostmanUrlEncodedParameterToJson(this);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _PostmanUrlEncodedParameter &&
-            (identical(other.key, key) || other.key == key) &&
-            (identical(other.value, value) || other.value == value) &&
-            (identical(other.disabled, disabled) ||
-                other.disabled == disabled) &&
-            (identical(other.description, description) ||
-                other.description == description));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode {
-    return Object.hash(runtimeType, key, value, disabled, description);
-  }
-
-  @override
-  String toString() {
-    return 'PostmanUrlEncodedParameter(key: $key, value: $value, disabled: $disabled, description: $description)';
-  }
-}
-
-/// @nodoc
-abstract mixin class _$PostmanUrlEncodedParameterCopyWith<$Res>
-    implements $PostmanUrlEncodedParameterCopyWith<$Res> {
-  factory _$PostmanUrlEncodedParameterCopyWith(
-    _PostmanUrlEncodedParameter value,
-    $Res Function(_PostmanUrlEncodedParameter) _then,
-  ) = __$PostmanUrlEncodedParameterCopyWithImpl;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: PostmanUrlEncodedParameter.keyKey_) String key,
-    @JsonKey(name: PostmanUrlEncodedParameter.valueKey_) String? value,
-    @JsonKey(name: PostmanUrlEncodedParameter.disabledKey_) bool disabled,
-    @JsonKey(name: PostmanUrlEncodedParameter.descriptionKey_)
-    PostmanDescription? description,
-  });
-}
-
-/// @nodoc
-class __$PostmanUrlEncodedParameterCopyWithImpl<$Res>
-    implements _$PostmanUrlEncodedParameterCopyWith<$Res> {
-  __$PostmanUrlEncodedParameterCopyWithImpl(this._self, this._then);
-
-  final _PostmanUrlEncodedParameter _self;
-  final $Res Function(_PostmanUrlEncodedParameter) _then;
-
-  /// Create a copy of PostmanUrlEncodedParameter
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $Res call({
-    Object? key = null,
-    Object? value = freezed,
-    Object? disabled = null,
-    Object? description = freezed,
-  }) {
-    return _then(
-      _PostmanUrlEncodedParameter(
-        key: null == key
-            ? _self.key
-            : key // ignore: cast_nullable_to_non_nullable
-                  as String,
-        value: freezed == value
-            ? _self.value
-            : value // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        disabled: null == disabled
-            ? _self.disabled
-            : disabled // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        description: freezed == description
-            ? _self.description
-            : description // ignore: cast_nullable_to_non_nullable
-                  as PostmanDescription?,
-      ),
-    );
   }
 }

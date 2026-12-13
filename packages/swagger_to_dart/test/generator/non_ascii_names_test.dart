@@ -84,10 +84,10 @@ void main() {
       );
       expect(result.errors, isEmpty);
       final user = result.files['models/user.dart']!;
-      expect(user, contains('UserEmpty? empty,'));
-      expect(user, contains('UserEmpty2? empty2,'));
-      expect(user, contains('UserEmpty3? empty3,'));
-      expect(user, contains('UserEmpty4? empty4,'));
+      expect(user, contains('final UserEmpty? empty;'));
+      expect(user, contains('final UserEmpty2? empty2;'));
+      expect(user, contains('final UserEmpty3? empty3;'));
+      expect(user, contains('final UserEmpty4? empty4;'));
       expect(result.files, contains('models/user_empty.dart'));
     });
 
@@ -117,7 +117,7 @@ void main() {
       expect(result.errors, isEmpty);
       expect(
         result.files['models/get_user_response.dart'],
-        contains('GetUserResponseEmpty? empty,'),
+        contains('final GetUserResponseEmpty? empty;'),
       );
     });
   });

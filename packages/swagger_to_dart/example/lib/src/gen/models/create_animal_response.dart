@@ -37,22 +37,24 @@ part 'create_animal_response.freezed.dart';
 part 'create_animal_response.g.dart';
 
 @freezed
-abstract class CreateAnimalResponse with _$CreateAnimalResponse {
-  const CreateAnimalResponse._();
-
-  @jsonSerializable
-  const factory CreateAnimalResponse({
-    /// animal
-    @JsonKey(name: CreateAnimalResponse.animalKey_) required Animal animal,
-
-    /// message
-    @JsonKey(name: CreateAnimalResponse.messageKey_) required String message,
-  }) = _CreateAnimalResponse;
+@jsonSerializable
+class CreateAnimalResponse with _$CreateAnimalResponse {
+  const CreateAnimalResponse({required this.animal, required this.message});
 
   factory CreateAnimalResponse.fromJson(Map<String, dynamic> json) =>
       _$CreateAnimalResponseFromJson(json);
 
+  /// animal
+  @JsonKey(name: CreateAnimalResponse.animalKey_)
+  final Animal animal;
+
+  /// message
+  @JsonKey(name: CreateAnimalResponse.messageKey_)
+  final String message;
+
   static const String animalKey_ = 'animal';
 
   static const String messageKey_ = 'message';
+
+  Map<String, dynamic> toJson() => _$CreateAnimalResponseToJson(this);
 }

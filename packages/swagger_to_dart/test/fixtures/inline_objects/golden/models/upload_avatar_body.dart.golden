@@ -24,22 +24,24 @@ part 'upload_avatar_body.freezed.dart';
 part 'upload_avatar_body.g.dart';
 
 @freezed
-abstract class UploadAvatarBody with _$UploadAvatarBody {
-  const UploadAvatarBody._();
-
-  @jsonSerializable
-  const factory UploadAvatarBody({
-    /// file
-    @JsonKey(name: UploadAvatarBody.fileKey_) required MultipartFile file,
-
-    /// caption
-    @JsonKey(name: UploadAvatarBody.captionKey_) String? caption,
-  }) = _UploadAvatarBody;
+@jsonSerializable
+class UploadAvatarBody with _$UploadAvatarBody {
+  const UploadAvatarBody({required this.file, this.caption});
 
   factory UploadAvatarBody.fromJson(Map<String, dynamic> json) =>
       _$UploadAvatarBodyFromJson(json);
 
+  /// file
+  @JsonKey(name: UploadAvatarBody.fileKey_)
+  final MultipartFile file;
+
+  /// caption
+  @JsonKey(name: UploadAvatarBody.captionKey_)
+  final String? caption;
+
   static const String fileKey_ = 'file';
 
   static const String captionKey_ = 'caption';
+
+  Map<String, dynamic> toJson() => _$UploadAvatarBodyToJson(this);
 }

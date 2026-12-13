@@ -6,9 +6,9 @@ part of 'postman_version_object_value.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_PostmanVersionObjectValue _$PostmanVersionObjectValueFromJson(
+PostmanVersionObjectValue _$PostmanVersionObjectValueFromJson(
   Map<String, dynamic> json,
-) => _PostmanVersionObjectValue(
+) => PostmanVersionObjectValue(
   major: (json['major'] as num).toInt(),
   minor: (json['minor'] as num).toInt(),
   patch: (json['patch'] as num).toInt(),
@@ -17,7 +17,7 @@ _PostmanVersionObjectValue _$PostmanVersionObjectValueFromJson(
 );
 
 Map<String, dynamic> _$PostmanVersionObjectValueToJson(
-  _PostmanVersionObjectValue instance,
+  PostmanVersionObjectValue instance,
 ) => <String, dynamic>{
   'major': instance.major,
   'minor': instance.minor,

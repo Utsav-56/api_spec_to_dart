@@ -17,17 +17,18 @@ part 'describe_response_object_value.freezed.dart';
 part 'describe_response_object_value.g.dart';
 
 @freezed
-abstract class DescribeResponseObjectValue with _$DescribeResponseObjectValue {
-  const DescribeResponseObjectValue._();
-
-  @jsonSerializable
-  const factory DescribeResponseObjectValue({
-    /// content
-    @JsonKey(name: DescribeResponseObjectValue.contentKey_) String? content,
-  }) = _DescribeResponseObjectValue;
+@jsonSerializable
+class DescribeResponseObjectValue with _$DescribeResponseObjectValue {
+  const DescribeResponseObjectValue({this.content});
 
   factory DescribeResponseObjectValue.fromJson(Map<String, dynamic> json) =>
       _$DescribeResponseObjectValueFromJson(json);
 
+  /// content
+  @JsonKey(name: DescribeResponseObjectValue.contentKey_)
+  final String? content;
+
   static const String contentKey_ = 'content';
+
+  Map<String, dynamic> toJson() => _$DescribeResponseObjectValueToJson(this);
 }

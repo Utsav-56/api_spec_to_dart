@@ -17,17 +17,18 @@ part 'graph_body_variables.freezed.dart';
 part 'graph_body_variables.g.dart';
 
 @freezed
-abstract class GraphBodyVariables with _$GraphBodyVariables {
-  const GraphBodyVariables._();
-
-  @jsonSerializable
-  const factory GraphBodyVariables({
-    /// first
-    @JsonKey(name: GraphBodyVariables.firstKey_) int? first,
-  }) = _GraphBodyVariables;
+@jsonSerializable
+class GraphBodyVariables with _$GraphBodyVariables {
+  const GraphBodyVariables({this.first});
 
   factory GraphBodyVariables.fromJson(Map<String, dynamic> json) =>
       _$GraphBodyVariablesFromJson(json);
 
+  /// first
+  @JsonKey(name: GraphBodyVariables.firstKey_)
+  final int? first;
+
   static const String firstKey_ = 'first';
+
+  Map<String, dynamic> toJson() => _$GraphBodyVariablesToJson(this);
 }

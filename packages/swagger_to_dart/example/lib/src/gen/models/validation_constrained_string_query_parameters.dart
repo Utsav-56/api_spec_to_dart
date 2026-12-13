@@ -25,20 +25,21 @@ part 'validation_constrained_string_query_parameters.freezed.dart';
 part 'validation_constrained_string_query_parameters.g.dart';
 
 @freezed
-abstract class ValidationConstrainedStringQueryParameters
+@jsonSerializable
+class ValidationConstrainedStringQueryParameters
     with _$ValidationConstrainedStringQueryParameters {
-  const ValidationConstrainedStringQueryParameters._();
-
-  @jsonSerializable
-  const factory ValidationConstrainedStringQueryParameters({
-    /// value
-    @JsonKey(name: ValidationConstrainedStringQueryParameters.valueKey_)
-    required String value,
-  }) = _ValidationConstrainedStringQueryParameters;
+  const ValidationConstrainedStringQueryParameters({required this.value});
 
   factory ValidationConstrainedStringQueryParameters.fromJson(
     Map<String, dynamic> json,
   ) => _$ValidationConstrainedStringQueryParametersFromJson(json);
 
+  /// value
+  @JsonKey(name: ValidationConstrainedStringQueryParameters.valueKey_)
+  final String value;
+
   static const String valueKey_ = 'value';
+
+  Map<String, dynamic> toJson() =>
+      _$ValidationConstrainedStringQueryParametersToJson(this);
 }

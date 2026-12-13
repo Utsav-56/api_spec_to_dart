@@ -23,26 +23,29 @@ part 'holder.freezed.dart';
 part 'holder.g.dart';
 
 @freezed
-abstract class Holder with _$Holder {
-  const Holder._();
-
-  @jsonSerializable
-  const factory Holder({
-    /// input
-    @JsonKey(name: Holder.inputKey_) ItemResponse? input,
-
-    /// item
-    @JsonKey(name: Holder.itemKey_) AppItemsRouterItemResponse? item,
-
-    /// status
-    @JsonKey(name: Holder.statusKey_) Status? status,
-  }) = _Holder;
+@jsonSerializable
+class Holder with _$Holder {
+  const Holder({this.input, this.item, this.status});
 
   factory Holder.fromJson(Map<String, dynamic> json) => _$HolderFromJson(json);
+
+  /// input
+  @JsonKey(name: Holder.inputKey_)
+  final ItemResponse? input;
+
+  /// item
+  @JsonKey(name: Holder.itemKey_)
+  final AppItemsRouterItemResponse? item;
+
+  /// status
+  @JsonKey(name: Holder.statusKey_)
+  final Status? status;
 
   static const String inputKey_ = 'input';
 
   static const String itemKey_ = 'item';
 
   static const String statusKey_ = 'status';
+
+  Map<String, dynamic> toJson() => _$HolderToJson(this);
 }

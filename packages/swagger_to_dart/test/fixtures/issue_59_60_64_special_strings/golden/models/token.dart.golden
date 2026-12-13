@@ -24,23 +24,23 @@ part 'token.freezed.dart';
 part 'token.g.dart';
 
 @freezed
-abstract class Token with _$Token {
-  const Token._();
-
-  @jsonSerializable
-  const factory Token({
-    /// accessToken
-    @JsonKey(name: Token.accessTokenKey_) required String accessToken,
-
-    /// note
-    @Default('it\'s \$free\nnewline')
-    @JsonKey(name: Token.noteKey_)
-    String note,
-  }) = _Token;
+@jsonSerializable
+class Token with _$Token {
+  const Token({required this.accessToken, this.note = 'it\'s \$free\nnewline'});
 
   factory Token.fromJson(Map<String, dynamic> json) => _$TokenFromJson(json);
+
+  /// accessToken
+  @JsonKey(name: Token.accessTokenKey_)
+  final String accessToken;
+
+  /// note
+  @JsonKey(name: Token.noteKey_)
+  final String note;
 
   static const String accessTokenKey_ = 'access_token';
 
   static const String noteKey_ = 'note';
+
+  Map<String, dynamic> toJson() => _$TokenToJson(this);
 }

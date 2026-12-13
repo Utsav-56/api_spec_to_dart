@@ -20,17 +20,18 @@ part 'schema_empty4_object2_value.freezed.dart';
 part 'schema_empty4_object2_value.g.dart';
 
 @freezed
-abstract class SchemaEmpty4Object2Value with _$SchemaEmpty4Object2Value {
-  const SchemaEmpty4Object2Value._();
-
-  @jsonSerializable
-  const factory SchemaEmpty4Object2Value({
-    /// iban
-    @JsonKey(name: SchemaEmpty4Object2Value.ibanKey_) required String iban,
-  }) = _SchemaEmpty4Object2Value;
+@jsonSerializable
+class SchemaEmpty4Object2Value with _$SchemaEmpty4Object2Value {
+  const SchemaEmpty4Object2Value({required this.iban});
 
   factory SchemaEmpty4Object2Value.fromJson(Map<String, dynamic> json) =>
       _$SchemaEmpty4Object2ValueFromJson(json);
 
+  /// iban
+  @JsonKey(name: SchemaEmpty4Object2Value.ibanKey_)
+  final String iban;
+
   static const String ibanKey_ = 'iban';
+
+  Map<String, dynamic> toJson() => _$SchemaEmpty4Object2ValueToJson(this);
 }

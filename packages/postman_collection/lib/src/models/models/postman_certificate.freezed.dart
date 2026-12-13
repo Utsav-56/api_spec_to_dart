@@ -14,26 +14,6 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$PostmanCertificate {
-  /// name
-  @JsonKey(name: PostmanCertificate.nameKey_)
-  String? get name;
-
-  /// matches
-  @JsonKey(name: PostmanCertificate.matchesKey_)
-  List<String>? get matches;
-
-  /// key
-  @JsonKey(name: PostmanCertificate.keyKey_)
-  PostmanCertificateKey? get key;
-
-  /// cert
-  @JsonKey(name: PostmanCertificate.certKey_)
-  PostmanCertificateCert? get cert;
-
-  /// passphrase
-  @JsonKey(name: PostmanCertificate.passphraseKey_)
-  String? get passphrase;
-
   /// Create a copy of PostmanCertificate
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -43,9 +23,6 @@ mixin _$PostmanCertificate {
         this as PostmanCertificate,
         _$identity,
       );
-
-  /// Serializes this PostmanCertificate to a JSON map.
-  Map<String, dynamic> toJson();
 
   @override
   bool operator ==(Object other) {
@@ -93,11 +70,11 @@ abstract mixin class $PostmanCertificateCopyWith<$Res> {
   ) = _$PostmanCertificateCopyWithImpl;
   @useResult
   $Res call({
-    @JsonKey(name: PostmanCertificate.nameKey_) String? name,
-    @JsonKey(name: PostmanCertificate.matchesKey_) List<String>? matches,
-    @JsonKey(name: PostmanCertificate.keyKey_) PostmanCertificateKey? key,
-    @JsonKey(name: PostmanCertificate.certKey_) PostmanCertificateCert? cert,
-    @JsonKey(name: PostmanCertificate.passphraseKey_) String? passphrase,
+    String? name,
+    List<String>? matches,
+    PostmanCertificateKey? key,
+    PostmanCertificateCert? cert,
+    String? passphrase,
   });
 
   $PostmanCertificateKeyCopyWith<$Res>? get key;
@@ -193,14 +170,9 @@ extension PostmanCertificatePatterns on PostmanCertificate {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>(
-    TResult Function(_PostmanCertificate value)? $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanCertificate() when $default != null:
-        return $default(_that);
       case _:
         return orElse();
     }
@@ -220,13 +192,9 @@ extension PostmanCertificatePatterns on PostmanCertificate {
   /// ```
 
   @optionalTypeArgs
-  TResult map<TResult extends Object?>(
-    TResult Function(_PostmanCertificate value) $default,
-  ) {
+  TResult map<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanCertificate():
-        return $default(_that);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -245,13 +213,9 @@ extension PostmanCertificatePatterns on PostmanCertificate {
   /// ```
 
   @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>(
-    TResult? Function(_PostmanCertificate value)? $default,
-  ) {
+  TResult? mapOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanCertificate() when $default != null:
-        return $default(_that);
       case _:
         return null;
     }
@@ -270,27 +234,9 @@ extension PostmanCertificatePatterns on PostmanCertificate {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanCertificate.nameKey_) String? name,
-      @JsonKey(name: PostmanCertificate.matchesKey_) List<String>? matches,
-      @JsonKey(name: PostmanCertificate.keyKey_) PostmanCertificateKey? key,
-      @JsonKey(name: PostmanCertificate.certKey_) PostmanCertificateCert? cert,
-      @JsonKey(name: PostmanCertificate.passphraseKey_) String? passphrase,
-    )?
-    $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanCertificate() when $default != null:
-        return $default(
-          _that.name,
-          _that.matches,
-          _that.key,
-          _that.cert,
-          _that.passphrase,
-        );
       case _:
         return orElse();
     }
@@ -310,26 +256,9 @@ extension PostmanCertificatePatterns on PostmanCertificate {
   /// ```
 
   @optionalTypeArgs
-  TResult when<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanCertificate.nameKey_) String? name,
-      @JsonKey(name: PostmanCertificate.matchesKey_) List<String>? matches,
-      @JsonKey(name: PostmanCertificate.keyKey_) PostmanCertificateKey? key,
-      @JsonKey(name: PostmanCertificate.certKey_) PostmanCertificateCert? cert,
-      @JsonKey(name: PostmanCertificate.passphraseKey_) String? passphrase,
-    )
-    $default,
-  ) {
+  TResult when<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanCertificate():
-        return $default(
-          _that.name,
-          _that.matches,
-          _that.key,
-          _that.cert,
-          _that.passphrase,
-        );
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -348,219 +277,11 @@ extension PostmanCertificatePatterns on PostmanCertificate {
   /// ```
 
   @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-      @JsonKey(name: PostmanCertificate.nameKey_) String? name,
-      @JsonKey(name: PostmanCertificate.matchesKey_) List<String>? matches,
-      @JsonKey(name: PostmanCertificate.keyKey_) PostmanCertificateKey? key,
-      @JsonKey(name: PostmanCertificate.certKey_) PostmanCertificateCert? cert,
-      @JsonKey(name: PostmanCertificate.passphraseKey_) String? passphrase,
-    )?
-    $default,
-  ) {
+  TResult? whenOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanCertificate() when $default != null:
-        return $default(
-          _that.name,
-          _that.matches,
-          _that.key,
-          _that.cert,
-          _that.passphrase,
-        );
       case _:
         return null;
     }
-  }
-}
-
-/// @nodoc
-
-@jsonSerializable
-class _PostmanCertificate extends PostmanCertificate {
-  const _PostmanCertificate({
-    @JsonKey(name: PostmanCertificate.nameKey_) this.name,
-    @JsonKey(name: PostmanCertificate.matchesKey_) List<String>? matches,
-    @JsonKey(name: PostmanCertificate.keyKey_) this.key,
-    @JsonKey(name: PostmanCertificate.certKey_) this.cert,
-    @JsonKey(name: PostmanCertificate.passphraseKey_) this.passphrase,
-  }) : _matches = matches,
-       super._();
-  factory _PostmanCertificate.fromJson(Map<String, dynamic> json) =>
-      _$PostmanCertificateFromJson(json);
-
-  /// name
-  @override
-  @JsonKey(name: PostmanCertificate.nameKey_)
-  final String? name;
-
-  /// matches
-  final List<String>? _matches;
-
-  /// matches
-  @override
-  @JsonKey(name: PostmanCertificate.matchesKey_)
-  List<String>? get matches {
-    final value = _matches;
-    if (value == null) return null;
-    if (_matches is EqualUnmodifiableListView) return _matches;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
-
-  /// key
-  @override
-  @JsonKey(name: PostmanCertificate.keyKey_)
-  final PostmanCertificateKey? key;
-
-  /// cert
-  @override
-  @JsonKey(name: PostmanCertificate.certKey_)
-  final PostmanCertificateCert? cert;
-
-  /// passphrase
-  @override
-  @JsonKey(name: PostmanCertificate.passphraseKey_)
-  final String? passphrase;
-
-  /// Create a copy of PostmanCertificate
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  _$PostmanCertificateCopyWith<_PostmanCertificate> get copyWith =>
-      __$PostmanCertificateCopyWithImpl<_PostmanCertificate>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$PostmanCertificateToJson(this);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _PostmanCertificate &&
-            (identical(other.name, name) || other.name == name) &&
-            const DeepCollectionEquality().equals(other.matches, _matches) &&
-            (identical(other.key, key) || other.key == key) &&
-            (identical(other.cert, cert) || other.cert == cert) &&
-            (identical(other.passphrase, passphrase) ||
-                other.passphrase == passphrase));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode {
-    return Object.hash(
-      runtimeType,
-      name,
-      const DeepCollectionEquality().hash(_matches),
-      key,
-      cert,
-      passphrase,
-    );
-  }
-
-  @override
-  String toString() {
-    return 'PostmanCertificate(name: $name, matches: $matches, key: $key, cert: $cert, passphrase: $passphrase)';
-  }
-}
-
-/// @nodoc
-abstract mixin class _$PostmanCertificateCopyWith<$Res>
-    implements $PostmanCertificateCopyWith<$Res> {
-  factory _$PostmanCertificateCopyWith(
-    _PostmanCertificate value,
-    $Res Function(_PostmanCertificate) _then,
-  ) = __$PostmanCertificateCopyWithImpl;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: PostmanCertificate.nameKey_) String? name,
-    @JsonKey(name: PostmanCertificate.matchesKey_) List<String>? matches,
-    @JsonKey(name: PostmanCertificate.keyKey_) PostmanCertificateKey? key,
-    @JsonKey(name: PostmanCertificate.certKey_) PostmanCertificateCert? cert,
-    @JsonKey(name: PostmanCertificate.passphraseKey_) String? passphrase,
-  });
-
-  @override
-  $PostmanCertificateKeyCopyWith<$Res>? get key;
-  @override
-  $PostmanCertificateCertCopyWith<$Res>? get cert;
-}
-
-/// @nodoc
-class __$PostmanCertificateCopyWithImpl<$Res>
-    implements _$PostmanCertificateCopyWith<$Res> {
-  __$PostmanCertificateCopyWithImpl(this._self, this._then);
-
-  final _PostmanCertificate _self;
-  final $Res Function(_PostmanCertificate) _then;
-
-  /// Create a copy of PostmanCertificate
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $Res call({
-    Object? name = freezed,
-    Object? matches = freezed,
-    Object? key = freezed,
-    Object? cert = freezed,
-    Object? passphrase = freezed,
-  }) {
-    return _then(
-      _PostmanCertificate(
-        name: freezed == name
-            ? _self.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        matches: freezed == matches
-            ? _self._matches
-            : matches // ignore: cast_nullable_to_non_nullable
-                  as List<String>?,
-        key: freezed == key
-            ? _self.key
-            : key // ignore: cast_nullable_to_non_nullable
-                  as PostmanCertificateKey?,
-        cert: freezed == cert
-            ? _self.cert
-            : cert // ignore: cast_nullable_to_non_nullable
-                  as PostmanCertificateCert?,
-        passphrase: freezed == passphrase
-            ? _self.passphrase
-            : passphrase // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
-  }
-
-  /// Create a copy of PostmanCertificate
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $PostmanCertificateKeyCopyWith<$Res>? get key {
-    if (_self.key == null) {
-      return null;
-    }
-
-    return $PostmanCertificateKeyCopyWith<$Res>(_self.key!, (value) {
-      return _then(_self.copyWith(key: value));
-    });
-  }
-
-  /// Create a copy of PostmanCertificate
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $PostmanCertificateCertCopyWith<$Res>? get cert {
-    if (_self.cert == null) {
-      return null;
-    }
-
-    return $PostmanCertificateCertCopyWith<$Res>(_self.cert!, (value) {
-      return _then(_self.copyWith(cert: value));
-    });
   }
 }

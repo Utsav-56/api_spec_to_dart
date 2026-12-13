@@ -44,29 +44,32 @@ part 'postman_script.freezed.dart';
 part 'postman_script.g.dart';
 
 @freezed
-abstract class PostmanScript with _$PostmanScript {
-  const PostmanScript._();
-
-  @jsonSerializable
-  const factory PostmanScript({
-    /// id
-    @JsonKey(name: PostmanScript.idKey_) String? id,
-
-    /// type
-    @JsonKey(name: PostmanScript.typeKey_) String? type,
-
-    /// exec
-    @JsonKey(name: PostmanScript.execKey_) PostmanScriptExec? exec,
-
-    /// src
-    @JsonKey(name: PostmanScript.srcKey_) PostmanUrl? src,
-
-    /// name
-    @JsonKey(name: PostmanScript.nameKey_) String? name,
-  }) = _PostmanScript;
+@jsonSerializable
+class PostmanScript with _$PostmanScript {
+  const PostmanScript({this.id, this.type, this.exec, this.src, this.name});
 
   factory PostmanScript.fromJson(Map<String, dynamic> json) =>
       _$PostmanScriptFromJson(json);
+
+  /// id
+  @JsonKey(name: PostmanScript.idKey_)
+  final String? id;
+
+  /// type
+  @JsonKey(name: PostmanScript.typeKey_)
+  final String? type;
+
+  /// exec
+  @JsonKey(name: PostmanScript.execKey_)
+  final PostmanScriptExec? exec;
+
+  /// src
+  @JsonKey(name: PostmanScript.srcKey_)
+  final PostmanUrl? src;
+
+  /// name
+  @JsonKey(name: PostmanScript.nameKey_)
+  final String? name;
 
   static const String idKey_ = 'id';
 
@@ -77,4 +80,6 @@ abstract class PostmanScript with _$PostmanScript {
   static const String srcKey_ = 'src';
 
   static const String nameKey_ = 'name';
+
+  Map<String, dynamic> toJson() => _$PostmanScriptToJson(this);
 }

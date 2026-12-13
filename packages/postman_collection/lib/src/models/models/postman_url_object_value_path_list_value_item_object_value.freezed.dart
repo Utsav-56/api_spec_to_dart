@@ -14,14 +14,6 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$PostmanUrlObjectValuePathListValueItemObjectValue {
-  /// type
-  @JsonKey(name: PostmanUrlObjectValuePathListValueItemObjectValue.typeKey_)
-  String? get type;
-
-  /// value
-  @JsonKey(name: PostmanUrlObjectValuePathListValueItemObjectValue.valueKey_)
-  String? get value;
-
   /// Create a copy of PostmanUrlObjectValuePathListValueItemObjectValue
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -33,9 +25,6 @@ mixin _$PostmanUrlObjectValuePathListValueItemObjectValue {
       _$PostmanUrlObjectValuePathListValueItemObjectValueCopyWithImpl<
         PostmanUrlObjectValuePathListValueItemObjectValue
       >(this as PostmanUrlObjectValuePathListValueItemObjectValue, _$identity);
-
-  /// Serializes this PostmanUrlObjectValuePathListValueItemObjectValue to a JSON map.
-  Map<String, dynamic> toJson();
 
   @override
   bool operator ==(Object other) {
@@ -71,12 +60,7 @@ abstract mixin class $PostmanUrlObjectValuePathListValueItemObjectValueCopyWith<
     $Res Function(PostmanUrlObjectValuePathListValueItemObjectValue) _then,
   ) = _$PostmanUrlObjectValuePathListValueItemObjectValueCopyWithImpl;
   @useResult
-  $Res call({
-    @JsonKey(name: PostmanUrlObjectValuePathListValueItemObjectValue.typeKey_)
-    String? type,
-    @JsonKey(name: PostmanUrlObjectValuePathListValueItemObjectValue.valueKey_)
-    String? value,
-  });
+  $Res call({String? type, String? value});
 }
 
 /// @nodoc
@@ -127,16 +111,9 @@ extension PostmanUrlObjectValuePathListValueItemObjectValuePatterns
   /// ```
 
   @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>(
-    TResult Function(_PostmanUrlObjectValuePathListValueItemObjectValue value)?
-    $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanUrlObjectValuePathListValueItemObjectValue()
-          when $default != null:
-        return $default(_that);
       case _:
         return orElse();
     }
@@ -156,14 +133,9 @@ extension PostmanUrlObjectValuePathListValueItemObjectValuePatterns
   /// ```
 
   @optionalTypeArgs
-  TResult map<TResult extends Object?>(
-    TResult Function(_PostmanUrlObjectValuePathListValueItemObjectValue value)
-    $default,
-  ) {
+  TResult map<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanUrlObjectValuePathListValueItemObjectValue():
-        return $default(_that);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -182,15 +154,9 @@ extension PostmanUrlObjectValuePathListValueItemObjectValuePatterns
   /// ```
 
   @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>(
-    TResult? Function(_PostmanUrlObjectValuePathListValueItemObjectValue value)?
-    $default,
-  ) {
+  TResult? mapOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanUrlObjectValuePathListValueItemObjectValue()
-          when $default != null:
-        return $default(_that);
       case _:
         return null;
     }
@@ -209,23 +175,9 @@ extension PostmanUrlObjectValuePathListValueItemObjectValuePatterns
   /// ```
 
   @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanUrlObjectValuePathListValueItemObjectValue.typeKey_)
-      String? type,
-      @JsonKey(
-        name: PostmanUrlObjectValuePathListValueItemObjectValue.valueKey_,
-      )
-      String? value,
-    )?
-    $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanUrlObjectValuePathListValueItemObjectValue()
-          when $default != null:
-        return $default(_that.type, _that.value);
       case _:
         return orElse();
     }
@@ -245,21 +197,9 @@ extension PostmanUrlObjectValuePathListValueItemObjectValuePatterns
   /// ```
 
   @optionalTypeArgs
-  TResult when<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanUrlObjectValuePathListValueItemObjectValue.typeKey_)
-      String? type,
-      @JsonKey(
-        name: PostmanUrlObjectValuePathListValueItemObjectValue.valueKey_,
-      )
-      String? value,
-    )
-    $default,
-  ) {
+  TResult when<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanUrlObjectValuePathListValueItemObjectValue():
-        return $default(_that.type, _that.value);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -278,140 +218,11 @@ extension PostmanUrlObjectValuePathListValueItemObjectValuePatterns
   /// ```
 
   @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-      @JsonKey(name: PostmanUrlObjectValuePathListValueItemObjectValue.typeKey_)
-      String? type,
-      @JsonKey(
-        name: PostmanUrlObjectValuePathListValueItemObjectValue.valueKey_,
-      )
-      String? value,
-    )?
-    $default,
-  ) {
+  TResult? whenOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanUrlObjectValuePathListValueItemObjectValue()
-          when $default != null:
-        return $default(_that.type, _that.value);
       case _:
         return null;
     }
-  }
-}
-
-/// @nodoc
-
-@jsonSerializable
-class _PostmanUrlObjectValuePathListValueItemObjectValue
-    extends PostmanUrlObjectValuePathListValueItemObjectValue {
-  const _PostmanUrlObjectValuePathListValueItemObjectValue({
-    @JsonKey(name: PostmanUrlObjectValuePathListValueItemObjectValue.typeKey_)
-    this.type,
-    @JsonKey(name: PostmanUrlObjectValuePathListValueItemObjectValue.valueKey_)
-    this.value,
-  }) : super._();
-  factory _PostmanUrlObjectValuePathListValueItemObjectValue.fromJson(
-    Map<String, dynamic> json,
-  ) => _$PostmanUrlObjectValuePathListValueItemObjectValueFromJson(json);
-
-  /// type
-  @override
-  @JsonKey(name: PostmanUrlObjectValuePathListValueItemObjectValue.typeKey_)
-  final String? type;
-
-  /// value
-  @override
-  @JsonKey(name: PostmanUrlObjectValuePathListValueItemObjectValue.valueKey_)
-  final String? value;
-
-  /// Create a copy of PostmanUrlObjectValuePathListValueItemObjectValue
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  _$PostmanUrlObjectValuePathListValueItemObjectValueCopyWith<
-    _PostmanUrlObjectValuePathListValueItemObjectValue
-  >
-  get copyWith =>
-      __$PostmanUrlObjectValuePathListValueItemObjectValueCopyWithImpl<
-        _PostmanUrlObjectValuePathListValueItemObjectValue
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$PostmanUrlObjectValuePathListValueItemObjectValueToJson(this);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _PostmanUrlObjectValuePathListValueItemObjectValue &&
-            (identical(other.type, type) || other.type == type) &&
-            (identical(other.value, value) || other.value == value));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode {
-    return Object.hash(runtimeType, type, value);
-  }
-
-  @override
-  String toString() {
-    return 'PostmanUrlObjectValuePathListValueItemObjectValue(type: $type, value: $value)';
-  }
-}
-
-/// @nodoc
-abstract mixin class _$PostmanUrlObjectValuePathListValueItemObjectValueCopyWith<
-  $Res
->
-    implements
-        $PostmanUrlObjectValuePathListValueItemObjectValueCopyWith<$Res> {
-  factory _$PostmanUrlObjectValuePathListValueItemObjectValueCopyWith(
-    _PostmanUrlObjectValuePathListValueItemObjectValue value,
-    $Res Function(_PostmanUrlObjectValuePathListValueItemObjectValue) _then,
-  ) = __$PostmanUrlObjectValuePathListValueItemObjectValueCopyWithImpl;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: PostmanUrlObjectValuePathListValueItemObjectValue.typeKey_)
-    String? type,
-    @JsonKey(name: PostmanUrlObjectValuePathListValueItemObjectValue.valueKey_)
-    String? value,
-  });
-}
-
-/// @nodoc
-class __$PostmanUrlObjectValuePathListValueItemObjectValueCopyWithImpl<$Res>
-    implements
-        _$PostmanUrlObjectValuePathListValueItemObjectValueCopyWith<$Res> {
-  __$PostmanUrlObjectValuePathListValueItemObjectValueCopyWithImpl(
-    this._self,
-    this._then,
-  );
-
-  final _PostmanUrlObjectValuePathListValueItemObjectValue _self;
-  final $Res Function(_PostmanUrlObjectValuePathListValueItemObjectValue) _then;
-
-  /// Create a copy of PostmanUrlObjectValuePathListValueItemObjectValue
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $Res call({Object? type = freezed, Object? value = freezed}) {
-    return _then(
-      _PostmanUrlObjectValuePathListValueItemObjectValue(
-        type: freezed == type
-            ? _self.type
-            : type // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        value: freezed == value
-            ? _self.value
-            : value // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
   }
 }

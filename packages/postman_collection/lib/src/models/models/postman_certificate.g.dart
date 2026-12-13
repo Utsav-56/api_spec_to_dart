@@ -6,8 +6,8 @@ part of 'postman_certificate.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_PostmanCertificate _$PostmanCertificateFromJson(Map<String, dynamic> json) =>
-    _PostmanCertificate(
+PostmanCertificate _$PostmanCertificateFromJson(Map<String, dynamic> json) =>
+    PostmanCertificate(
       name: json['name'] as String?,
       matches: (json['matches'] as List<dynamic>?)
           ?.map((e) => e as String)
@@ -23,7 +23,7 @@ _PostmanCertificate _$PostmanCertificateFromJson(Map<String, dynamic> json) =>
       passphrase: json['passphrase'] as String?,
     );
 
-Map<String, dynamic> _$PostmanCertificateToJson(_PostmanCertificate instance) =>
+Map<String, dynamic> _$PostmanCertificateToJson(PostmanCertificate instance) =>
     <String, dynamic>{
       'name': ?instance.name,
       'matches': ?instance.matches,

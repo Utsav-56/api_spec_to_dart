@@ -55,32 +55,42 @@ part 'schema.freezed.dart';
 part 'schema.g.dart';
 
 @freezed
-abstract class Schema with _$Schema {
-  const Schema._();
-
-  @jsonSerializable
-  const factory Schema({
-    /// info
-    @JsonKey(name: Schema.infoKey_) required Info info,
-
-    /// item
-    @JsonKey(name: Schema.itemKey_) required List<Items> item,
-
-    /// event
-    @JsonKey(name: Schema.eventKey_) EventList? event,
-
-    /// variable
-    @JsonKey(name: Schema.variableKey_) VariableList? variable,
-
-    /// auth
-    @JsonKey(name: Schema.authKey_) Auth? auth,
-
-    /// protocolProfileBehavior
-    @JsonKey(name: Schema.protocolProfileBehaviorKey_)
-    ProtocolProfileBehavior? protocolProfileBehavior,
-  }) = _Schema;
+@jsonSerializable
+class Schema with _$Schema {
+  const Schema({
+    required this.info,
+    required this.item,
+    this.event,
+    this.variable,
+    this.auth,
+    this.protocolProfileBehavior,
+  });
 
   factory Schema.fromJson(Map<String, dynamic> json) => _$SchemaFromJson(json);
+
+  /// info
+  @JsonKey(name: Schema.infoKey_)
+  final Info info;
+
+  /// item
+  @JsonKey(name: Schema.itemKey_)
+  final List<Items> item;
+
+  /// event
+  @JsonKey(name: Schema.eventKey_)
+  final EventList? event;
+
+  /// variable
+  @JsonKey(name: Schema.variableKey_)
+  final VariableList? variable;
+
+  /// auth
+  @JsonKey(name: Schema.authKey_)
+  final Auth? auth;
+
+  /// protocolProfileBehavior
+  @JsonKey(name: Schema.protocolProfileBehaviorKey_)
+  final ProtocolProfileBehavior? protocolProfileBehavior;
 
   static const String infoKey_ = 'info';
 
@@ -93,4 +103,6 @@ abstract class Schema with _$Schema {
   static const String authKey_ = 'auth';
 
   static const String protocolProfileBehaviorKey_ = 'protocolProfileBehavior';
+
+  Map<String, dynamic> toJson() => _$SchemaToJson(this);
 }

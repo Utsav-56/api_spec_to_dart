@@ -17,16 +17,17 @@ part 'error.freezed.dart';
 part 'error.g.dart';
 
 @freezed
-abstract class Error with _$Error {
-  const Error._();
-
-  @jsonSerializable
-  const factory Error({
-    /// code
-    @JsonKey(name: Error.codeKey_) int? code,
-  }) = _Error;
+@jsonSerializable
+class Error with _$Error {
+  const Error({this.code});
 
   factory Error.fromJson(Map<String, dynamic> json) => _$ErrorFromJson(json);
 
+  /// code
+  @JsonKey(name: Error.codeKey_)
+  final int? code;
+
   static const String codeKey_ = 'code';
+
+  Map<String, dynamic> toJson() => _$ErrorToJson(this);
 }

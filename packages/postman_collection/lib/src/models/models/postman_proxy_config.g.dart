@@ -6,8 +6,8 @@ part of 'postman_proxy_config.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_PostmanProxyConfig _$PostmanProxyConfigFromJson(Map<String, dynamic> json) =>
-    _PostmanProxyConfig(
+PostmanProxyConfig _$PostmanProxyConfigFromJson(Map<String, dynamic> json) =>
+    PostmanProxyConfig(
       match: json['match'] as String? ?? 'http+https://*/*',
       host: json['host'] as String?,
       port: (json['port'] as num?)?.toInt() ?? 8080,
@@ -15,7 +15,7 @@ _PostmanProxyConfig _$PostmanProxyConfigFromJson(Map<String, dynamic> json) =>
       disabled: json['disabled'] as bool? ?? false,
     );
 
-Map<String, dynamic> _$PostmanProxyConfigToJson(_PostmanProxyConfig instance) =>
+Map<String, dynamic> _$PostmanProxyConfigToJson(PostmanProxyConfig instance) =>
     <String, dynamic>{
       'match': instance.match,
       'host': ?instance.host,

@@ -25,22 +25,24 @@ part 'error_response.freezed.dart';
 part 'error_response.g.dart';
 
 @freezed
-abstract class ErrorResponse with _$ErrorResponse {
-  const ErrorResponse._();
-
-  @jsonSerializable
-  const factory ErrorResponse({
-    /// response
-    @JsonKey(name: ErrorResponse.responseKey_) int? response,
-
-    /// object
-    @JsonKey(name: ErrorResponse.objectKey_) ErrorResponseObject? object,
-  }) = _ErrorResponse;
+@jsonSerializable
+class ErrorResponse with _$ErrorResponse {
+  const ErrorResponse({this.response, this.object});
 
   factory ErrorResponse.fromJson(Map<String, dynamic> json) =>
       _$ErrorResponseFromJson(json);
 
+  /// response
+  @JsonKey(name: ErrorResponse.responseKey_)
+  final int? response;
+
+  /// object
+  @JsonKey(name: ErrorResponse.objectKey_)
+  final ErrorResponseObject? object;
+
   static const String responseKey_ = 'response';
 
   static const String objectKey_ = 'object';
+
+  Map<String, dynamic> toJson() => _$ErrorResponseToJson(this);
 }

@@ -6,8 +6,8 @@ part of 'postman_cookie.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_PostmanCookie _$PostmanCookieFromJson(Map<String, dynamic> json) =>
-    _PostmanCookie(
+PostmanCookie _$PostmanCookieFromJson(Map<String, dynamic> json) =>
+    PostmanCookie(
       domain: json['domain'] as String,
       expires: json['expires'] as String?,
       maxAge: json['maxAge'] as String?,
@@ -21,7 +21,7 @@ _PostmanCookie _$PostmanCookieFromJson(Map<String, dynamic> json) =>
       extensions: json['extensions'] as List<dynamic>?,
     );
 
-Map<String, dynamic> _$PostmanCookieToJson(_PostmanCookie instance) =>
+Map<String, dynamic> _$PostmanCookieToJson(PostmanCookie instance) =>
     <String, dynamic>{
       'domain': instance.domain,
       'expires': ?instance.expires,

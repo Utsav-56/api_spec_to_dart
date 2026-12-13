@@ -17,17 +17,18 @@ part 'list_response_item_map.freezed.dart';
 part 'list_response_item_map.g.dart';
 
 @freezed
-abstract class ListResponseItemMap with _$ListResponseItemMap {
-  const ListResponseItemMap._();
-
-  @jsonSerializable
-  const factory ListResponseItemMap({
-    /// string
-    @JsonKey(name: ListResponseItemMap.stringKey_) String? string,
-  }) = _ListResponseItemMap;
+@jsonSerializable
+class ListResponseItemMap with _$ListResponseItemMap {
+  const ListResponseItemMap({this.string});
 
   factory ListResponseItemMap.fromJson(Map<String, dynamic> json) =>
       _$ListResponseItemMapFromJson(json);
 
+  /// string
+  @JsonKey(name: ListResponseItemMap.stringKey_)
+  final String? string;
+
   static const String stringKey_ = 'string';
+
+  Map<String, dynamic> toJson() => _$ListResponseItemMapToJson(this);
 }

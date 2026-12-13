@@ -25,22 +25,24 @@ part 'upload_pet_photo_body.freezed.dart';
 part 'upload_pet_photo_body.g.dart';
 
 @freezed
-abstract class UploadPetPhotoBody with _$UploadPetPhotoBody {
-  const UploadPetPhotoBody._();
-
-  @jsonSerializable
-  const factory UploadPetPhotoBody({
-    /// file
-    @JsonKey(name: UploadPetPhotoBody.fileKey_) required MultipartFile file,
-
-    /// caption
-    @JsonKey(name: UploadPetPhotoBody.captionKey_) String? caption,
-  }) = _UploadPetPhotoBody;
+@jsonSerializable
+class UploadPetPhotoBody with _$UploadPetPhotoBody {
+  const UploadPetPhotoBody({required this.file, this.caption});
 
   factory UploadPetPhotoBody.fromJson(Map<String, dynamic> json) =>
       _$UploadPetPhotoBodyFromJson(json);
 
+  /// file
+  @JsonKey(name: UploadPetPhotoBody.fileKey_)
+  final MultipartFile file;
+
+  /// caption
+  @JsonKey(name: UploadPetPhotoBody.captionKey_)
+  final String? caption;
+
   static const String fileKey_ = 'file';
 
   static const String captionKey_ = 'caption';
+
+  Map<String, dynamic> toJson() => _$UploadPetPhotoBodyToJson(this);
 }

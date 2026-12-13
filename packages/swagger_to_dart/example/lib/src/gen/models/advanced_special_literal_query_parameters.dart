@@ -25,21 +25,21 @@ part 'advanced_special_literal_query_parameters.freezed.dart';
 part 'advanced_special_literal_query_parameters.g.dart';
 
 @freezed
-abstract class AdvancedSpecialLiteralQueryParameters
+@jsonSerializable
+class AdvancedSpecialLiteralQueryParameters
     with _$AdvancedSpecialLiteralQueryParameters {
-  const AdvancedSpecialLiteralQueryParameters._();
-
-  @jsonSerializable
-  const factory AdvancedSpecialLiteralQueryParameters({
-    /// mode
-    @Default(Mode.system)
-    @JsonKey(name: AdvancedSpecialLiteralQueryParameters.modeKey_)
-    Mode mode,
-  }) = _AdvancedSpecialLiteralQueryParameters;
+  const AdvancedSpecialLiteralQueryParameters({this.mode = Mode.system});
 
   factory AdvancedSpecialLiteralQueryParameters.fromJson(
     Map<String, dynamic> json,
   ) => _$AdvancedSpecialLiteralQueryParametersFromJson(json);
 
+  /// mode
+  @JsonKey(name: AdvancedSpecialLiteralQueryParameters.modeKey_)
+  final Mode mode;
+
   static const String modeKey_ = 'mode';
+
+  Map<String, dynamic> toJson() =>
+      _$AdvancedSpecialLiteralQueryParametersToJson(this);
 }

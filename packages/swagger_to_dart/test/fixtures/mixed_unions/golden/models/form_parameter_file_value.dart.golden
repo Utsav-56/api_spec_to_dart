@@ -34,28 +34,30 @@ part 'form_parameter_file_value.freezed.dart';
 part 'form_parameter_file_value.g.dart';
 
 @freezed
-abstract class FormParameterFileValue with _$FormParameterFileValue {
-  const FormParameterFileValue._();
-
-  @jsonSerializable
-  const factory FormParameterFileValue({
-    /// key
-    @JsonKey(name: FormParameterFileValue.keyKey_) required String key,
-
-    /// src
-    @JsonKey(name: FormParameterFileValue.srcKey_)
-    FormParameterFileValueSrc? src,
-
-    /// type
-    @JsonKey(name: FormParameterFileValue.typeKey_) String? type,
-  }) = _FormParameterFileValue;
+@jsonSerializable
+class FormParameterFileValue with _$FormParameterFileValue {
+  const FormParameterFileValue({required this.key, this.src, this.type});
 
   factory FormParameterFileValue.fromJson(Map<String, dynamic> json) =>
       _$FormParameterFileValueFromJson(json);
+
+  /// key
+  @JsonKey(name: FormParameterFileValue.keyKey_)
+  final String key;
+
+  /// src
+  @JsonKey(name: FormParameterFileValue.srcKey_)
+  final FormParameterFileValueSrc? src;
+
+  /// type
+  @JsonKey(name: FormParameterFileValue.typeKey_)
+  final String? type;
 
   static const String keyKey_ = 'key';
 
   static const String srcKey_ = 'src';
 
   static const String typeKey_ = 'type';
+
+  Map<String, dynamic> toJson() => _$FormParameterFileValueToJson(this);
 }

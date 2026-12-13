@@ -20,22 +20,24 @@ part 'get_user_response2.freezed.dart';
 part 'get_user_response2.g.dart';
 
 @freezed
-abstract class GetUserResponse2 with _$GetUserResponse2 {
-  const GetUserResponse2._();
-
-  @jsonSerializable
-  const factory GetUserResponse2({
-    /// name
-    @JsonKey(name: GetUserResponse2.nameKey_) String? name,
-
-    /// admin
-    @JsonKey(name: GetUserResponse2.adminKey_) bool? admin,
-  }) = _GetUserResponse2;
+@jsonSerializable
+class GetUserResponse2 with _$GetUserResponse2 {
+  const GetUserResponse2({this.name, this.admin});
 
   factory GetUserResponse2.fromJson(Map<String, dynamic> json) =>
       _$GetUserResponse2FromJson(json);
 
+  /// name
+  @JsonKey(name: GetUserResponse2.nameKey_)
+  final String? name;
+
+  /// admin
+  @JsonKey(name: GetUserResponse2.adminKey_)
+  final bool? admin;
+
   static const String nameKey_ = 'name';
 
   static const String adminKey_ = 'admin';
+
+  Map<String, dynamic> toJson() => _$GetUserResponse2ToJson(this);
 }

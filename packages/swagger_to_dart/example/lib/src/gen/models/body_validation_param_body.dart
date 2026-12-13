@@ -30,24 +30,24 @@ part 'body_validation_param_body.freezed.dart';
 part 'body_validation_param_body.g.dart';
 
 @freezed
-abstract class BodyValidationParamBody with _$BodyValidationParamBody {
-  const BodyValidationParamBody._();
-
-  @jsonSerializable
-  const factory BodyValidationParamBody({
-    /// data
-    @JsonKey(name: BodyValidationParamBody.dataKey_)
-    required Map<String, dynamic> data,
-
-    /// importance
-    @JsonKey(name: BodyValidationParamBody.importanceKey_)
-    required int importance,
-  }) = _BodyValidationParamBody;
+@jsonSerializable
+class BodyValidationParamBody with _$BodyValidationParamBody {
+  const BodyValidationParamBody({required this.data, required this.importance});
 
   factory BodyValidationParamBody.fromJson(Map<String, dynamic> json) =>
       _$BodyValidationParamBodyFromJson(json);
 
+  /// data
+  @JsonKey(name: BodyValidationParamBody.dataKey_)
+  final Map<String, dynamic> data;
+
+  /// importance
+  @JsonKey(name: BodyValidationParamBody.importanceKey_)
+  final int importance;
+
   static const String dataKey_ = 'data';
 
   static const String importanceKey_ = 'importance';
+
+  Map<String, dynamic> toJson() => _$BodyValidationParamBodyToJson(this);
 }

@@ -17,17 +17,18 @@ part 'response2.freezed.dart';
 part 'response2.g.dart';
 
 @freezed
-abstract class Response2 with _$Response2 {
-  const Response2._();
-
-  @jsonSerializable
-  const factory Response2({
-    /// data
-    @JsonKey(name: Response2.dataKey_) String? data,
-  }) = _Response2;
+@jsonSerializable
+class Response2 with _$Response2 {
+  const Response2({this.data});
 
   factory Response2.fromJson(Map<String, dynamic> json) =>
       _$Response2FromJson(json);
 
+  /// data
+  @JsonKey(name: Response2.dataKey_)
+  final String? data;
+
   static const String dataKey_ = 'data';
+
+  Map<String, dynamic> toJson() => _$Response2ToJson(this);
 }

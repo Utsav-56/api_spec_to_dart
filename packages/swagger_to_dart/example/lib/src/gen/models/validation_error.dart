@@ -42,27 +42,34 @@ part 'validation_error.freezed.dart';
 part 'validation_error.g.dart';
 
 @freezed
-abstract class ValidationError with _$ValidationError {
-  const ValidationError._();
-
-  @jsonSerializable
-  const factory ValidationError({
-    /// loc
-    @JsonKey(name: ValidationError.locKey_) required List<dynamic> loc,
-
-    /// msg
-    @JsonKey(name: ValidationError.msgKey_) required String msg,
-
-    /// type
-    @JsonKey(name: ValidationError.typeKey_) required String type,
-  }) = _ValidationError;
+@jsonSerializable
+class ValidationError with _$ValidationError {
+  const ValidationError({
+    required this.loc,
+    required this.msg,
+    required this.type,
+  });
 
   factory ValidationError.fromJson(Map<String, dynamic> json) =>
       _$ValidationErrorFromJson(json);
+
+  /// loc
+  @JsonKey(name: ValidationError.locKey_)
+  final List<dynamic> loc;
+
+  /// msg
+  @JsonKey(name: ValidationError.msgKey_)
+  final String msg;
+
+  /// type
+  @JsonKey(name: ValidationError.typeKey_)
+  final String type;
 
   static const String locKey_ = 'loc';
 
   static const String msgKey_ = 'msg';
 
   static const String typeKey_ = 'type';
+
+  Map<String, dynamic> toJson() => _$ValidationErrorToJson(this);
 }

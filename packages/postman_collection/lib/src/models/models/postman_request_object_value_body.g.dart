@@ -6,9 +6,9 @@ part of 'postman_request_object_value_body.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_PostmanRequestObjectValueBody _$PostmanRequestObjectValueBodyFromJson(
+PostmanRequestObjectValueBody _$PostmanRequestObjectValueBodyFromJson(
   Map<String, dynamic> json,
-) => _PostmanRequestObjectValueBody(
+) => PostmanRequestObjectValueBody(
   mode: json['mode'] == null
       ? null
       : PostmanRequestObjectValueBodyMode.fromJson(json['mode'] as String),
@@ -32,7 +32,7 @@ _PostmanRequestObjectValueBody _$PostmanRequestObjectValueBodyFromJson(
 );
 
 Map<String, dynamic> _$PostmanRequestObjectValueBodyToJson(
-  _PostmanRequestObjectValueBody instance,
+  PostmanRequestObjectValueBody instance,
 ) => <String, dynamic>{
   'mode': ?instance.mode?.toJson(),
   'raw': ?instance.raw,

@@ -17,18 +17,18 @@ part 'request_description_object_value.freezed.dart';
 part 'request_description_object_value.g.dart';
 
 @freezed
-abstract class RequestDescriptionObjectValue
-    with _$RequestDescriptionObjectValue {
-  const RequestDescriptionObjectValue._();
-
-  @jsonSerializable
-  const factory RequestDescriptionObjectValue({
-    /// content
-    @JsonKey(name: RequestDescriptionObjectValue.contentKey_) String? content,
-  }) = _RequestDescriptionObjectValue;
+@jsonSerializable
+class RequestDescriptionObjectValue with _$RequestDescriptionObjectValue {
+  const RequestDescriptionObjectValue({this.content});
 
   factory RequestDescriptionObjectValue.fromJson(Map<String, dynamic> json) =>
       _$RequestDescriptionObjectValueFromJson(json);
 
+  /// content
+  @JsonKey(name: RequestDescriptionObjectValue.contentKey_)
+  final String? content;
+
   static const String contentKey_ = 'content';
+
+  Map<String, dynamic> toJson() => _$RequestDescriptionObjectValueToJson(this);
 }

@@ -35,25 +35,32 @@ part 'cat.freezed.dart';
 part 'cat.g.dart';
 
 @freezed
-abstract class Cat with _$Cat {
-  const Cat._();
-
-  @jsonSerializable
-  const factory Cat({
-    /// name
-    @JsonKey(name: Cat.nameKey_) required String? name,
-
-    /// petType
-    @JsonKey(name: Cat.petTypeKey_) required String petType,
-
-    /// tag
-    @JsonKey(name: Cat.tagKey_) String? tag,
-
-    /// huntingSkill
-    @JsonKey(name: Cat.huntingSkillKey_) CatHuntingSkill? huntingSkill,
-  }) = _Cat;
+@jsonSerializable
+class Cat with _$Cat {
+  const Cat({
+    required this.name,
+    required this.petType,
+    this.tag,
+    this.huntingSkill,
+  });
 
   factory Cat.fromJson(Map<String, dynamic> json) => _$CatFromJson(json);
+
+  /// name
+  @JsonKey(name: Cat.nameKey_)
+  final String? name;
+
+  /// petType
+  @JsonKey(name: Cat.petTypeKey_)
+  final String petType;
+
+  /// tag
+  @JsonKey(name: Cat.tagKey_)
+  final String? tag;
+
+  /// huntingSkill
+  @JsonKey(name: Cat.huntingSkillKey_)
+  final CatHuntingSkill? huntingSkill;
 
   static const String nameKey_ = 'name';
 
@@ -62,4 +69,6 @@ abstract class Cat with _$Cat {
   static const String tagKey_ = 'tag';
 
   static const String huntingSkillKey_ = 'huntingSkill';
+
+  Map<String, dynamic> toJson() => _$CatToJson(this);
 }

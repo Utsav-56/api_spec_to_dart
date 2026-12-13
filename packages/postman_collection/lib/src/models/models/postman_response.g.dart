@@ -6,8 +6,8 @@ part of 'postman_response.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_PostmanResponse _$PostmanResponseFromJson(Map<String, dynamic> json) =>
-    _PostmanResponse(
+PostmanResponse _$PostmanResponseFromJson(Map<String, dynamic> json) =>
+    PostmanResponse(
       id: json['id'] as String?,
       originalRequest: json['originalRequest'] == null
           ? null
@@ -25,7 +25,7 @@ _PostmanResponse _$PostmanResponseFromJson(Map<String, dynamic> json) =>
       code: (json['code'] as num?)?.toInt(),
     );
 
-Map<String, dynamic> _$PostmanResponseToJson(_PostmanResponse instance) =>
+Map<String, dynamic> _$PostmanResponseToJson(PostmanResponse instance) =>
     <String, dynamic>{
       'id': ?instance.id,
       'originalRequest': ?instance.originalRequest?.toJson(),

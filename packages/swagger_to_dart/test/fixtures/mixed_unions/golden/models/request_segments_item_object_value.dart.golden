@@ -17,18 +17,18 @@ part 'request_segments_item_object_value.freezed.dart';
 part 'request_segments_item_object_value.g.dart';
 
 @freezed
-abstract class RequestSegmentsItemObjectValue
-    with _$RequestSegmentsItemObjectValue {
-  const RequestSegmentsItemObjectValue._();
-
-  @jsonSerializable
-  const factory RequestSegmentsItemObjectValue({
-    /// value
-    @JsonKey(name: RequestSegmentsItemObjectValue.valueKey_) String? value,
-  }) = _RequestSegmentsItemObjectValue;
+@jsonSerializable
+class RequestSegmentsItemObjectValue with _$RequestSegmentsItemObjectValue {
+  const RequestSegmentsItemObjectValue({this.value});
 
   factory RequestSegmentsItemObjectValue.fromJson(Map<String, dynamic> json) =>
       _$RequestSegmentsItemObjectValueFromJson(json);
 
+  /// value
+  @JsonKey(name: RequestSegmentsItemObjectValue.valueKey_)
+  final String? value;
+
   static const String valueKey_ = 'value';
+
+  Map<String, dynamic> toJson() => _$RequestSegmentsItemObjectValueToJson(this);
 }

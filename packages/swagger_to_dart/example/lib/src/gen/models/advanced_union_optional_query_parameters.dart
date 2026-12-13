@@ -26,20 +26,21 @@ part 'advanced_union_optional_query_parameters.freezed.dart';
 part 'advanced_union_optional_query_parameters.g.dart';
 
 @freezed
-abstract class AdvancedUnionOptionalQueryParameters
+@jsonSerializable
+class AdvancedUnionOptionalQueryParameters
     with _$AdvancedUnionOptionalQueryParameters {
-  const AdvancedUnionOptionalQueryParameters._();
-
-  @jsonSerializable
-  const factory AdvancedUnionOptionalQueryParameters({
-    /// value
-    @JsonKey(name: AdvancedUnionOptionalQueryParameters.valueKey_)
-    String? value,
-  }) = _AdvancedUnionOptionalQueryParameters;
+  const AdvancedUnionOptionalQueryParameters({this.value});
 
   factory AdvancedUnionOptionalQueryParameters.fromJson(
     Map<String, dynamic> json,
   ) => _$AdvancedUnionOptionalQueryParametersFromJson(json);
 
+  /// value
+  @JsonKey(name: AdvancedUnionOptionalQueryParameters.valueKey_)
+  final String? value;
+
   static const String valueKey_ = 'value';
+
+  Map<String, dynamic> toJson() =>
+      _$AdvancedUnionOptionalQueryParametersToJson(this);
 }

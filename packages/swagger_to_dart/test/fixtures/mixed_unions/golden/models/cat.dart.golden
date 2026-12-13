@@ -24,21 +24,23 @@ part 'cat.freezed.dart';
 part 'cat.g.dart';
 
 @freezed
-abstract class Cat with _$Cat {
-  const Cat._();
-
-  @jsonSerializable
-  const factory Cat({
-    /// kind
-    @JsonKey(name: Cat.kindKey_) required String kind,
-
-    /// lives
-    @JsonKey(name: Cat.livesKey_) required int lives,
-  }) = _Cat;
+@jsonSerializable
+class Cat with _$Cat {
+  const Cat({required this.kind, required this.lives});
 
   factory Cat.fromJson(Map<String, dynamic> json) => _$CatFromJson(json);
+
+  /// kind
+  @JsonKey(name: Cat.kindKey_)
+  final String kind;
+
+  /// lives
+  @JsonKey(name: Cat.livesKey_)
+  final int lives;
 
   static const String kindKey_ = 'kind';
 
   static const String livesKey_ = 'lives';
+
+  Map<String, dynamic> toJson() => _$CatToJson(this);
 }

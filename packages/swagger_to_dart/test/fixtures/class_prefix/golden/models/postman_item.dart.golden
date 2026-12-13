@@ -60,38 +60,53 @@ part 'postman_item.freezed.dart';
 part 'postman_item.g.dart';
 
 @freezed
-abstract class PostmanItem with _$PostmanItem {
-  const PostmanItem._();
-
-  @jsonSerializable
-  const factory PostmanItem({
-    /// name
-    @JsonKey(name: PostmanItem.nameKey_) required String name,
-
-    /// kind
-    @JsonKey(name: PostmanItem.kindKey_) PostmanItemKind? kind,
-
-    /// info
-    @JsonKey(name: PostmanItem.infoKey_) PostmanItemInfo? info,
-
-    /// url
-    @JsonKey(name: PostmanItem.urlKey_) PostmanItemUrl? url,
-
-    /// auth
-    @JsonKey(name: PostmanItem.authKey_) PostmanAuth? auth,
-
-    /// run
-    @JsonKey(name: PostmanItem.runKey_) PostmanFunction? run,
-
-    /// children
-    @JsonKey(name: PostmanItem.childrenKey_) PostmanItems? children,
-
-    /// thing
-    @JsonKey(name: PostmanItem.thingKey_) PostmanPostmanThing? thing,
-  }) = _PostmanItem;
+@jsonSerializable
+class PostmanItem with _$PostmanItem {
+  const PostmanItem({
+    required this.name,
+    this.kind,
+    this.info,
+    this.url,
+    this.auth,
+    this.run,
+    this.children,
+    this.thing,
+  });
 
   factory PostmanItem.fromJson(Map<String, dynamic> json) =>
       _$PostmanItemFromJson(json);
+
+  /// name
+  @JsonKey(name: PostmanItem.nameKey_)
+  final String name;
+
+  /// kind
+  @JsonKey(name: PostmanItem.kindKey_)
+  final PostmanItemKind? kind;
+
+  /// info
+  @JsonKey(name: PostmanItem.infoKey_)
+  final PostmanItemInfo? info;
+
+  /// url
+  @JsonKey(name: PostmanItem.urlKey_)
+  final PostmanItemUrl? url;
+
+  /// auth
+  @JsonKey(name: PostmanItem.authKey_)
+  final PostmanAuth? auth;
+
+  /// run
+  @JsonKey(name: PostmanItem.runKey_)
+  final PostmanFunction? run;
+
+  /// children
+  @JsonKey(name: PostmanItem.childrenKey_)
+  final PostmanItems? children;
+
+  /// thing
+  @JsonKey(name: PostmanItem.thingKey_)
+  final PostmanPostmanThing? thing;
 
   static const String nameKey_ = 'name';
 
@@ -108,4 +123,6 @@ abstract class PostmanItem with _$PostmanItem {
   static const String childrenKey_ = 'children';
 
   static const String thingKey_ = 'thing';
+
+  Map<String, dynamic> toJson() => _$PostmanItemToJson(this);
 }

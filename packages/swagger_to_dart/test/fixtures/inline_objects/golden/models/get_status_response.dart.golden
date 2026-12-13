@@ -18,17 +18,18 @@ part 'get_status_response.freezed.dart';
 part 'get_status_response.g.dart';
 
 @freezed
-abstract class GetStatusResponse with _$GetStatusResponse {
-  const GetStatusResponse._();
-
-  @jsonSerializable
-  const factory GetStatusResponse({
-    /// ok
-    @JsonKey(name: GetStatusResponse.okKey_) bool? ok,
-  }) = _GetStatusResponse;
+@jsonSerializable
+class GetStatusResponse with _$GetStatusResponse {
+  const GetStatusResponse({this.ok});
 
   factory GetStatusResponse.fromJson(Map<String, dynamic> json) =>
       _$GetStatusResponseFromJson(json);
 
+  /// ok
+  @JsonKey(name: GetStatusResponse.okKey_)
+  final bool? ok;
+
   static const String okKey_ = 'ok';
+
+  Map<String, dynamic> toJson() => _$GetStatusResponseToJson(this);
 }

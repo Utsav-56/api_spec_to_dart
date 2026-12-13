@@ -31,29 +31,33 @@ part 'url_encoded_parameter.freezed.dart';
 part 'url_encoded_parameter.g.dart';
 
 @freezed
-abstract class UrlEncodedParameter with _$UrlEncodedParameter {
-  const UrlEncodedParameter._();
-
-  @jsonSerializable
-  const factory UrlEncodedParameter({
-    /// key
-    @JsonKey(name: UrlEncodedParameter.keyKey_) required String key,
-
-    /// value
-    @JsonKey(name: UrlEncodedParameter.valueKey_) String? value,
-
-    /// disabled
-    @Default(false)
-    @JsonKey(name: UrlEncodedParameter.disabledKey_)
-    bool disabled,
-
-    /// description
-    @JsonKey(name: UrlEncodedParameter.descriptionKey_)
-    Description? description,
-  }) = _UrlEncodedParameter;
+@jsonSerializable
+class UrlEncodedParameter with _$UrlEncodedParameter {
+  const UrlEncodedParameter({
+    required this.key,
+    this.value,
+    this.disabled = false,
+    this.description,
+  });
 
   factory UrlEncodedParameter.fromJson(Map<String, dynamic> json) =>
       _$UrlEncodedParameterFromJson(json);
+
+  /// key
+  @JsonKey(name: UrlEncodedParameter.keyKey_)
+  final String key;
+
+  /// value
+  @JsonKey(name: UrlEncodedParameter.valueKey_)
+  final String? value;
+
+  /// disabled
+  @JsonKey(name: UrlEncodedParameter.disabledKey_)
+  final bool disabled;
+
+  /// description
+  @JsonKey(name: UrlEncodedParameter.descriptionKey_)
+  final Description? description;
 
   static const String keyKey_ = 'key';
 
@@ -62,4 +66,6 @@ abstract class UrlEncodedParameter with _$UrlEncodedParameter {
   static const String disabledKey_ = 'disabled';
 
   static const String descriptionKey_ = 'description';
+
+  Map<String, dynamic> toJson() => _$UrlEncodedParameterToJson(this);
 }

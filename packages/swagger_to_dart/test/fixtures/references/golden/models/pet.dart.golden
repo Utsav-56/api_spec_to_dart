@@ -20,16 +20,17 @@ part 'pet.freezed.dart';
 part 'pet.g.dart';
 
 @freezed
-abstract class Pet with _$Pet {
-  const Pet._();
-
-  @jsonSerializable
-  const factory Pet({
-    /// name
-    @JsonKey(name: Pet.nameKey_) required String name,
-  }) = _Pet;
+@jsonSerializable
+class Pet with _$Pet {
+  const Pet({required this.name});
 
   factory Pet.fromJson(Map<String, dynamic> json) => _$PetFromJson(json);
 
+  /// name
+  @JsonKey(name: Pet.nameKey_)
+  final String name;
+
   static const String nameKey_ = 'name';
+
+  Map<String, dynamic> toJson() => _$PetToJson(this);
 }

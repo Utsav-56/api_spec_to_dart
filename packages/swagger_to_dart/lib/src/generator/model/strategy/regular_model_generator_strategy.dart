@@ -31,6 +31,16 @@ class RegularModelGeneratorStrategy
         );
 
     final filename = Renaming.instance.renameFile(className);
+    final generatedProperties = [
+      for (final entry in properties.entries)
+        context.extension.propertyGenerator.build(
+          entry,
+          className: className,
+          name: names[entry.key],
+          required: (model.value.required_ ?? []).contains(entry.key),
+          inlineModels: inlineModels,
+        ),
+    ];
 
     return Library(
       (b) => b
@@ -48,11 +58,14 @@ class RegularModelGeneratorStrategy
         ..body.addAll([
           Class(
             (b) => b
-              ..annotations.addAll([refer('freezed')])
-              ..abstract = true
+              ..annotations.addAll([
+                refer('freezed'),
+                refer('jsonSerializable'),
+              ])
               ..name = className
               ..mixins.addAll([refer('_\$$className')])
               ..fields.addAll([
+                for (final prop in generatedProperties) prop.field,
                 ...properties.entries.map((entry) {
                   final name = names[entry.key]!;
 
@@ -70,28 +83,8 @@ class RegularModelGeneratorStrategy
                 Constructor(
                   (b) => b
                     ..constant = true
-                    ..name = '_',
-                ),
-                Constructor(
-                  (b) => b
-                    ..annotations.addAll([
-                      refer('jsonSerializable'),
-                    ])
-                    ..constant = true
-                    ..factory = true
-                    ..redirect = refer('_$className')
                     ..optionalParameters.addAll([
-                      ...properties.entries.map((entry) {
-                        return context.extension.propertyGenerator.build(
-                          entry,
-                          className: className,
-                          name: names[entry.key],
-                          required: (model.value.required_ ?? []).contains(
-                            entry.key,
-                          ),
-                          inlineModels: inlineModels,
-                        );
-                      }),
+                      for (final prop in generatedProperties) prop.parameter,
                     ]),
                 ),
                 Constructor(
@@ -107,6 +100,15 @@ class RegularModelGeneratorStrategy
                     ])
                     ..lambda = true
                     ..body = Code('_\$${className}FromJson(json)'),
+                ),
+              ])
+              ..methods.addAll([
+                Method(
+                  (b) => b
+                    ..returns = refer('Map<String, dynamic>')
+                    ..name = 'toJson'
+                    ..lambda = true
+                    ..body = Code('_\$${className}ToJson(this)'),
                 ),
               ]),
           ),

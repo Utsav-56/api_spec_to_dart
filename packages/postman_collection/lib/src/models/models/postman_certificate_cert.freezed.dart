@@ -14,10 +14,6 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$PostmanCertificateCert {
-  /// src
-  @JsonKey(name: PostmanCertificateCert.srcKey_)
-  dynamic get src;
-
   /// Create a copy of PostmanCertificateCert
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,9 +23,6 @@ mixin _$PostmanCertificateCert {
         this as PostmanCertificateCert,
         _$identity,
       );
-
-  /// Serializes this PostmanCertificateCert to a JSON map.
-  Map<String, dynamic> toJson();
 
   @override
   bool operator ==(Object other) {
@@ -64,7 +57,7 @@ abstract mixin class $PostmanCertificateCertCopyWith<$Res> {
     $Res Function(PostmanCertificateCert) _then,
   ) = _$PostmanCertificateCertCopyWithImpl;
   @useResult
-  $Res call({@JsonKey(name: PostmanCertificateCert.srcKey_) dynamic src});
+  $Res call({dynamic src});
 }
 
 /// @nodoc
@@ -106,14 +99,9 @@ extension PostmanCertificateCertPatterns on PostmanCertificateCert {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>(
-    TResult Function(_PostmanCertificateCert value)? $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanCertificateCert() when $default != null:
-        return $default(_that);
       case _:
         return orElse();
     }
@@ -133,13 +121,9 @@ extension PostmanCertificateCertPatterns on PostmanCertificateCert {
   /// ```
 
   @optionalTypeArgs
-  TResult map<TResult extends Object?>(
-    TResult Function(_PostmanCertificateCert value) $default,
-  ) {
+  TResult map<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanCertificateCert():
-        return $default(_that);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -158,13 +142,9 @@ extension PostmanCertificateCertPatterns on PostmanCertificateCert {
   /// ```
 
   @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>(
-    TResult? Function(_PostmanCertificateCert value)? $default,
-  ) {
+  TResult? mapOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanCertificateCert() when $default != null:
-        return $default(_that);
       case _:
         return null;
     }
@@ -183,17 +163,9 @@ extension PostmanCertificateCertPatterns on PostmanCertificateCert {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanCertificateCert.srcKey_) dynamic src,
-    )?
-    $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanCertificateCert() when $default != null:
-        return $default(_that.src);
       case _:
         return orElse();
     }
@@ -213,14 +185,9 @@ extension PostmanCertificateCertPatterns on PostmanCertificateCert {
   /// ```
 
   @optionalTypeArgs
-  TResult when<TResult extends Object?>(
-    TResult Function(@JsonKey(name: PostmanCertificateCert.srcKey_) dynamic src)
-    $default,
-  ) {
+  TResult when<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanCertificateCert():
-        return $default(_that.src);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -239,105 +206,11 @@ extension PostmanCertificateCertPatterns on PostmanCertificateCert {
   /// ```
 
   @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-      @JsonKey(name: PostmanCertificateCert.srcKey_) dynamic src,
-    )?
-    $default,
-  ) {
+  TResult? whenOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanCertificateCert() when $default != null:
-        return $default(_that.src);
       case _:
         return null;
     }
-  }
-}
-
-/// @nodoc
-
-@jsonSerializable
-class _PostmanCertificateCert extends PostmanCertificateCert {
-  const _PostmanCertificateCert({
-    @JsonKey(name: PostmanCertificateCert.srcKey_) this.src,
-  }) : super._();
-  factory _PostmanCertificateCert.fromJson(Map<String, dynamic> json) =>
-      _$PostmanCertificateCertFromJson(json);
-
-  /// src
-  @override
-  @JsonKey(name: PostmanCertificateCert.srcKey_)
-  final dynamic src;
-
-  /// Create a copy of PostmanCertificateCert
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  _$PostmanCertificateCertCopyWith<_PostmanCertificateCert> get copyWith =>
-      __$PostmanCertificateCertCopyWithImpl<_PostmanCertificateCert>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$PostmanCertificateCertToJson(this);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _PostmanCertificateCert &&
-            const DeepCollectionEquality().equals(other.src, src));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode {
-    return Object.hash(runtimeType, const DeepCollectionEquality().hash(src));
-  }
-
-  @override
-  String toString() {
-    return 'PostmanCertificateCert(src: $src)';
-  }
-}
-
-/// @nodoc
-abstract mixin class _$PostmanCertificateCertCopyWith<$Res>
-    implements $PostmanCertificateCertCopyWith<$Res> {
-  factory _$PostmanCertificateCertCopyWith(
-    _PostmanCertificateCert value,
-    $Res Function(_PostmanCertificateCert) _then,
-  ) = __$PostmanCertificateCertCopyWithImpl;
-  @override
-  @useResult
-  $Res call({@JsonKey(name: PostmanCertificateCert.srcKey_) dynamic src});
-}
-
-/// @nodoc
-class __$PostmanCertificateCertCopyWithImpl<$Res>
-    implements _$PostmanCertificateCertCopyWith<$Res> {
-  __$PostmanCertificateCertCopyWithImpl(this._self, this._then);
-
-  final _PostmanCertificateCert _self;
-  final $Res Function(_PostmanCertificateCert) _then;
-
-  /// Create a copy of PostmanCertificateCert
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $Res call({Object? src = freezed}) {
-    return _then(
-      _PostmanCertificateCert(
-        src: freezed == src
-            ? _self.src
-            : src // ignore: cast_nullable_to_non_nullable
-                  as dynamic,
-      ),
-    );
   }
 }

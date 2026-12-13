@@ -23,27 +23,30 @@ part 'create_category_body.freezed.dart';
 part 'create_category_body.g.dart';
 
 @freezed
-abstract class CreateCategoryBody with _$CreateCategoryBody {
-  const CreateCategoryBody._();
-
-  @jsonSerializable
-  const factory CreateCategoryBody({
-    /// enName
-    @JsonKey(name: CreateCategoryBody.enNameKey_) String? enName,
-
-    /// arName
-    @JsonKey(name: CreateCategoryBody.arNameKey_) String? arName,
-
-    /// kurName
-    @JsonKey(name: CreateCategoryBody.kurNameKey_) String? kurName,
-  }) = _CreateCategoryBody;
+@jsonSerializable
+class CreateCategoryBody with _$CreateCategoryBody {
+  const CreateCategoryBody({this.enName, this.arName, this.kurName});
 
   factory CreateCategoryBody.fromJson(Map<String, dynamic> json) =>
       _$CreateCategoryBodyFromJson(json);
+
+  /// enName
+  @JsonKey(name: CreateCategoryBody.enNameKey_)
+  final String? enName;
+
+  /// arName
+  @JsonKey(name: CreateCategoryBody.arNameKey_)
+  final String? arName;
+
+  /// kurName
+  @JsonKey(name: CreateCategoryBody.kurNameKey_)
+  final String? kurName;
 
   static const String enNameKey_ = 'en_name';
 
   static const String arNameKey_ = 'ar_name';
 
   static const String kurNameKey_ = 'kur_name';
+
+  Map<String, dynamic> toJson() => _$CreateCategoryBodyToJson(this);
 }

@@ -77,41 +77,58 @@ part 'response2.freezed.dart';
 part 'response2.g.dart';
 
 @freezed
-abstract class Response2 with _$Response2 {
-  const Response2._();
-
-  @jsonSerializable
-  const factory Response2({
-    /// id
-    @JsonKey(name: Response2.idKey_) String? id,
-
-    /// originalRequest
-    @JsonKey(name: Response2.originalRequestKey_) Request? originalRequest,
-
-    /// responseTime
-    @JsonKey(name: Response2.responseTimeKey_) dynamic responseTime,
-
-    /// timings
-    @JsonKey(name: Response2.timingsKey_) Map<String, dynamic>? timings,
-
-    /// header
-    @JsonKey(name: Response2.headerKey_) Response2Header? header,
-
-    /// cookie
-    @JsonKey(name: Response2.cookieKey_) List<Cookie>? cookie,
-
-    /// body
-    @JsonKey(name: Response2.bodyKey_) String? body,
-
-    /// status
-    @JsonKey(name: Response2.statusKey_) String? status,
-
-    /// code
-    @JsonKey(name: Response2.codeKey_) int? code,
-  }) = _Response2;
+@jsonSerializable
+class Response2 with _$Response2 {
+  const Response2({
+    this.id,
+    this.originalRequest,
+    this.responseTime,
+    this.timings,
+    this.header,
+    this.cookie,
+    this.body,
+    this.status,
+    this.code,
+  });
 
   factory Response2.fromJson(Map<String, dynamic> json) =>
       _$Response2FromJson(json);
+
+  /// id
+  @JsonKey(name: Response2.idKey_)
+  final String? id;
+
+  /// originalRequest
+  @JsonKey(name: Response2.originalRequestKey_)
+  final Request? originalRequest;
+
+  /// responseTime
+  @JsonKey(name: Response2.responseTimeKey_)
+  final dynamic responseTime;
+
+  /// timings
+  @JsonKey(name: Response2.timingsKey_)
+  final Map<String, dynamic>? timings;
+
+  /// header
+  @JsonKey(name: Response2.headerKey_)
+  final Response2Header? header;
+
+  /// cookie
+  @JsonKey(name: Response2.cookieKey_)
+  final List<Cookie>? cookie;
+
+  /// body
+  @JsonKey(name: Response2.bodyKey_)
+  final String? body;
+
+  /// status
+  @JsonKey(name: Response2.statusKey_)
+  final String? status;
+
+  /// code
+  @JsonKey(name: Response2.codeKey_)
+  final int? code;
 
   static const String idKey_ = 'id';
 
@@ -130,4 +147,6 @@ abstract class Response2 with _$Response2 {
   static const String statusKey_ = 'status';
 
   static const String codeKey_ = 'code';
+
+  Map<String, dynamic> toJson() => _$Response2ToJson(this);
 }

@@ -17,17 +17,18 @@ part 'get_user_response_meta.freezed.dart';
 part 'get_user_response_meta.g.dart';
 
 @freezed
-abstract class GetUserResponseMeta with _$GetUserResponseMeta {
-  const GetUserResponseMeta._();
-
-  @jsonSerializable
-  const factory GetUserResponseMeta({
-    /// v
-    @JsonKey(name: GetUserResponseMeta.vKey_) int? v,
-  }) = _GetUserResponseMeta;
+@jsonSerializable
+class GetUserResponseMeta with _$GetUserResponseMeta {
+  const GetUserResponseMeta({this.v});
 
   factory GetUserResponseMeta.fromJson(Map<String, dynamic> json) =>
       _$GetUserResponseMetaFromJson(json);
 
+  /// v
+  @JsonKey(name: GetUserResponseMeta.vKey_)
+  final int? v;
+
   static const String vKey_ = 'v';
+
+  Map<String, dynamic> toJson() => _$GetUserResponseMetaToJson(this);
 }

@@ -22,19 +22,20 @@ part 'basic_datetime_time_query_parameters.freezed.dart';
 part 'basic_datetime_time_query_parameters.g.dart';
 
 @freezed
-abstract class BasicDatetimeTimeQueryParameters
-    with _$BasicDatetimeTimeQueryParameters {
-  const BasicDatetimeTimeQueryParameters._();
-
-  @jsonSerializable
-  const factory BasicDatetimeTimeQueryParameters({
-    /// t
-    @JsonKey(name: BasicDatetimeTimeQueryParameters.tKey_) required TimeOfDay t,
-  }) = _BasicDatetimeTimeQueryParameters;
+@jsonSerializable
+class BasicDatetimeTimeQueryParameters with _$BasicDatetimeTimeQueryParameters {
+  const BasicDatetimeTimeQueryParameters({required this.t});
 
   factory BasicDatetimeTimeQueryParameters.fromJson(
     Map<String, dynamic> json,
   ) => _$BasicDatetimeTimeQueryParametersFromJson(json);
 
+  /// t
+  @JsonKey(name: BasicDatetimeTimeQueryParameters.tKey_)
+  final TimeOfDay t;
+
   static const String tKey_ = 't';
+
+  Map<String, dynamic> toJson() =>
+      _$BasicDatetimeTimeQueryParametersToJson(this);
 }

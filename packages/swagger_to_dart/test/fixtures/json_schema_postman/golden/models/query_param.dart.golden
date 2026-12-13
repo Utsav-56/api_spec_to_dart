@@ -31,26 +31,33 @@ part 'query_param.freezed.dart';
 part 'query_param.g.dart';
 
 @freezed
-abstract class QueryParam with _$QueryParam {
-  const QueryParam._();
-
-  @jsonSerializable
-  const factory QueryParam({
-    /// key
-    @JsonKey(name: QueryParam.keyKey_) String? key,
-
-    /// value
-    @JsonKey(name: QueryParam.valueKey_) String? value,
-
-    /// disabled
-    @Default(false) @JsonKey(name: QueryParam.disabledKey_) bool disabled,
-
-    /// description
-    @JsonKey(name: QueryParam.descriptionKey_) Description? description,
-  }) = _QueryParam;
+@jsonSerializable
+class QueryParam with _$QueryParam {
+  const QueryParam({
+    this.key,
+    this.value,
+    this.disabled = false,
+    this.description,
+  });
 
   factory QueryParam.fromJson(Map<String, dynamic> json) =>
       _$QueryParamFromJson(json);
+
+  /// key
+  @JsonKey(name: QueryParam.keyKey_)
+  final String? key;
+
+  /// value
+  @JsonKey(name: QueryParam.valueKey_)
+  final String? value;
+
+  /// disabled
+  @JsonKey(name: QueryParam.disabledKey_)
+  final bool disabled;
+
+  /// description
+  @JsonKey(name: QueryParam.descriptionKey_)
+  final Description? description;
 
   static const String keyKey_ = 'key';
 
@@ -59,4 +66,6 @@ abstract class QueryParam with _$QueryParam {
   static const String disabledKey_ = 'disabled';
 
   static const String descriptionKey_ = 'description';
+
+  Map<String, dynamic> toJson() => _$QueryParamToJson(this);
 }

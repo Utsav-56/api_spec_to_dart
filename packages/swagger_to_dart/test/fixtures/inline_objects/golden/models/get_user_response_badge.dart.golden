@@ -19,17 +19,18 @@ part 'get_user_response_badge.freezed.dart';
 part 'get_user_response_badge.g.dart';
 
 @freezed
-abstract class GetUserResponseBadge with _$GetUserResponseBadge {
-  const GetUserResponseBadge._();
-
-  @jsonSerializable
-  const factory GetUserResponseBadge({
-    /// label
-    @JsonKey(name: GetUserResponseBadge.labelKey_) String? label,
-  }) = _GetUserResponseBadge;
+@jsonSerializable
+class GetUserResponseBadge with _$GetUserResponseBadge {
+  const GetUserResponseBadge({this.label});
 
   factory GetUserResponseBadge.fromJson(Map<String, dynamic> json) =>
       _$GetUserResponseBadgeFromJson(json);
 
+  /// label
+  @JsonKey(name: GetUserResponseBadge.labelKey_)
+  final String? label;
+
   static const String labelKey_ = 'label';
+
+  Map<String, dynamic> toJson() => _$GetUserResponseBadgeToJson(this);
 }

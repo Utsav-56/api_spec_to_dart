@@ -35,29 +35,34 @@ part 'body_files_form_basic.freezed.dart';
 part 'body_files_form_basic.g.dart';
 
 @freezed
-abstract class BodyFilesFormBasic with _$BodyFilesFormBasic {
-  const BodyFilesFormBasic._();
-
-  @jsonSerializable
-  const factory BodyFilesFormBasic({
-    /// username
-    @JsonKey(name: BodyFilesFormBasic.usernameKey_) required String username,
-
-    /// password
-    @JsonKey(name: BodyFilesFormBasic.passwordKey_) required String password,
-
-    /// remember
-    @Default(false)
-    @JsonKey(name: BodyFilesFormBasic.rememberKey_)
-    bool remember,
-  }) = _BodyFilesFormBasic;
+@jsonSerializable
+class BodyFilesFormBasic with _$BodyFilesFormBasic {
+  const BodyFilesFormBasic({
+    required this.username,
+    required this.password,
+    this.remember = false,
+  });
 
   factory BodyFilesFormBasic.fromJson(Map<String, dynamic> json) =>
       _$BodyFilesFormBasicFromJson(json);
+
+  /// username
+  @JsonKey(name: BodyFilesFormBasic.usernameKey_)
+  final String username;
+
+  /// password
+  @JsonKey(name: BodyFilesFormBasic.passwordKey_)
+  final String password;
+
+  /// remember
+  @JsonKey(name: BodyFilesFormBasic.rememberKey_)
+  final bool remember;
 
   static const String usernameKey_ = 'username';
 
   static const String passwordKey_ = 'password';
 
   static const String rememberKey_ = 'remember';
+
+  Map<String, dynamic> toJson() => _$BodyFilesFormBasicToJson(this);
 }

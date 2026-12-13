@@ -6,9 +6,9 @@ part of 'postman_form_parameter_text_value.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_PostmanFormParameterTextValue _$PostmanFormParameterTextValueFromJson(
+PostmanFormParameterTextValue _$PostmanFormParameterTextValueFromJson(
   Map<String, dynamic> json,
-) => _PostmanFormParameterTextValue(
+) => PostmanFormParameterTextValue(
   key: json['key'] as String,
   value: json['value'] as String?,
   disabled: json['disabled'] as bool? ?? false,
@@ -20,7 +20,7 @@ _PostmanFormParameterTextValue _$PostmanFormParameterTextValueFromJson(
 );
 
 Map<String, dynamic> _$PostmanFormParameterTextValueToJson(
-  _PostmanFormParameterTextValue instance,
+  PostmanFormParameterTextValue instance,
 ) => <String, dynamic>{
   'key': instance.key,
   'value': ?instance.value,

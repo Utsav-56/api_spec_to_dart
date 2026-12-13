@@ -159,46 +159,53 @@ part 'request_object_value_body.freezed.dart';
 part 'request_object_value_body.g.dart';
 
 @freezed
-abstract class RequestObjectValueBody with _$RequestObjectValueBody {
-  const RequestObjectValueBody._();
-
-  @jsonSerializable
-  const factory RequestObjectValueBody({
-    /// mode
-    @JsonKey(name: RequestObjectValueBody.modeKey_)
-    RequestObjectValueBodyMode? mode,
-
-    /// raw
-    @JsonKey(name: RequestObjectValueBody.rawKey_) String? raw,
-
-    /// graphql
-    @JsonKey(name: RequestObjectValueBody.graphqlKey_)
-    Map<String, dynamic>? graphql,
-
-    /// urlencoded
-    @JsonKey(name: RequestObjectValueBody.urlencodedKey_)
-    List<UrlEncodedParameter>? urlencoded,
-
-    /// formdata
-    @JsonKey(name: RequestObjectValueBody.formdataKey_)
-    List<FormParameter>? formdata,
-
-    /// file
-    @JsonKey(name: RequestObjectValueBody.fileKey_)
-    RequestObjectValueBodyFile? file,
-
-    /// options
-    @JsonKey(name: RequestObjectValueBody.optionsKey_)
-    Map<String, dynamic>? options,
-
-    /// disabled
-    @Default(false)
-    @JsonKey(name: RequestObjectValueBody.disabledKey_)
-    bool disabled,
-  }) = _RequestObjectValueBody;
+@jsonSerializable
+class RequestObjectValueBody with _$RequestObjectValueBody {
+  const RequestObjectValueBody({
+    this.mode,
+    this.raw,
+    this.graphql,
+    this.urlencoded,
+    this.formdata,
+    this.file,
+    this.options,
+    this.disabled = false,
+  });
 
   factory RequestObjectValueBody.fromJson(Map<String, dynamic> json) =>
       _$RequestObjectValueBodyFromJson(json);
+
+  /// mode
+  @JsonKey(name: RequestObjectValueBody.modeKey_)
+  final RequestObjectValueBodyMode? mode;
+
+  /// raw
+  @JsonKey(name: RequestObjectValueBody.rawKey_)
+  final String? raw;
+
+  /// graphql
+  @JsonKey(name: RequestObjectValueBody.graphqlKey_)
+  final Map<String, dynamic>? graphql;
+
+  /// urlencoded
+  @JsonKey(name: RequestObjectValueBody.urlencodedKey_)
+  final List<UrlEncodedParameter>? urlencoded;
+
+  /// formdata
+  @JsonKey(name: RequestObjectValueBody.formdataKey_)
+  final List<FormParameter>? formdata;
+
+  /// file
+  @JsonKey(name: RequestObjectValueBody.fileKey_)
+  final RequestObjectValueBodyFile? file;
+
+  /// options
+  @JsonKey(name: RequestObjectValueBody.optionsKey_)
+  final Map<String, dynamic>? options;
+
+  /// disabled
+  @JsonKey(name: RequestObjectValueBody.disabledKey_)
+  final bool disabled;
 
   static const String modeKey_ = 'mode';
 
@@ -215,4 +222,6 @@ abstract class RequestObjectValueBody with _$RequestObjectValueBody {
   static const String optionsKey_ = 'options';
 
   static const String disabledKey_ = 'disabled';
+
+  Map<String, dynamic> toJson() => _$RequestObjectValueBodyToJson(this);
 }

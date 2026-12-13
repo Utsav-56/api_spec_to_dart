@@ -6,9 +6,9 @@ part of 'postman_url_object_value.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_PostmanUrlObjectValue _$PostmanUrlObjectValueFromJson(
+PostmanUrlObjectValue _$PostmanUrlObjectValueFromJson(
   Map<String, dynamic> json,
-) => _PostmanUrlObjectValue(
+) => PostmanUrlObjectValue(
   raw: json['raw'] as String?,
   protocol: json['protocol'] as String?,
   host: json['host'] == null ? null : PostmanHost.fromJson(json['host']),
@@ -26,7 +26,7 @@ _PostmanUrlObjectValue _$PostmanUrlObjectValueFromJson(
 );
 
 Map<String, dynamic> _$PostmanUrlObjectValueToJson(
-  _PostmanUrlObjectValue instance,
+  PostmanUrlObjectValue instance,
 ) => <String, dynamic>{
   'raw': ?instance.raw,
   'protocol': ?instance.protocol,

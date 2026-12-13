@@ -83,37 +83,52 @@ part 'user.freezed.dart';
 part 'user.g.dart';
 
 @freezed
-abstract class User with _$User {
-  const User._();
-
-  @jsonSerializable
-  const factory User({
-    /// username
-    @JsonKey(name: User.usernameKey_) required String username,
-
-    /// email
-    @JsonKey(name: User.emailKey_) required String email,
-
-    /// fullName
-    @JsonKey(name: User.fullNameKey_) String? fullName,
-
-    /// id
-    @JsonKey(name: User.idKey_) required int id,
-
-    /// isActive
-    @Default(true) @JsonKey(name: User.isActiveKey_) bool isActive,
-
-    /// createdAt
-    @JsonKey(name: User.createdAtKey_) DateTime? createdAt,
-
-    /// location
-    @JsonKey(name: User.locationKey_) Location? location,
-
-    /// tags
-    @Default([]) @JsonKey(name: User.tagsKey_) List<String> tags,
-  }) = _User;
+@jsonSerializable
+class User with _$User {
+  const User({
+    required this.username,
+    required this.email,
+    this.fullName,
+    required this.id,
+    this.isActive = true,
+    this.createdAt,
+    this.location,
+    this.tags = const [],
+  });
 
   factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
+
+  /// username
+  @JsonKey(name: User.usernameKey_)
+  final String username;
+
+  /// email
+  @JsonKey(name: User.emailKey_)
+  final String email;
+
+  /// fullName
+  @JsonKey(name: User.fullNameKey_)
+  final String? fullName;
+
+  /// id
+  @JsonKey(name: User.idKey_)
+  final int id;
+
+  /// isActive
+  @JsonKey(name: User.isActiveKey_)
+  final bool isActive;
+
+  /// createdAt
+  @JsonKey(name: User.createdAtKey_)
+  final DateTime? createdAt;
+
+  /// location
+  @JsonKey(name: User.locationKey_)
+  final Location? location;
+
+  /// tags
+  @JsonKey(name: User.tagsKey_)
+  final List<String> tags;
 
   static const String usernameKey_ = 'username';
 
@@ -130,4 +145,6 @@ abstract class User with _$User {
   static const String locationKey_ = 'location';
 
   static const String tagsKey_ = 'tags';
+
+  Map<String, dynamic> toJson() => _$UserToJson(this);
 }

@@ -26,26 +26,30 @@ part 'advanced_custom_positive_int_query_parameters.freezed.dart';
 part 'advanced_custom_positive_int_query_parameters.g.dart';
 
 @freezed
-abstract class AdvancedCustomPositiveIntQueryParameters
+@jsonSerializable
+class AdvancedCustomPositiveIntQueryParameters
     with _$AdvancedCustomPositiveIntQueryParameters {
-  const AdvancedCustomPositiveIntQueryParameters._();
-
-  @jsonSerializable
-  const factory AdvancedCustomPositiveIntQueryParameters({
-    /// value
-    @JsonKey(name: AdvancedCustomPositiveIntQueryParameters.valueKey_)
-    required int value,
-
-    /// value2
-    @JsonKey(name: AdvancedCustomPositiveIntQueryParameters.value2Key_)
-    required int value2,
-  }) = _AdvancedCustomPositiveIntQueryParameters;
+  const AdvancedCustomPositiveIntQueryParameters({
+    required this.value,
+    required this.value2,
+  });
 
   factory AdvancedCustomPositiveIntQueryParameters.fromJson(
     Map<String, dynamic> json,
   ) => _$AdvancedCustomPositiveIntQueryParametersFromJson(json);
 
+  /// value
+  @JsonKey(name: AdvancedCustomPositiveIntQueryParameters.valueKey_)
+  final int value;
+
+  /// value2
+  @JsonKey(name: AdvancedCustomPositiveIntQueryParameters.value2Key_)
+  final int value2;
+
   static const String valueKey_ = 'value';
 
   static const String value2Key_ = 'value2';
+
+  Map<String, dynamic> toJson() =>
+      _$AdvancedCustomPositiveIntQueryParametersToJson(this);
 }

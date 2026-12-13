@@ -6,8 +6,8 @@ part of 'postman_item_group.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_PostmanItemGroup _$PostmanItemGroupFromJson(Map<String, dynamic> json) =>
-    _PostmanItemGroup(
+PostmanItemGroup _$PostmanItemGroupFromJson(Map<String, dynamic> json) =>
+    PostmanItemGroup(
       name: json['name'] as String?,
       description: json['description'] == null
           ? null
@@ -28,7 +28,7 @@ _PostmanItemGroup _$PostmanItemGroupFromJson(Map<String, dynamic> json) =>
           json['protocolProfileBehavior'] as Map<String, dynamic>?,
     );
 
-Map<String, dynamic> _$PostmanItemGroupToJson(_PostmanItemGroup instance) =>
+Map<String, dynamic> _$PostmanItemGroupToJson(PostmanItemGroup instance) =>
     <String, dynamic>{
       'name': ?instance.name,
       'description': ?instance.description?.toJson(),

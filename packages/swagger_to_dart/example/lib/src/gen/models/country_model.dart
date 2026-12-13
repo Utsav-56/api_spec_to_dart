@@ -62,26 +62,28 @@ part 'country_model.freezed.dart';
 part 'country_model.g.dart';
 
 @freezed
-abstract class CountryModel with _$CountryModel {
-  const CountryModel._();
-
-  @jsonSerializable
-  const factory CountryModel({
-    /// alpha2
-    @JsonKey(name: CountryModel.alpha2Key_) String? alpha2,
-
-    /// alpha3
-    @JsonKey(name: CountryModel.alpha3Key_) String? alpha3,
-
-    /// numeric
-    @JsonKey(name: CountryModel.numericKey_) String? numeric,
-
-    /// shortName
-    @JsonKey(name: CountryModel.shortNameKey_) String? shortName,
-  }) = _CountryModel;
+@jsonSerializable
+class CountryModel with _$CountryModel {
+  const CountryModel({this.alpha2, this.alpha3, this.numeric, this.shortName});
 
   factory CountryModel.fromJson(Map<String, dynamic> json) =>
       _$CountryModelFromJson(json);
+
+  /// alpha2
+  @JsonKey(name: CountryModel.alpha2Key_)
+  final String? alpha2;
+
+  /// alpha3
+  @JsonKey(name: CountryModel.alpha3Key_)
+  final String? alpha3;
+
+  /// numeric
+  @JsonKey(name: CountryModel.numericKey_)
+  final String? numeric;
+
+  /// shortName
+  @JsonKey(name: CountryModel.shortNameKey_)
+  final String? shortName;
 
   static const String alpha2Key_ = 'alpha2';
 
@@ -90,4 +92,6 @@ abstract class CountryModel with _$CountryModel {
   static const String numericKey_ = 'numeric';
 
   static const String shortNameKey_ = 'short_name';
+
+  Map<String, dynamic> toJson() => _$CountryModelToJson(this);
 }

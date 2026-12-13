@@ -39,31 +39,38 @@ part 'proxy_config.freezed.dart';
 part 'proxy_config.g.dart';
 
 @freezed
-abstract class ProxyConfig with _$ProxyConfig {
-  const ProxyConfig._();
-
-  @jsonSerializable
-  const factory ProxyConfig({
-    /// match
-    @Default('http+https://*/*')
-    @JsonKey(name: ProxyConfig.matchKey_)
-    String match,
-
-    /// host
-    @JsonKey(name: ProxyConfig.hostKey_) String? host,
-
-    /// port
-    @Default(8080) @JsonKey(name: ProxyConfig.portKey_) int port,
-
-    /// tunnel
-    @Default(false) @JsonKey(name: ProxyConfig.tunnelKey_) bool tunnel,
-
-    /// disabled
-    @Default(false) @JsonKey(name: ProxyConfig.disabledKey_) bool disabled,
-  }) = _ProxyConfig;
+@jsonSerializable
+class ProxyConfig with _$ProxyConfig {
+  const ProxyConfig({
+    this.match = 'http+https://*/*',
+    this.host,
+    this.port = 8080,
+    this.tunnel = false,
+    this.disabled = false,
+  });
 
   factory ProxyConfig.fromJson(Map<String, dynamic> json) =>
       _$ProxyConfigFromJson(json);
+
+  /// match
+  @JsonKey(name: ProxyConfig.matchKey_)
+  final String match;
+
+  /// host
+  @JsonKey(name: ProxyConfig.hostKey_)
+  final String? host;
+
+  /// port
+  @JsonKey(name: ProxyConfig.portKey_)
+  final int port;
+
+  /// tunnel
+  @JsonKey(name: ProxyConfig.tunnelKey_)
+  final bool tunnel;
+
+  /// disabled
+  @JsonKey(name: ProxyConfig.disabledKey_)
+  final bool disabled;
 
   static const String matchKey_ = 'match';
 
@@ -74,4 +81,6 @@ abstract class ProxyConfig with _$ProxyConfig {
   static const String tunnelKey_ = 'tunnel';
 
   static const String disabledKey_ = 'disabled';
+
+  Map<String, dynamic> toJson() => _$ProxyConfigToJson(this);
 }

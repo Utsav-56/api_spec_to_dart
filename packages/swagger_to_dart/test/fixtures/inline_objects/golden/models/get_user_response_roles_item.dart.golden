@@ -24,24 +24,24 @@ part 'get_user_response_roles_item.freezed.dart';
 part 'get_user_response_roles_item.g.dart';
 
 @freezed
-abstract class GetUserResponseRolesItem with _$GetUserResponseRolesItem {
-  const GetUserResponseRolesItem._();
-
-  @jsonSerializable
-  const factory GetUserResponseRolesItem({
-    /// id
-    @JsonKey(name: GetUserResponseRolesItem.idKey_) required int id,
-
-    /// label
-    @Default('member')
-    @JsonKey(name: GetUserResponseRolesItem.labelKey_)
-    String label,
-  }) = _GetUserResponseRolesItem;
+@jsonSerializable
+class GetUserResponseRolesItem with _$GetUserResponseRolesItem {
+  const GetUserResponseRolesItem({required this.id, this.label = 'member'});
 
   factory GetUserResponseRolesItem.fromJson(Map<String, dynamic> json) =>
       _$GetUserResponseRolesItemFromJson(json);
 
+  /// id
+  @JsonKey(name: GetUserResponseRolesItem.idKey_)
+  final int id;
+
+  /// label
+  @JsonKey(name: GetUserResponseRolesItem.labelKey_)
+  final String label;
+
   static const String idKey_ = 'id';
 
   static const String labelKey_ = 'label';
+
+  Map<String, dynamic> toJson() => _$GetUserResponseRolesItemToJson(this);
 }

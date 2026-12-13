@@ -21,21 +21,23 @@ part 'cycle_a.freezed.dart';
 part 'cycle_a.g.dart';
 
 @freezed
-abstract class CycleA with _$CycleA {
-  const CycleA._();
-
-  @jsonSerializable
-  const factory CycleA({
-    /// b
-    @JsonKey(name: CycleA.bKey_) String? b,
-
-    /// a
-    @JsonKey(name: CycleA.aKey_) String? a,
-  }) = _CycleA;
+@jsonSerializable
+class CycleA with _$CycleA {
+  const CycleA({this.b, this.a});
 
   factory CycleA.fromJson(Map<String, dynamic> json) => _$CycleAFromJson(json);
+
+  /// b
+  @JsonKey(name: CycleA.bKey_)
+  final String? b;
+
+  /// a
+  @JsonKey(name: CycleA.aKey_)
+  final String? a;
 
   static const String bKey_ = 'b';
 
   static const String aKey_ = 'a';
+
+  Map<String, dynamic> toJson() => _$CycleAToJson(this);
 }

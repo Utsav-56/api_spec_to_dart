@@ -25,22 +25,24 @@ part 'search_body_filters.freezed.dart';
 part 'search_body_filters.g.dart';
 
 @freezed
-abstract class SearchBodyFilters with _$SearchBodyFilters {
-  const SearchBodyFilters._();
-
-  @jsonSerializable
-  const factory SearchBodyFilters({
-    /// inStock
-    @JsonKey(name: SearchBodyFilters.inStockKey_) bool? inStock,
-
-    /// price
-    @JsonKey(name: SearchBodyFilters.priceKey_) SearchBodyFiltersPrice? price,
-  }) = _SearchBodyFilters;
+@jsonSerializable
+class SearchBodyFilters with _$SearchBodyFilters {
+  const SearchBodyFilters({this.inStock, this.price});
 
   factory SearchBodyFilters.fromJson(Map<String, dynamic> json) =>
       _$SearchBodyFiltersFromJson(json);
 
+  /// inStock
+  @JsonKey(name: SearchBodyFilters.inStockKey_)
+  final bool? inStock;
+
+  /// price
+  @JsonKey(name: SearchBodyFilters.priceKey_)
+  final SearchBodyFiltersPrice? price;
+
   static const String inStockKey_ = 'inStock';
 
   static const String priceKey_ = 'price';
+
+  Map<String, dynamic> toJson() => _$SearchBodyFiltersToJson(this);
 }

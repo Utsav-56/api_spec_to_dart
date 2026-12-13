@@ -14,14 +14,6 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$PostmanRequestObjectValueBodyFile {
-  /// src
-  @JsonKey(name: PostmanRequestObjectValueBodyFile.srcKey_)
-  String? get src;
-
-  /// content
-  @JsonKey(name: PostmanRequestObjectValueBodyFile.contentKey_)
-  String? get content;
-
   /// Create a copy of PostmanRequestObjectValueBodyFile
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -31,9 +23,6 @@ mixin _$PostmanRequestObjectValueBodyFile {
       _$PostmanRequestObjectValueBodyFileCopyWithImpl<
         PostmanRequestObjectValueBodyFile
       >(this as PostmanRequestObjectValueBodyFile, _$identity);
-
-  /// Serializes this PostmanRequestObjectValueBodyFile to a JSON map.
-  Map<String, dynamic> toJson();
 
   @override
   bool operator ==(Object other) {
@@ -67,11 +56,7 @@ abstract mixin class $PostmanRequestObjectValueBodyFileCopyWith<$Res> {
     $Res Function(PostmanRequestObjectValueBodyFile) _then,
   ) = _$PostmanRequestObjectValueBodyFileCopyWithImpl;
   @useResult
-  $Res call({
-    @JsonKey(name: PostmanRequestObjectValueBodyFile.srcKey_) String? src,
-    @JsonKey(name: PostmanRequestObjectValueBodyFile.contentKey_)
-    String? content,
-  });
+  $Res call({String? src, String? content});
 }
 
 /// @nodoc
@@ -118,14 +103,9 @@ extension PostmanRequestObjectValueBodyFilePatterns
   /// ```
 
   @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>(
-    TResult Function(_PostmanRequestObjectValueBodyFile value)? $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanRequestObjectValueBodyFile() when $default != null:
-        return $default(_that);
       case _:
         return orElse();
     }
@@ -145,13 +125,9 @@ extension PostmanRequestObjectValueBodyFilePatterns
   /// ```
 
   @optionalTypeArgs
-  TResult map<TResult extends Object?>(
-    TResult Function(_PostmanRequestObjectValueBodyFile value) $default,
-  ) {
+  TResult map<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanRequestObjectValueBodyFile():
-        return $default(_that);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -170,13 +146,9 @@ extension PostmanRequestObjectValueBodyFilePatterns
   /// ```
 
   @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>(
-    TResult? Function(_PostmanRequestObjectValueBodyFile value)? $default,
-  ) {
+  TResult? mapOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanRequestObjectValueBodyFile() when $default != null:
-        return $default(_that);
       case _:
         return null;
     }
@@ -195,19 +167,9 @@ extension PostmanRequestObjectValueBodyFilePatterns
   /// ```
 
   @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanRequestObjectValueBodyFile.srcKey_) String? src,
-      @JsonKey(name: PostmanRequestObjectValueBodyFile.contentKey_)
-      String? content,
-    )?
-    $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanRequestObjectValueBodyFile() when $default != null:
-        return $default(_that.src, _that.content);
       case _:
         return orElse();
     }
@@ -227,18 +189,9 @@ extension PostmanRequestObjectValueBodyFilePatterns
   /// ```
 
   @optionalTypeArgs
-  TResult when<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanRequestObjectValueBodyFile.srcKey_) String? src,
-      @JsonKey(name: PostmanRequestObjectValueBodyFile.contentKey_)
-      String? content,
-    )
-    $default,
-  ) {
+  TResult when<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanRequestObjectValueBodyFile():
-        return $default(_that.src, _that.content);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -257,126 +210,11 @@ extension PostmanRequestObjectValueBodyFilePatterns
   /// ```
 
   @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-      @JsonKey(name: PostmanRequestObjectValueBodyFile.srcKey_) String? src,
-      @JsonKey(name: PostmanRequestObjectValueBodyFile.contentKey_)
-      String? content,
-    )?
-    $default,
-  ) {
+  TResult? whenOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanRequestObjectValueBodyFile() when $default != null:
-        return $default(_that.src, _that.content);
       case _:
         return null;
     }
-  }
-}
-
-/// @nodoc
-
-@jsonSerializable
-class _PostmanRequestObjectValueBodyFile
-    extends PostmanRequestObjectValueBodyFile {
-  const _PostmanRequestObjectValueBodyFile({
-    @JsonKey(name: PostmanRequestObjectValueBodyFile.srcKey_) this.src,
-    @JsonKey(name: PostmanRequestObjectValueBodyFile.contentKey_) this.content,
-  }) : super._();
-  factory _PostmanRequestObjectValueBodyFile.fromJson(
-    Map<String, dynamic> json,
-  ) => _$PostmanRequestObjectValueBodyFileFromJson(json);
-
-  /// src
-  @override
-  @JsonKey(name: PostmanRequestObjectValueBodyFile.srcKey_)
-  final String? src;
-
-  /// content
-  @override
-  @JsonKey(name: PostmanRequestObjectValueBodyFile.contentKey_)
-  final String? content;
-
-  /// Create a copy of PostmanRequestObjectValueBodyFile
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  _$PostmanRequestObjectValueBodyFileCopyWith<
-    _PostmanRequestObjectValueBodyFile
-  >
-  get copyWith =>
-      __$PostmanRequestObjectValueBodyFileCopyWithImpl<
-        _PostmanRequestObjectValueBodyFile
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$PostmanRequestObjectValueBodyFileToJson(this);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _PostmanRequestObjectValueBodyFile &&
-            (identical(other.src, src) || other.src == src) &&
-            (identical(other.content, content) || other.content == content));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode {
-    return Object.hash(runtimeType, src, content);
-  }
-
-  @override
-  String toString() {
-    return 'PostmanRequestObjectValueBodyFile(src: $src, content: $content)';
-  }
-}
-
-/// @nodoc
-abstract mixin class _$PostmanRequestObjectValueBodyFileCopyWith<$Res>
-    implements $PostmanRequestObjectValueBodyFileCopyWith<$Res> {
-  factory _$PostmanRequestObjectValueBodyFileCopyWith(
-    _PostmanRequestObjectValueBodyFile value,
-    $Res Function(_PostmanRequestObjectValueBodyFile) _then,
-  ) = __$PostmanRequestObjectValueBodyFileCopyWithImpl;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: PostmanRequestObjectValueBodyFile.srcKey_) String? src,
-    @JsonKey(name: PostmanRequestObjectValueBodyFile.contentKey_)
-    String? content,
-  });
-}
-
-/// @nodoc
-class __$PostmanRequestObjectValueBodyFileCopyWithImpl<$Res>
-    implements _$PostmanRequestObjectValueBodyFileCopyWith<$Res> {
-  __$PostmanRequestObjectValueBodyFileCopyWithImpl(this._self, this._then);
-
-  final _PostmanRequestObjectValueBodyFile _self;
-  final $Res Function(_PostmanRequestObjectValueBodyFile) _then;
-
-  /// Create a copy of PostmanRequestObjectValueBodyFile
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $Res call({Object? src = freezed, Object? content = freezed}) {
-    return _then(
-      _PostmanRequestObjectValueBodyFile(
-        src: freezed == src
-            ? _self.src
-            : src // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        content: freezed == content
-            ? _self.content
-            : content // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
   }
 }

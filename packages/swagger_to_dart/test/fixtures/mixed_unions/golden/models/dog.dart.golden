@@ -24,21 +24,23 @@ part 'dog.freezed.dart';
 part 'dog.g.dart';
 
 @freezed
-abstract class Dog with _$Dog {
-  const Dog._();
-
-  @jsonSerializable
-  const factory Dog({
-    /// kind
-    @JsonKey(name: Dog.kindKey_) required String kind,
-
-    /// bark
-    @JsonKey(name: Dog.barkKey_) required bool bark,
-  }) = _Dog;
+@jsonSerializable
+class Dog with _$Dog {
+  const Dog({required this.kind, required this.bark});
 
   factory Dog.fromJson(Map<String, dynamic> json) => _$DogFromJson(json);
+
+  /// kind
+  @JsonKey(name: Dog.kindKey_)
+  final String kind;
+
+  /// bark
+  @JsonKey(name: Dog.barkKey_)
+  final bool bark;
 
   static const String kindKey_ = 'kind';
 
   static const String barkKey_ = 'bark';
+
+  Map<String, dynamic> toJson() => _$DogToJson(this);
 }

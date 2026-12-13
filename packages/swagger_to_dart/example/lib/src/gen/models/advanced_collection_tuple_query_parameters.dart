@@ -21,20 +21,21 @@ part 'advanced_collection_tuple_query_parameters.freezed.dart';
 part 'advanced_collection_tuple_query_parameters.g.dart';
 
 @freezed
-abstract class AdvancedCollectionTupleQueryParameters
+@jsonSerializable
+class AdvancedCollectionTupleQueryParameters
     with _$AdvancedCollectionTupleQueryParameters {
-  const AdvancedCollectionTupleQueryParameters._();
-
-  @jsonSerializable
-  const factory AdvancedCollectionTupleQueryParameters({
-    /// items
-    @JsonKey(name: AdvancedCollectionTupleQueryParameters.itemsKey_)
-    required List<dynamic> items,
-  }) = _AdvancedCollectionTupleQueryParameters;
+  const AdvancedCollectionTupleQueryParameters({required this.items});
 
   factory AdvancedCollectionTupleQueryParameters.fromJson(
     Map<String, dynamic> json,
   ) => _$AdvancedCollectionTupleQueryParametersFromJson(json);
 
+  /// items
+  @JsonKey(name: AdvancedCollectionTupleQueryParameters.itemsKey_)
+  final List<dynamic> items;
+
   static const String itemsKey_ = 'items';
+
+  Map<String, dynamic> toJson() =>
+      _$AdvancedCollectionTupleQueryParametersToJson(this);
 }

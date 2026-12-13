@@ -69,40 +69,48 @@ part 'all_types_with_validation.freezed.dart';
 part 'all_types_with_validation.g.dart';
 
 @freezed
-abstract class AllTypesWithValidation with _$AllTypesWithValidation {
-  const AllTypesWithValidation._();
-
-  @jsonSerializable
-  const factory AllTypesWithValidation({
-    /// intValue
-    @JsonKey(name: AllTypesWithValidation.intValueKey_) required int intValue,
-
-    /// floatValue
-    @JsonKey(name: AllTypesWithValidation.floatValueKey_)
-    required double floatValue,
-
-    /// strValue
-    @JsonKey(name: AllTypesWithValidation.strValueKey_)
-    required String strValue,
-
-    /// boolValue
-    @JsonKey(name: AllTypesWithValidation.boolValueKey_)
-    required bool boolValue,
-
-    /// emailValue
-    @JsonKey(name: AllTypesWithValidation.emailValueKey_)
-    required String emailValue,
-
-    /// urlValue
-    @JsonKey(name: AllTypesWithValidation.urlValueKey_) required Uri urlValue,
-
-    /// listValue
-    @JsonKey(name: AllTypesWithValidation.listValueKey_)
-    required List<String> listValue,
-  }) = _AllTypesWithValidation;
+@jsonSerializable
+class AllTypesWithValidation with _$AllTypesWithValidation {
+  const AllTypesWithValidation({
+    required this.intValue,
+    required this.floatValue,
+    required this.strValue,
+    required this.boolValue,
+    required this.emailValue,
+    required this.urlValue,
+    required this.listValue,
+  });
 
   factory AllTypesWithValidation.fromJson(Map<String, dynamic> json) =>
       _$AllTypesWithValidationFromJson(json);
+
+  /// intValue
+  @JsonKey(name: AllTypesWithValidation.intValueKey_)
+  final int intValue;
+
+  /// floatValue
+  @JsonKey(name: AllTypesWithValidation.floatValueKey_)
+  final double floatValue;
+
+  /// strValue
+  @JsonKey(name: AllTypesWithValidation.strValueKey_)
+  final String strValue;
+
+  /// boolValue
+  @JsonKey(name: AllTypesWithValidation.boolValueKey_)
+  final bool boolValue;
+
+  /// emailValue
+  @JsonKey(name: AllTypesWithValidation.emailValueKey_)
+  final String emailValue;
+
+  /// urlValue
+  @JsonKey(name: AllTypesWithValidation.urlValueKey_)
+  final Uri urlValue;
+
+  /// listValue
+  @JsonKey(name: AllTypesWithValidation.listValueKey_)
+  final List<String> listValue;
 
   static const String intValueKey_ = 'int_value';
 
@@ -117,4 +125,6 @@ abstract class AllTypesWithValidation with _$AllTypesWithValidation {
   static const String urlValueKey_ = 'url_value';
 
   static const String listValueKey_ = 'list_value';
+
+  Map<String, dynamic> toJson() => _$AllTypesWithValidationToJson(this);
 }

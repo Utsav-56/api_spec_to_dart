@@ -20,22 +20,24 @@ part 'subscribe_body.freezed.dart';
 part 'subscribe_body.g.dart';
 
 @freezed
-abstract class SubscribeBody with _$SubscribeBody {
-  const SubscribeBody._();
-
-  @jsonSerializable
-  const factory SubscribeBody({
-    /// subscriptionId
-    @JsonKey(name: SubscribeBody.subscriptionIdKey_) String? subscriptionId,
-
-    /// lang
-    @JsonKey(name: SubscribeBody.langKey_) String? lang,
-  }) = _SubscribeBody;
+@jsonSerializable
+class SubscribeBody with _$SubscribeBody {
+  const SubscribeBody({this.subscriptionId, this.lang});
 
   factory SubscribeBody.fromJson(Map<String, dynamic> json) =>
       _$SubscribeBodyFromJson(json);
 
+  /// subscriptionId
+  @JsonKey(name: SubscribeBody.subscriptionIdKey_)
+  final String? subscriptionId;
+
+  /// lang
+  @JsonKey(name: SubscribeBody.langKey_)
+  final String? lang;
+
   static const String subscriptionIdKey_ = 'subscription_id';
 
   static const String langKey_ = 'lang';
+
+  Map<String, dynamic> toJson() => _$SubscribeBodyToJson(this);
 }

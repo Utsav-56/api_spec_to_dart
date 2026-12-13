@@ -17,17 +17,18 @@ part 'wrap_value.freezed.dart';
 part 'wrap_value.g.dart';
 
 @freezed
-abstract class WrapValue with _$WrapValue {
-  const WrapValue._();
-
-  @jsonSerializable
-  const factory WrapValue({
-    /// a
-    @JsonKey(name: WrapValue.aKey_) String? a,
-  }) = _WrapValue;
+@jsonSerializable
+class WrapValue with _$WrapValue {
+  const WrapValue({this.a});
 
   factory WrapValue.fromJson(Map<String, dynamic> json) =>
       _$WrapValueFromJson(json);
 
+  /// a
+  @JsonKey(name: WrapValue.aKey_)
+  final String? a;
+
   static const String aKey_ = 'a';
+
+  Map<String, dynamic> toJson() => _$WrapValueToJson(this);
 }

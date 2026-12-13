@@ -17,17 +17,18 @@ part 'error_response.freezed.dart';
 part 'error_response.g.dart';
 
 @freezed
-abstract class ErrorResponse with _$ErrorResponse {
-  const ErrorResponse._();
-
-  @jsonSerializable
-  const factory ErrorResponse({
-    /// code
-    @JsonKey(name: ErrorResponse.codeKey_) String? code,
-  }) = _ErrorResponse;
+@jsonSerializable
+class ErrorResponse with _$ErrorResponse {
+  const ErrorResponse({this.code});
 
   factory ErrorResponse.fromJson(Map<String, dynamic> json) =>
       _$ErrorResponseFromJson(json);
 
+  /// code
+  @JsonKey(name: ErrorResponse.codeKey_)
+  final String? code;
+
   static const String codeKey_ = 'code';
+
+  Map<String, dynamic> toJson() => _$ErrorResponseToJson(this);
 }

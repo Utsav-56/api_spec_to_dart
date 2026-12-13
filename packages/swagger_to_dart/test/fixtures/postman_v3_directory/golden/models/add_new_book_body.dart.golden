@@ -20,22 +20,24 @@ part 'add_new_book_body.freezed.dart';
 part 'add_new_book_body.g.dart';
 
 @freezed
-abstract class AddNewBookBody with _$AddNewBookBody {
-  const AddNewBookBody._();
-
-  @jsonSerializable
-  const factory AddNewBookBody({
-    /// title
-    @JsonKey(name: AddNewBookBody.titleKey_) String? title,
-
-    /// author
-    @JsonKey(name: AddNewBookBody.authorKey_) String? author,
-  }) = _AddNewBookBody;
+@jsonSerializable
+class AddNewBookBody with _$AddNewBookBody {
+  const AddNewBookBody({this.title, this.author});
 
   factory AddNewBookBody.fromJson(Map<String, dynamic> json) =>
       _$AddNewBookBodyFromJson(json);
 
+  /// title
+  @JsonKey(name: AddNewBookBody.titleKey_)
+  final String? title;
+
+  /// author
+  @JsonKey(name: AddNewBookBody.authorKey_)
+  final String? author;
+
   static const String titleKey_ = 'title';
 
   static const String authorKey_ = 'author';
+
+  Map<String, dynamic> toJson() => _$AddNewBookBodyToJson(this);
 }

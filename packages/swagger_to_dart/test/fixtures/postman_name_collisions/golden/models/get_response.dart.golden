@@ -28,22 +28,24 @@ part 'get_response.freezed.dart';
 part 'get_response.g.dart';
 
 @freezed
-abstract class GetResponse with _$GetResponse {
-  const GetResponse._();
-
-  @jsonSerializable
-  const factory GetResponse({
-    /// total
-    @JsonKey(name: GetResponse.totalKey_) int? total,
-
-    /// items
-    @JsonKey(name: GetResponse.itemsKey_) List<GetResponseItemsItem>? items,
-  }) = _GetResponse;
+@jsonSerializable
+class GetResponse with _$GetResponse {
+  const GetResponse({this.total, this.items});
 
   factory GetResponse.fromJson(Map<String, dynamic> json) =>
       _$GetResponseFromJson(json);
 
+  /// total
+  @JsonKey(name: GetResponse.totalKey_)
+  final int? total;
+
+  /// items
+  @JsonKey(name: GetResponse.itemsKey_)
+  final List<GetResponseItemsItem>? items;
+
   static const String totalKey_ = 'total';
 
   static const String itemsKey_ = 'items';
+
+  Map<String, dynamic> toJson() => _$GetResponseToJson(this);
 }

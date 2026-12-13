@@ -6,8 +6,8 @@ part of 'postman_query_param.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_PostmanQueryParam _$PostmanQueryParamFromJson(Map<String, dynamic> json) =>
-    _PostmanQueryParam(
+PostmanQueryParam _$PostmanQueryParamFromJson(Map<String, dynamic> json) =>
+    PostmanQueryParam(
       key: json['key'] as String?,
       value: json['value'] as String?,
       disabled: json['disabled'] as bool? ?? false,
@@ -16,7 +16,7 @@ _PostmanQueryParam _$PostmanQueryParamFromJson(Map<String, dynamic> json) =>
           : PostmanDescription.fromJson(json['description']),
     );
 
-Map<String, dynamic> _$PostmanQueryParamToJson(_PostmanQueryParam instance) =>
+Map<String, dynamic> _$PostmanQueryParamToJson(PostmanQueryParam instance) =>
     <String, dynamic>{
       'key': ?instance.key,
       'value': ?instance.value,

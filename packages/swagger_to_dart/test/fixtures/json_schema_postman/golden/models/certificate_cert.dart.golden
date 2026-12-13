@@ -18,17 +18,18 @@ part 'certificate_cert.freezed.dart';
 part 'certificate_cert.g.dart';
 
 @freezed
-abstract class CertificateCert with _$CertificateCert {
-  const CertificateCert._();
-
-  @jsonSerializable
-  const factory CertificateCert({
-    /// src
-    @JsonKey(name: CertificateCert.srcKey_) dynamic src,
-  }) = _CertificateCert;
+@jsonSerializable
+class CertificateCert with _$CertificateCert {
+  const CertificateCert({this.src});
 
   factory CertificateCert.fromJson(Map<String, dynamic> json) =>
       _$CertificateCertFromJson(json);
 
+  /// src
+  @JsonKey(name: CertificateCert.srcKey_)
+  final dynamic src;
+
   static const String srcKey_ = 'src';
+
+  Map<String, dynamic> toJson() => _$CertificateCertToJson(this);
 }

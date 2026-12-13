@@ -105,8 +105,11 @@ void main() {
       ),
     ).files['models/base_response.dart']!;
 
-    expect(model, contains('required T data,'));
-    expect(model, contains('String? message,'));
+    expect(
+      model,
+      allOf(contains('required this.data'), contains('final T data;')),
+    );
+    expect(model, contains('final String? message;'));
   });
 
   test('generic models use their type parameter (FastAPI)', () {
@@ -152,14 +155,20 @@ void main() {
 
     expect(
       files['models/pagination_response.dart'],
-      contains('required List<T> items,'),
+      allOf(contains('required this.items'), contains('final List<T> items;')),
     );
     expect(
       files['models/pagination_response.dart'],
-      contains('required int total,'),
+      allOf(contains('required this.total'), contains('final int total;')),
     );
-    expect(files['models/pair.dart'], contains('required T first,'));
-    expect(files['models/pair.dart'], contains('required T2 second,'));
+    expect(
+      files['models/pair.dart'],
+      allOf(contains('required this.first'), contains('final T first;')),
+    );
+    expect(
+      files['models/pair.dart'],
+      allOf(contains('required this.second'), contains('final T2 second;')),
+    );
   });
 
   test('generic class comes from an instantiation with schema arguments', () {
@@ -198,8 +207,17 @@ void main() {
       ),
     ).files['models/base_response.dart']!;
 
-    expect(model, contains('required T data,'));
-    expect(model, contains('required String message,'));
+    expect(
+      model,
+      allOf(contains('required this.data'), contains('final T data;')),
+    );
+    expect(
+      model,
+      allOf(
+        contains('required this.message'),
+        contains('final String message;'),
+      ),
+    );
   });
 
   test('clients hold the operations of their tag, not whole paths (G5)', () {

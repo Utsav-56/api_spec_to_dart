@@ -41,45 +41,55 @@ part 'update_account_no_mandatory_fields_body.freezed.dart';
 part 'update_account_no_mandatory_fields_body.g.dart';
 
 @freezed
-abstract class UpdateAccountNoMandatoryFieldsBody
+@jsonSerializable
+class UpdateAccountNoMandatoryFieldsBody
     with _$UpdateAccountNoMandatoryFieldsBody {
-  const UpdateAccountNoMandatoryFieldsBody._();
-
-  @jsonSerializable
-  const factory UpdateAccountNoMandatoryFieldsBody({
-    /// accountName
-    @JsonKey(name: UpdateAccountNoMandatoryFieldsBody.accountNameKey_)
-    String? accountName,
-
-    /// phone
-    @JsonKey(name: UpdateAccountNoMandatoryFieldsBody.phoneKey_) String? phone,
-
-    /// email
-    @JsonKey(name: UpdateAccountNoMandatoryFieldsBody.emailKey_) String? email,
-
-    /// pushLimits
-    @JsonKey(name: UpdateAccountNoMandatoryFieldsBody.pushLimitsKey_)
-    int? pushLimits,
-
-    /// smsLimits
-    @JsonKey(name: UpdateAccountNoMandatoryFieldsBody.smsLimitsKey_)
-    int? smsLimits,
-
-    /// expireAt
-    @JsonKey(name: UpdateAccountNoMandatoryFieldsBody.expireAtKey_)
-    String? expireAt,
-
-    /// cities
-    @JsonKey(name: UpdateAccountNoMandatoryFieldsBody.citiesKey_)
-    List<int>? cities,
-
-    /// enable
-    @JsonKey(name: UpdateAccountNoMandatoryFieldsBody.enableKey_) int? enable,
-  }) = _UpdateAccountNoMandatoryFieldsBody;
+  const UpdateAccountNoMandatoryFieldsBody({
+    this.accountName,
+    this.phone,
+    this.email,
+    this.pushLimits,
+    this.smsLimits,
+    this.expireAt,
+    this.cities,
+    this.enable,
+  });
 
   factory UpdateAccountNoMandatoryFieldsBody.fromJson(
     Map<String, dynamic> json,
   ) => _$UpdateAccountNoMandatoryFieldsBodyFromJson(json);
+
+  /// accountName
+  @JsonKey(name: UpdateAccountNoMandatoryFieldsBody.accountNameKey_)
+  final String? accountName;
+
+  /// phone
+  @JsonKey(name: UpdateAccountNoMandatoryFieldsBody.phoneKey_)
+  final String? phone;
+
+  /// email
+  @JsonKey(name: UpdateAccountNoMandatoryFieldsBody.emailKey_)
+  final String? email;
+
+  /// pushLimits
+  @JsonKey(name: UpdateAccountNoMandatoryFieldsBody.pushLimitsKey_)
+  final int? pushLimits;
+
+  /// smsLimits
+  @JsonKey(name: UpdateAccountNoMandatoryFieldsBody.smsLimitsKey_)
+  final int? smsLimits;
+
+  /// expireAt
+  @JsonKey(name: UpdateAccountNoMandatoryFieldsBody.expireAtKey_)
+  final String? expireAt;
+
+  /// cities
+  @JsonKey(name: UpdateAccountNoMandatoryFieldsBody.citiesKey_)
+  final List<int>? cities;
+
+  /// enable
+  @JsonKey(name: UpdateAccountNoMandatoryFieldsBody.enableKey_)
+  final int? enable;
 
   static const String accountNameKey_ = 'account_name';
 
@@ -96,4 +106,7 @@ abstract class UpdateAccountNoMandatoryFieldsBody
   static const String citiesKey_ = 'cities';
 
   static const String enableKey_ = 'enable';
+
+  Map<String, dynamic> toJson() =>
+      _$UpdateAccountNoMandatoryFieldsBodyToJson(this);
 }

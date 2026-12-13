@@ -34,25 +34,32 @@ part 'event.freezed.dart';
 part 'event.g.dart';
 
 @freezed
-abstract class Event with _$Event {
-  const Event._();
-
-  @jsonSerializable
-  const factory Event({
-    /// id
-    @JsonKey(name: Event.idKey_) String? id,
-
-    /// listen
-    @JsonKey(name: Event.listenKey_) required String listen,
-
-    /// script
-    @JsonKey(name: Event.scriptKey_) Script? script,
-
-    /// disabled
-    @Default(false) @JsonKey(name: Event.disabledKey_) bool disabled,
-  }) = _Event;
+@jsonSerializable
+class Event with _$Event {
+  const Event({
+    this.id,
+    required this.listen,
+    this.script,
+    this.disabled = false,
+  });
 
   factory Event.fromJson(Map<String, dynamic> json) => _$EventFromJson(json);
+
+  /// id
+  @JsonKey(name: Event.idKey_)
+  final String? id;
+
+  /// listen
+  @JsonKey(name: Event.listenKey_)
+  final String listen;
+
+  /// script
+  @JsonKey(name: Event.scriptKey_)
+  final Script? script;
+
+  /// disabled
+  @JsonKey(name: Event.disabledKey_)
+  final bool disabled;
 
   static const String idKey_ = 'id';
 
@@ -61,4 +68,6 @@ abstract class Event with _$Event {
   static const String scriptKey_ = 'script';
 
   static const String disabledKey_ = 'disabled';
+
+  Map<String, dynamic> toJson() => _$EventToJson(this);
 }

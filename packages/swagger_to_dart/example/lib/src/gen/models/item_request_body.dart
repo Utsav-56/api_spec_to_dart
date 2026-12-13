@@ -50,27 +50,33 @@ part 'item_request_body.freezed.dart';
 part 'item_request_body.g.dart';
 
 @freezed
-abstract class ItemRequestBody with _$ItemRequestBody {
-  const ItemRequestBody._();
-
-  @jsonSerializable
-  const factory ItemRequestBody({
-    /// name
-    @JsonKey(name: ItemRequestBody.nameKey_) required String name,
-
-    /// description
-    @JsonKey(name: ItemRequestBody.descriptionKey_)
-    required String? description,
-
-    /// price
-    @JsonKey(name: ItemRequestBody.priceKey_) required double price,
-
-    /// tax
-    @JsonKey(name: ItemRequestBody.taxKey_) double? tax,
-  }) = _ItemRequestBody;
+@jsonSerializable
+class ItemRequestBody with _$ItemRequestBody {
+  const ItemRequestBody({
+    required this.name,
+    required this.description,
+    required this.price,
+    this.tax,
+  });
 
   factory ItemRequestBody.fromJson(Map<String, dynamic> json) =>
       _$ItemRequestBodyFromJson(json);
+
+  /// name
+  @JsonKey(name: ItemRequestBody.nameKey_)
+  final String name;
+
+  /// description
+  @JsonKey(name: ItemRequestBody.descriptionKey_)
+  final String? description;
+
+  /// price
+  @JsonKey(name: ItemRequestBody.priceKey_)
+  final double price;
+
+  /// tax
+  @JsonKey(name: ItemRequestBody.taxKey_)
+  final double? tax;
 
   static const String nameKey_ = 'name';
 
@@ -79,4 +85,6 @@ abstract class ItemRequestBody with _$ItemRequestBody {
   static const String priceKey_ = 'price';
 
   static const String taxKey_ = 'tax';
+
+  Map<String, dynamic> toJson() => _$ItemRequestBodyToJson(this);
 }

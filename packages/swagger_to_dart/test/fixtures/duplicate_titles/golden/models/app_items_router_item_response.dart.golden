@@ -21,17 +21,18 @@ part 'app_items_router_item_response.freezed.dart';
 part 'app_items_router_item_response.g.dart';
 
 @freezed
-abstract class AppItemsRouterItemResponse with _$AppItemsRouterItemResponse {
-  const AppItemsRouterItemResponse._();
-
-  @jsonSerializable
-  const factory AppItemsRouterItemResponse({
-    /// price
-    @JsonKey(name: AppItemsRouterItemResponse.priceKey_) required double price,
-  }) = _AppItemsRouterItemResponse;
+@jsonSerializable
+class AppItemsRouterItemResponse with _$AppItemsRouterItemResponse {
+  const AppItemsRouterItemResponse({required this.price});
 
   factory AppItemsRouterItemResponse.fromJson(Map<String, dynamic> json) =>
       _$AppItemsRouterItemResponseFromJson(json);
 
+  /// price
+  @JsonKey(name: AppItemsRouterItemResponse.priceKey_)
+  final double price;
+
   static const String priceKey_ = 'price';
+
+  Map<String, dynamic> toJson() => _$AppItemsRouterItemResponseToJson(this);
 }

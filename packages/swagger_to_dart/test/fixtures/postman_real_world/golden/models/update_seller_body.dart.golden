@@ -32,32 +32,43 @@ part 'update_seller_body.freezed.dart';
 part 'update_seller_body.g.dart';
 
 @freezed
-abstract class UpdateSellerBody with _$UpdateSellerBody {
-  const UpdateSellerBody._();
-
-  @jsonSerializable
-  const factory UpdateSellerBody({
-    /// fullName
-    @JsonKey(name: UpdateSellerBody.fullNameKey_) String? fullName,
-
-    /// businessName
-    @JsonKey(name: UpdateSellerBody.businessNameKey_) String? businessName,
-
-    /// address
-    @JsonKey(name: UpdateSellerBody.addressKey_) String? address,
-
-    /// nearestPoint
-    @JsonKey(name: UpdateSellerBody.nearestPointKey_) String? nearestPoint,
-
-    /// enable
-    @JsonKey(name: UpdateSellerBody.enableKey_) bool? enable,
-
-    /// approve
-    @JsonKey(name: UpdateSellerBody.approveKey_) bool? approve,
-  }) = _UpdateSellerBody;
+@jsonSerializable
+class UpdateSellerBody with _$UpdateSellerBody {
+  const UpdateSellerBody({
+    this.fullName,
+    this.businessName,
+    this.address,
+    this.nearestPoint,
+    this.enable,
+    this.approve,
+  });
 
   factory UpdateSellerBody.fromJson(Map<String, dynamic> json) =>
       _$UpdateSellerBodyFromJson(json);
+
+  /// fullName
+  @JsonKey(name: UpdateSellerBody.fullNameKey_)
+  final String? fullName;
+
+  /// businessName
+  @JsonKey(name: UpdateSellerBody.businessNameKey_)
+  final String? businessName;
+
+  /// address
+  @JsonKey(name: UpdateSellerBody.addressKey_)
+  final String? address;
+
+  /// nearestPoint
+  @JsonKey(name: UpdateSellerBody.nearestPointKey_)
+  final String? nearestPoint;
+
+  /// enable
+  @JsonKey(name: UpdateSellerBody.enableKey_)
+  final bool? enable;
+
+  /// approve
+  @JsonKey(name: UpdateSellerBody.approveKey_)
+  final bool? approve;
 
   static const String fullNameKey_ = 'full_name';
 
@@ -70,4 +81,6 @@ abstract class UpdateSellerBody with _$UpdateSellerBody {
   static const String enableKey_ = 'enable';
 
   static const String approveKey_ = 'approve';
+
+  Map<String, dynamic> toJson() => _$UpdateSellerBodyToJson(this);
 }

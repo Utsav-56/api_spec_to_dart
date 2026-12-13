@@ -396,22 +396,24 @@ part 'currency_model.freezed.dart';
 part 'currency_model.g.dart';
 
 @freezed
-abstract class CurrencyModel with _$CurrencyModel {
-  const CurrencyModel._();
-
-  @jsonSerializable
-  const factory CurrencyModel({
-    /// currency
-    @JsonKey(name: CurrencyModel.currencyKey_) Currency? currency,
-
-    /// iso4217
-    @JsonKey(name: CurrencyModel.iso4217Key_) Iso4217? iso4217,
-  }) = _CurrencyModel;
+@jsonSerializable
+class CurrencyModel with _$CurrencyModel {
+  const CurrencyModel({this.currency, this.iso4217});
 
   factory CurrencyModel.fromJson(Map<String, dynamic> json) =>
       _$CurrencyModelFromJson(json);
 
+  /// currency
+  @JsonKey(name: CurrencyModel.currencyKey_)
+  final Currency? currency;
+
+  /// iso4217
+  @JsonKey(name: CurrencyModel.iso4217Key_)
+  final Iso4217? iso4217;
+
   static const String currencyKey_ = 'currency';
 
   static const String iso4217Key_ = 'iso4217';
+
+  Map<String, dynamic> toJson() => _$CurrencyModelToJson(this);
 }

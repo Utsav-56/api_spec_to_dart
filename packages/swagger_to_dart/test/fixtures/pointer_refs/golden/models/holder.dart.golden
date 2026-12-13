@@ -20,16 +20,17 @@ part 'holder.freezed.dart';
 part 'holder.g.dart';
 
 @freezed
-abstract class Holder with _$Holder {
-  const Holder._();
-
-  @jsonSerializable
-  const factory Holder({
-    /// $default
-    @JsonKey(name: Holder.$defaultKey_) List<Pet>? $default,
-  }) = _Holder;
+@jsonSerializable
+class Holder with _$Holder {
+  const Holder({this.$default});
 
   factory Holder.fromJson(Map<String, dynamic> json) => _$HolderFromJson(json);
 
+  /// $default
+  @JsonKey(name: Holder.$defaultKey_)
+  final List<Pet>? $default;
+
   static const String $defaultKey_ = 'default';
+
+  Map<String, dynamic> toJson() => _$HolderToJson(this);
 }

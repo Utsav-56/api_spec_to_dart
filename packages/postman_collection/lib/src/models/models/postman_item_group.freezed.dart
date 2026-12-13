@@ -14,34 +14,6 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$PostmanItemGroup {
-  /// name
-  @JsonKey(name: PostmanItemGroup.nameKey_)
-  String? get name;
-
-  /// description
-  @JsonKey(name: PostmanItemGroup.descriptionKey_)
-  PostmanDescription? get description;
-
-  /// variable
-  @JsonKey(name: PostmanItemGroup.variableKey_)
-  PostmanVariableList? get variable;
-
-  /// item
-  @JsonKey(name: PostmanItemGroup.itemKey_)
-  List<PostmanItems> get item;
-
-  /// event
-  @JsonKey(name: PostmanItemGroup.eventKey_)
-  PostmanEventList? get event;
-
-  /// auth
-  @JsonKey(name: PostmanItemGroup.authKey_)
-  PostmanAuth? get auth;
-
-  /// protocolProfileBehavior
-  @JsonKey(name: PostmanItemGroup.protocolProfileBehaviorKey_)
-  PostmanProtocolProfileBehavior? get protocolProfileBehavior;
-
   /// Create a copy of PostmanItemGroup
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -51,9 +23,6 @@ mixin _$PostmanItemGroup {
         this as PostmanItemGroup,
         _$identity,
       );
-
-  /// Serializes this PostmanItemGroup to a JSON map.
-  Map<String, dynamic> toJson();
 
   @override
   bool operator ==(Object other) {
@@ -108,14 +77,12 @@ abstract mixin class $PostmanItemGroupCopyWith<$Res> {
   ) = _$PostmanItemGroupCopyWithImpl;
   @useResult
   $Res call({
-    @JsonKey(name: PostmanItemGroup.nameKey_) String? name,
-    @JsonKey(name: PostmanItemGroup.descriptionKey_)
+    String? name,
     PostmanDescription? description,
-    @JsonKey(name: PostmanItemGroup.variableKey_) PostmanVariableList? variable,
-    @JsonKey(name: PostmanItemGroup.itemKey_) List<PostmanItems> item,
-    @JsonKey(name: PostmanItemGroup.eventKey_) PostmanEventList? event,
-    @JsonKey(name: PostmanItemGroup.authKey_) PostmanAuth? auth,
-    @JsonKey(name: PostmanItemGroup.protocolProfileBehaviorKey_)
+    PostmanVariableList? variable,
+    List<PostmanItems> item,
+    PostmanEventList? event,
+    PostmanAuth? auth,
     PostmanProtocolProfileBehavior? protocolProfileBehavior,
   });
 
@@ -207,14 +174,9 @@ extension PostmanItemGroupPatterns on PostmanItemGroup {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>(
-    TResult Function(_PostmanItemGroup value)? $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanItemGroup() when $default != null:
-        return $default(_that);
       case _:
         return orElse();
     }
@@ -234,13 +196,9 @@ extension PostmanItemGroupPatterns on PostmanItemGroup {
   /// ```
 
   @optionalTypeArgs
-  TResult map<TResult extends Object?>(
-    TResult Function(_PostmanItemGroup value) $default,
-  ) {
+  TResult map<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanItemGroup():
-        return $default(_that);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -259,13 +217,9 @@ extension PostmanItemGroupPatterns on PostmanItemGroup {
   /// ```
 
   @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>(
-    TResult? Function(_PostmanItemGroup value)? $default,
-  ) {
+  TResult? mapOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanItemGroup() when $default != null:
-        return $default(_that);
       case _:
         return null;
     }
@@ -284,34 +238,9 @@ extension PostmanItemGroupPatterns on PostmanItemGroup {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanItemGroup.nameKey_) String? name,
-      @JsonKey(name: PostmanItemGroup.descriptionKey_)
-      PostmanDescription? description,
-      @JsonKey(name: PostmanItemGroup.variableKey_)
-      PostmanVariableList? variable,
-      @JsonKey(name: PostmanItemGroup.itemKey_) List<PostmanItems> item,
-      @JsonKey(name: PostmanItemGroup.eventKey_) PostmanEventList? event,
-      @JsonKey(name: PostmanItemGroup.authKey_) PostmanAuth? auth,
-      @JsonKey(name: PostmanItemGroup.protocolProfileBehaviorKey_)
-      PostmanProtocolProfileBehavior? protocolProfileBehavior,
-    )?
-    $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanItemGroup() when $default != null:
-        return $default(
-          _that.name,
-          _that.description,
-          _that.variable,
-          _that.item,
-          _that.event,
-          _that.auth,
-          _that.protocolProfileBehavior,
-        );
       case _:
         return orElse();
     }
@@ -331,33 +260,9 @@ extension PostmanItemGroupPatterns on PostmanItemGroup {
   /// ```
 
   @optionalTypeArgs
-  TResult when<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanItemGroup.nameKey_) String? name,
-      @JsonKey(name: PostmanItemGroup.descriptionKey_)
-      PostmanDescription? description,
-      @JsonKey(name: PostmanItemGroup.variableKey_)
-      PostmanVariableList? variable,
-      @JsonKey(name: PostmanItemGroup.itemKey_) List<PostmanItems> item,
-      @JsonKey(name: PostmanItemGroup.eventKey_) PostmanEventList? event,
-      @JsonKey(name: PostmanItemGroup.authKey_) PostmanAuth? auth,
-      @JsonKey(name: PostmanItemGroup.protocolProfileBehaviorKey_)
-      PostmanProtocolProfileBehavior? protocolProfileBehavior,
-    )
-    $default,
-  ) {
+  TResult when<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanItemGroup():
-        return $default(
-          _that.name,
-          _that.description,
-          _that.variable,
-          _that.item,
-          _that.event,
-          _that.auth,
-          _that.protocolProfileBehavior,
-        );
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -376,273 +281,11 @@ extension PostmanItemGroupPatterns on PostmanItemGroup {
   /// ```
 
   @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-      @JsonKey(name: PostmanItemGroup.nameKey_) String? name,
-      @JsonKey(name: PostmanItemGroup.descriptionKey_)
-      PostmanDescription? description,
-      @JsonKey(name: PostmanItemGroup.variableKey_)
-      PostmanVariableList? variable,
-      @JsonKey(name: PostmanItemGroup.itemKey_) List<PostmanItems> item,
-      @JsonKey(name: PostmanItemGroup.eventKey_) PostmanEventList? event,
-      @JsonKey(name: PostmanItemGroup.authKey_) PostmanAuth? auth,
-      @JsonKey(name: PostmanItemGroup.protocolProfileBehaviorKey_)
-      PostmanProtocolProfileBehavior? protocolProfileBehavior,
-    )?
-    $default,
-  ) {
+  TResult? whenOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanItemGroup() when $default != null:
-        return $default(
-          _that.name,
-          _that.description,
-          _that.variable,
-          _that.item,
-          _that.event,
-          _that.auth,
-          _that.protocolProfileBehavior,
-        );
       case _:
         return null;
     }
-  }
-}
-
-/// @nodoc
-
-@jsonSerializable
-class _PostmanItemGroup extends PostmanItemGroup {
-  const _PostmanItemGroup({
-    @JsonKey(name: PostmanItemGroup.nameKey_) this.name,
-    @JsonKey(name: PostmanItemGroup.descriptionKey_) this.description,
-    @JsonKey(name: PostmanItemGroup.variableKey_) PostmanVariableList? variable,
-    @JsonKey(name: PostmanItemGroup.itemKey_) required List<PostmanItems> item,
-    @JsonKey(name: PostmanItemGroup.eventKey_) PostmanEventList? event,
-    @JsonKey(name: PostmanItemGroup.authKey_) this.auth,
-    @JsonKey(name: PostmanItemGroup.protocolProfileBehaviorKey_)
-    PostmanProtocolProfileBehavior? protocolProfileBehavior,
-  }) : _variable = variable,
-       _item = item,
-       _event = event,
-       _protocolProfileBehavior = protocolProfileBehavior,
-       super._();
-  factory _PostmanItemGroup.fromJson(Map<String, dynamic> json) =>
-      _$PostmanItemGroupFromJson(json);
-
-  /// name
-  @override
-  @JsonKey(name: PostmanItemGroup.nameKey_)
-  final String? name;
-
-  /// description
-  @override
-  @JsonKey(name: PostmanItemGroup.descriptionKey_)
-  final PostmanDescription? description;
-
-  /// variable
-  final PostmanVariableList? _variable;
-
-  /// variable
-  @override
-  @JsonKey(name: PostmanItemGroup.variableKey_)
-  PostmanVariableList? get variable {
-    final value = _variable;
-    if (value == null) return null;
-    if (_variable is EqualUnmodifiableListView) return _variable;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
-
-  /// item
-  final List<PostmanItems> _item;
-
-  /// item
-  @override
-  @JsonKey(name: PostmanItemGroup.itemKey_)
-  List<PostmanItems> get item {
-    if (_item is EqualUnmodifiableListView) return _item;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_item);
-  }
-
-  /// event
-  final PostmanEventList? _event;
-
-  /// event
-  @override
-  @JsonKey(name: PostmanItemGroup.eventKey_)
-  PostmanEventList? get event {
-    final value = _event;
-    if (value == null) return null;
-    if (_event is EqualUnmodifiableListView) return _event;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
-
-  /// auth
-  @override
-  @JsonKey(name: PostmanItemGroup.authKey_)
-  final PostmanAuth? auth;
-
-  /// protocolProfileBehavior
-  final PostmanProtocolProfileBehavior? _protocolProfileBehavior;
-
-  /// protocolProfileBehavior
-  @override
-  @JsonKey(name: PostmanItemGroup.protocolProfileBehaviorKey_)
-  PostmanProtocolProfileBehavior? get protocolProfileBehavior {
-    final value = _protocolProfileBehavior;
-    if (value == null) return null;
-    if (_protocolProfileBehavior is EqualUnmodifiableMapView)
-      return _protocolProfileBehavior;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableMapView(value);
-  }
-
-  /// Create a copy of PostmanItemGroup
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  _$PostmanItemGroupCopyWith<_PostmanItemGroup> get copyWith =>
-      __$PostmanItemGroupCopyWithImpl<_PostmanItemGroup>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$PostmanItemGroupToJson(this);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _PostmanItemGroup &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.description, description) ||
-                other.description == description) &&
-            const DeepCollectionEquality().equals(other.variable, _variable) &&
-            const DeepCollectionEquality().equals(other.item, _item) &&
-            const DeepCollectionEquality().equals(other.event, _event) &&
-            (identical(other.auth, auth) || other.auth == auth) &&
-            const DeepCollectionEquality().equals(
-              other.protocolProfileBehavior,
-              _protocolProfileBehavior,
-            ));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode {
-    return Object.hash(
-      runtimeType,
-      name,
-      description,
-      const DeepCollectionEquality().hash(_variable),
-      const DeepCollectionEquality().hash(_item),
-      const DeepCollectionEquality().hash(_event),
-      auth,
-      const DeepCollectionEquality().hash(_protocolProfileBehavior),
-    );
-  }
-
-  @override
-  String toString() {
-    return 'PostmanItemGroup(name: $name, description: $description, variable: $variable, item: $item, event: $event, auth: $auth, protocolProfileBehavior: $protocolProfileBehavior)';
-  }
-}
-
-/// @nodoc
-abstract mixin class _$PostmanItemGroupCopyWith<$Res>
-    implements $PostmanItemGroupCopyWith<$Res> {
-  factory _$PostmanItemGroupCopyWith(
-    _PostmanItemGroup value,
-    $Res Function(_PostmanItemGroup) _then,
-  ) = __$PostmanItemGroupCopyWithImpl;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: PostmanItemGroup.nameKey_) String? name,
-    @JsonKey(name: PostmanItemGroup.descriptionKey_)
-    PostmanDescription? description,
-    @JsonKey(name: PostmanItemGroup.variableKey_) PostmanVariableList? variable,
-    @JsonKey(name: PostmanItemGroup.itemKey_) List<PostmanItems> item,
-    @JsonKey(name: PostmanItemGroup.eventKey_) PostmanEventList? event,
-    @JsonKey(name: PostmanItemGroup.authKey_) PostmanAuth? auth,
-    @JsonKey(name: PostmanItemGroup.protocolProfileBehaviorKey_)
-    PostmanProtocolProfileBehavior? protocolProfileBehavior,
-  });
-
-  @override
-  $PostmanAuthCopyWith<$Res>? get auth;
-}
-
-/// @nodoc
-class __$PostmanItemGroupCopyWithImpl<$Res>
-    implements _$PostmanItemGroupCopyWith<$Res> {
-  __$PostmanItemGroupCopyWithImpl(this._self, this._then);
-
-  final _PostmanItemGroup _self;
-  final $Res Function(_PostmanItemGroup) _then;
-
-  /// Create a copy of PostmanItemGroup
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $Res call({
-    Object? name = freezed,
-    Object? description = freezed,
-    Object? variable = freezed,
-    Object? item = null,
-    Object? event = freezed,
-    Object? auth = freezed,
-    Object? protocolProfileBehavior = freezed,
-  }) {
-    return _then(
-      _PostmanItemGroup(
-        name: freezed == name
-            ? _self.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        description: freezed == description
-            ? _self.description
-            : description // ignore: cast_nullable_to_non_nullable
-                  as PostmanDescription?,
-        variable: freezed == variable
-            ? _self._variable
-            : variable // ignore: cast_nullable_to_non_nullable
-                  as PostmanVariableList?,
-        item: null == item
-            ? _self._item
-            : item // ignore: cast_nullable_to_non_nullable
-                  as List<PostmanItems>,
-        event: freezed == event
-            ? _self._event
-            : event // ignore: cast_nullable_to_non_nullable
-                  as PostmanEventList?,
-        auth: freezed == auth
-            ? _self.auth
-            : auth // ignore: cast_nullable_to_non_nullable
-                  as PostmanAuth?,
-        protocolProfileBehavior: freezed == protocolProfileBehavior
-            ? _self._protocolProfileBehavior
-            : protocolProfileBehavior // ignore: cast_nullable_to_non_nullable
-                  as PostmanProtocolProfileBehavior?,
-      ),
-    );
-  }
-
-  /// Create a copy of PostmanItemGroup
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $PostmanAuthCopyWith<$Res>? get auth {
-    if (_self.auth == null) {
-      return null;
-    }
-
-    return $PostmanAuthCopyWith<$Res>(_self.auth!, (value) {
-      return _then(_self.copyWith(auth: value));
-    });
   }
 }

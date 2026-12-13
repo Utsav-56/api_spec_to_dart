@@ -55,34 +55,43 @@ part 'postman_collection.freezed.dart';
 part 'postman_collection.g.dart';
 
 @freezed
-abstract class PostmanCollection with _$PostmanCollection {
-  const PostmanCollection._();
-
-  @jsonSerializable
-  const factory PostmanCollection({
-    /// info
-    @JsonKey(name: PostmanCollection.infoKey_) required PostmanInfo info,
-
-    /// item
-    @JsonKey(name: PostmanCollection.itemKey_) required List<PostmanItems> item,
-
-    /// event
-    @JsonKey(name: PostmanCollection.eventKey_) PostmanEventList? event,
-
-    /// variable
-    @JsonKey(name: PostmanCollection.variableKey_)
-    PostmanVariableList? variable,
-
-    /// auth
-    @JsonKey(name: PostmanCollection.authKey_) PostmanAuth? auth,
-
-    /// protocolProfileBehavior
-    @JsonKey(name: PostmanCollection.protocolProfileBehaviorKey_)
-    PostmanProtocolProfileBehavior? protocolProfileBehavior,
-  }) = _PostmanCollection;
+@jsonSerializable
+class PostmanCollection with _$PostmanCollection {
+  const PostmanCollection({
+    required this.info,
+    required this.item,
+    this.event,
+    this.variable,
+    this.auth,
+    this.protocolProfileBehavior,
+  });
 
   factory PostmanCollection.fromJson(Map<String, dynamic> json) =>
       _$PostmanCollectionFromJson(json);
+
+  /// info
+  @JsonKey(name: PostmanCollection.infoKey_)
+  final PostmanInfo info;
+
+  /// item
+  @JsonKey(name: PostmanCollection.itemKey_)
+  final List<PostmanItems> item;
+
+  /// event
+  @JsonKey(name: PostmanCollection.eventKey_)
+  final PostmanEventList? event;
+
+  /// variable
+  @JsonKey(name: PostmanCollection.variableKey_)
+  final PostmanVariableList? variable;
+
+  /// auth
+  @JsonKey(name: PostmanCollection.authKey_)
+  final PostmanAuth? auth;
+
+  /// protocolProfileBehavior
+  @JsonKey(name: PostmanCollection.protocolProfileBehaviorKey_)
+  final PostmanProtocolProfileBehavior? protocolProfileBehavior;
 
   static const String infoKey_ = 'info';
 
@@ -95,4 +104,6 @@ abstract class PostmanCollection with _$PostmanCollection {
   static const String authKey_ = 'auth';
 
   static const String protocolProfileBehaviorKey_ = 'protocolProfileBehavior';
+
+  Map<String, dynamic> toJson() => _$PostmanCollectionToJson(this);
 }

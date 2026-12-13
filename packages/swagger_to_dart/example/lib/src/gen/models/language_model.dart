@@ -8093,26 +8093,28 @@ part 'language_model.freezed.dart';
 part 'language_model.g.dart';
 
 @freezed
-abstract class LanguageModel with _$LanguageModel {
-  const LanguageModel._();
-
-  @jsonSerializable
-  const factory LanguageModel({
-    /// alpha2
-    @JsonKey(name: LanguageModel.alpha2Key_) String? alpha2,
-
-    /// name
-    @JsonKey(name: LanguageModel.nameKey_) String? name,
-
-    /// iso6393
-    @JsonKey(name: LanguageModel.iso6393Key_) Iso6393? iso6393,
-
-    /// iso6395
-    @JsonKey(name: LanguageModel.iso6395Key_) Iso6395? iso6395,
-  }) = _LanguageModel;
+@jsonSerializable
+class LanguageModel with _$LanguageModel {
+  const LanguageModel({this.alpha2, this.name, this.iso6393, this.iso6395});
 
   factory LanguageModel.fromJson(Map<String, dynamic> json) =>
       _$LanguageModelFromJson(json);
+
+  /// alpha2
+  @JsonKey(name: LanguageModel.alpha2Key_)
+  final String? alpha2;
+
+  /// name
+  @JsonKey(name: LanguageModel.nameKey_)
+  final String? name;
+
+  /// iso6393
+  @JsonKey(name: LanguageModel.iso6393Key_)
+  final Iso6393? iso6393;
+
+  /// iso6395
+  @JsonKey(name: LanguageModel.iso6395Key_)
+  final Iso6395? iso6395;
 
   static const String alpha2Key_ = 'alpha2';
 
@@ -8121,4 +8123,6 @@ abstract class LanguageModel with _$LanguageModel {
   static const String iso6393Key_ = 'iso639_3';
 
   static const String iso6395Key_ = 'iso639_5';
+
+  Map<String, dynamic> toJson() => _$LanguageModelToJson(this);
 }

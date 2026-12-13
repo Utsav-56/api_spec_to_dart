@@ -70,39 +70,53 @@ part 'postman_variable.freezed.dart';
 part 'postman_variable.g.dart';
 
 @freezed
-abstract class PostmanVariable with _$PostmanVariable {
-  const PostmanVariable._();
-
-  @jsonSerializable
-  const factory PostmanVariable({
-    /// id
-    @JsonKey(name: PostmanVariable.idKey_) String? id,
-
-    /// key
-    @JsonKey(name: PostmanVariable.keyKey_) String? key,
-
-    /// value
-    @JsonKey(name: PostmanVariable.valueKey_) dynamic value,
-
-    /// type
-    @JsonKey(name: PostmanVariable.typeKey_) PostmanVariableType? type,
-
-    /// name
-    @JsonKey(name: PostmanVariable.nameKey_) String? name,
-
-    /// description
-    @JsonKey(name: PostmanVariable.descriptionKey_)
-    PostmanDescription? description,
-
-    /// system
-    @Default(false) @JsonKey(name: PostmanVariable.systemKey_) bool system,
-
-    /// disabled
-    @Default(false) @JsonKey(name: PostmanVariable.disabledKey_) bool disabled,
-  }) = _PostmanVariable;
+@jsonSerializable
+class PostmanVariable with _$PostmanVariable {
+  const PostmanVariable({
+    this.id,
+    this.key,
+    this.value,
+    this.type,
+    this.name,
+    this.description,
+    this.system = false,
+    this.disabled = false,
+  });
 
   factory PostmanVariable.fromJson(Map<String, dynamic> json) =>
       _$PostmanVariableFromJson(json);
+
+  /// id
+  @JsonKey(name: PostmanVariable.idKey_)
+  final String? id;
+
+  /// key
+  @JsonKey(name: PostmanVariable.keyKey_)
+  final String? key;
+
+  /// value
+  @JsonKey(name: PostmanVariable.valueKey_)
+  final dynamic value;
+
+  /// type
+  @JsonKey(name: PostmanVariable.typeKey_)
+  final PostmanVariableType? type;
+
+  /// name
+  @JsonKey(name: PostmanVariable.nameKey_)
+  final String? name;
+
+  /// description
+  @JsonKey(name: PostmanVariable.descriptionKey_)
+  final PostmanDescription? description;
+
+  /// system
+  @JsonKey(name: PostmanVariable.systemKey_)
+  final bool system;
+
+  /// disabled
+  @JsonKey(name: PostmanVariable.disabledKey_)
+  final bool disabled;
 
   static const String idKey_ = 'id';
 
@@ -119,4 +133,6 @@ abstract class PostmanVariable with _$PostmanVariable {
   static const String systemKey_ = 'system';
 
   static const String disabledKey_ = 'disabled';
+
+  Map<String, dynamic> toJson() => _$PostmanVariableToJson(this);
 }

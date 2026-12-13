@@ -121,6 +121,7 @@ void main() {
           'noSuchMethod',
           'copyWith',
           'toJson',
+          'fromJson',
           'id',
         ]),
         {
@@ -130,6 +131,7 @@ void main() {
           'noSuchMethod': 'noSuchMethod2',
           'copyWith': 'copyWith2',
           'toJson': 'toJson2',
+          'fromJson': 'fromJson2',
           'id': 'id',
         },
       );

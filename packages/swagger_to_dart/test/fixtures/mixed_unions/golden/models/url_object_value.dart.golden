@@ -31,22 +31,24 @@ part 'url_object_value.freezed.dart';
 part 'url_object_value.g.dart';
 
 @freezed
-abstract class UrlObjectValue with _$UrlObjectValue {
-  const UrlObjectValue._();
-
-  @jsonSerializable
-  const factory UrlObjectValue({
-    /// raw
-    @JsonKey(name: UrlObjectValue.rawKey_) String? raw,
-
-    /// host
-    @JsonKey(name: UrlObjectValue.hostKey_) UrlObjectValueHost? host,
-  }) = _UrlObjectValue;
+@jsonSerializable
+class UrlObjectValue with _$UrlObjectValue {
+  const UrlObjectValue({this.raw, this.host});
 
   factory UrlObjectValue.fromJson(Map<String, dynamic> json) =>
       _$UrlObjectValueFromJson(json);
 
+  /// raw
+  @JsonKey(name: UrlObjectValue.rawKey_)
+  final String? raw;
+
+  /// host
+  @JsonKey(name: UrlObjectValue.hostKey_)
+  final UrlObjectValueHost? host;
+
   static const String rawKey_ = 'raw';
 
   static const String hostKey_ = 'host';
+
+  Map<String, dynamic> toJson() => _$UrlObjectValueToJson(this);
 }

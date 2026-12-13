@@ -23,27 +23,30 @@ part 'admin_login_body.freezed.dart';
 part 'admin_login_body.g.dart';
 
 @freezed
-abstract class AdminLoginBody with _$AdminLoginBody {
-  const AdminLoginBody._();
-
-  @jsonSerializable
-  const factory AdminLoginBody({
-    /// username
-    @JsonKey(name: AdminLoginBody.usernameKey_) String? username,
-
-    /// password
-    @JsonKey(name: AdminLoginBody.passwordKey_) String? password,
-
-    /// lang
-    @JsonKey(name: AdminLoginBody.langKey_) String? lang,
-  }) = _AdminLoginBody;
+@jsonSerializable
+class AdminLoginBody with _$AdminLoginBody {
+  const AdminLoginBody({this.username, this.password, this.lang});
 
   factory AdminLoginBody.fromJson(Map<String, dynamic> json) =>
       _$AdminLoginBodyFromJson(json);
+
+  /// username
+  @JsonKey(name: AdminLoginBody.usernameKey_)
+  final String? username;
+
+  /// password
+  @JsonKey(name: AdminLoginBody.passwordKey_)
+  final String? password;
+
+  /// lang
+  @JsonKey(name: AdminLoginBody.langKey_)
+  final String? lang;
 
   static const String usernameKey_ = 'username';
 
   static const String passwordKey_ = 'password';
 
   static const String langKey_ = 'lang';
+
+  Map<String, dynamic> toJson() => _$AdminLoginBodyToJson(this);
 }

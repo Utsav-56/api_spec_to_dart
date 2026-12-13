@@ -23,21 +23,23 @@ part 'node.freezed.dart';
 part 'node.g.dart';
 
 @freezed
-abstract class Node with _$Node {
-  const Node._();
-
-  @jsonSerializable
-  const factory Node({
-    /// value
-    @JsonKey(name: Node.valueKey_) String? value,
-
-    /// children
-    @JsonKey(name: Node.childrenKey_) List<Node>? children,
-  }) = _Node;
+@jsonSerializable
+class Node with _$Node {
+  const Node({this.value, this.children});
 
   factory Node.fromJson(Map<String, dynamic> json) => _$NodeFromJson(json);
+
+  /// value
+  @JsonKey(name: Node.valueKey_)
+  final String? value;
+
+  /// children
+  @JsonKey(name: Node.childrenKey_)
+  final List<Node>? children;
 
   static const String valueKey_ = 'value';
 
   static const String childrenKey_ = 'children';
+
+  Map<String, dynamic> toJson() => _$NodeToJson(this);
 }

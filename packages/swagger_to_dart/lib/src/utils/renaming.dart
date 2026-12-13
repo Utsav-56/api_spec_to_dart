@@ -80,6 +80,7 @@ const _modelMembers = {
   'noSuchMethod',
   'copyWith',
   'toJson',
+  'fromJson',
 };
 
 const _symbolNames = {

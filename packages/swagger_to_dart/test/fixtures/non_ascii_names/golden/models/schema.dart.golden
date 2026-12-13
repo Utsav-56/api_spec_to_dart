@@ -74,31 +74,42 @@ part 'schema.freezed.dart';
 part 'schema.g.dart';
 
 @freezed
-abstract class Schema with _$Schema {
-  const Schema._();
-
-  @jsonSerializable
-  const factory Schema({
-    /// name
-    @JsonKey(name: Schema.nameKey_) String? name,
-
-    /// color
-    @JsonKey(name: Schema.colorKey_) SchemaColor? color,
-
-    /// empty
-    @JsonKey(name: Schema.emptyKey_) SchemaEmpty? empty,
-
-    /// empty2
-    @JsonKey(name: Schema.empty2Key_) SchemaEmpty2? empty2,
-
-    /// empty3
-    @JsonKey(name: Schema.empty3Key_) SchemaEmpty3? empty3,
-
-    /// empty4
-    @JsonKey(name: Schema.empty4Key_) SchemaEmpty4? empty4,
-  }) = _Schema;
+@jsonSerializable
+class Schema with _$Schema {
+  const Schema({
+    this.name,
+    this.color,
+    this.empty,
+    this.empty2,
+    this.empty3,
+    this.empty4,
+  });
 
   factory Schema.fromJson(Map<String, dynamic> json) => _$SchemaFromJson(json);
+
+  /// name
+  @JsonKey(name: Schema.nameKey_)
+  final String? name;
+
+  /// color
+  @JsonKey(name: Schema.colorKey_)
+  final SchemaColor? color;
+
+  /// empty
+  @JsonKey(name: Schema.emptyKey_)
+  final SchemaEmpty? empty;
+
+  /// empty2
+  @JsonKey(name: Schema.empty2Key_)
+  final SchemaEmpty2? empty2;
+
+  /// empty3
+  @JsonKey(name: Schema.empty3Key_)
+  final SchemaEmpty3? empty3;
+
+  /// empty4
+  @JsonKey(name: Schema.empty4Key_)
+  final SchemaEmpty4? empty4;
 
   static const String nameKey_ = 'name';
 
@@ -111,4 +122,6 @@ abstract class Schema with _$Schema {
   static const String empty3Key_ = '_';
 
   static const String empty4Key_ = '\$';
+
+  Map<String, dynamic> toJson() => _$SchemaToJson(this);
 }

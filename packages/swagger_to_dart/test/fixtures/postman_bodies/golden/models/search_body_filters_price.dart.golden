@@ -17,17 +17,18 @@ part 'search_body_filters_price.freezed.dart';
 part 'search_body_filters_price.g.dart';
 
 @freezed
-abstract class SearchBodyFiltersPrice with _$SearchBodyFiltersPrice {
-  const SearchBodyFiltersPrice._();
-
-  @jsonSerializable
-  const factory SearchBodyFiltersPrice({
-    /// max
-    @JsonKey(name: SearchBodyFiltersPrice.maxKey_) double? max,
-  }) = _SearchBodyFiltersPrice;
+@jsonSerializable
+class SearchBodyFiltersPrice with _$SearchBodyFiltersPrice {
+  const SearchBodyFiltersPrice({this.max});
 
   factory SearchBodyFiltersPrice.fromJson(Map<String, dynamic> json) =>
       _$SearchBodyFiltersPriceFromJson(json);
 
+  /// max
+  @JsonKey(name: SearchBodyFiltersPrice.maxKey_)
+  final double? max;
+
   static const String maxKey_ = 'max';
+
+  Map<String, dynamic> toJson() => _$SearchBodyFiltersPriceToJson(this);
 }

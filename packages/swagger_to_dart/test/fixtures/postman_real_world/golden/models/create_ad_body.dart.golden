@@ -54,50 +54,73 @@ part 'create_ad_body.freezed.dart';
 part 'create_ad_body.g.dart';
 
 @freezed
-abstract class CreateAdBody with _$CreateAdBody {
-  const CreateAdBody._();
-
-  @jsonSerializable
-  const factory CreateAdBody({
-    /// title
-    @JsonKey(name: CreateAdBody.titleKey_) String? title,
-
-    /// description
-    @JsonKey(name: CreateAdBody.descriptionKey_) String? description,
-
-    /// categoryId
-    @JsonKey(name: CreateAdBody.categoryIdKey_) int? categoryId,
-
-    /// type
-    @JsonKey(name: CreateAdBody.typeKey_) String? type,
-
-    /// discountPercent
-    @JsonKey(name: CreateAdBody.discountPercentKey_) int? discountPercent,
-
-    /// newPrice
-    @JsonKey(name: CreateAdBody.newPriceKey_) int? newPrice,
-
-    /// currency
-    @JsonKey(name: CreateAdBody.currencyKey_) String? currency,
-
-    /// startDate
-    @JsonKey(name: CreateAdBody.startDateKey_) String? startDate,
-
-    /// activationPeriod
-    @JsonKey(name: CreateAdBody.activationPeriodKey_) int? activationPeriod,
-
-    /// startTime
-    @JsonKey(name: CreateAdBody.startTimeKey_) String? startTime,
-
-    /// endTime
-    @JsonKey(name: CreateAdBody.endTimeKey_) String? endTime,
-
-    /// images
-    @JsonKey(name: CreateAdBody.imagesKey_) List<MultipartFile>? images,
-  }) = _CreateAdBody;
+@jsonSerializable
+class CreateAdBody with _$CreateAdBody {
+  const CreateAdBody({
+    this.title,
+    this.description,
+    this.categoryId,
+    this.type,
+    this.discountPercent,
+    this.newPrice,
+    this.currency,
+    this.startDate,
+    this.activationPeriod,
+    this.startTime,
+    this.endTime,
+    this.images,
+  });
 
   factory CreateAdBody.fromJson(Map<String, dynamic> json) =>
       _$CreateAdBodyFromJson(json);
+
+  /// title
+  @JsonKey(name: CreateAdBody.titleKey_)
+  final String? title;
+
+  /// description
+  @JsonKey(name: CreateAdBody.descriptionKey_)
+  final String? description;
+
+  /// categoryId
+  @JsonKey(name: CreateAdBody.categoryIdKey_)
+  final int? categoryId;
+
+  /// type
+  @JsonKey(name: CreateAdBody.typeKey_)
+  final String? type;
+
+  /// discountPercent
+  @JsonKey(name: CreateAdBody.discountPercentKey_)
+  final int? discountPercent;
+
+  /// newPrice
+  @JsonKey(name: CreateAdBody.newPriceKey_)
+  final int? newPrice;
+
+  /// currency
+  @JsonKey(name: CreateAdBody.currencyKey_)
+  final String? currency;
+
+  /// startDate
+  @JsonKey(name: CreateAdBody.startDateKey_)
+  final String? startDate;
+
+  /// activationPeriod
+  @JsonKey(name: CreateAdBody.activationPeriodKey_)
+  final int? activationPeriod;
+
+  /// startTime
+  @JsonKey(name: CreateAdBody.startTimeKey_)
+  final String? startTime;
+
+  /// endTime
+  @JsonKey(name: CreateAdBody.endTimeKey_)
+  final String? endTime;
+
+  /// images
+  @JsonKey(name: CreateAdBody.imagesKey_)
+  final List<MultipartFile>? images;
 
   static const String titleKey_ = 'title';
 
@@ -122,4 +145,6 @@ abstract class CreateAdBody with _$CreateAdBody {
   static const String endTimeKey_ = 'end_time';
 
   static const String imagesKey_ = 'images';
+
+  Map<String, dynamic> toJson() => _$CreateAdBodyToJson(this);
 }

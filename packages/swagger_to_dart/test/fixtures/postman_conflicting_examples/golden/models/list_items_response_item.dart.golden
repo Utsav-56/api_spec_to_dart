@@ -35,28 +35,30 @@ part 'list_items_response_item.freezed.dart';
 part 'list_items_response_item.g.dart';
 
 @freezed
-abstract class ListItemsResponseItem with _$ListItemsResponseItem {
-  const ListItemsResponseItem._();
-
-  @jsonSerializable
-  const factory ListItemsResponseItem({
-    /// id
-    @JsonKey(name: ListItemsResponseItem.idKey_) dynamic id,
-
-    /// score
-    @JsonKey(name: ListItemsResponseItem.scoreKey_) double? score,
-
-    /// extra
-    @JsonKey(name: ListItemsResponseItem.extraKey_)
-    ListItemsResponseItemExtra? extra,
-  }) = _ListItemsResponseItem;
+@jsonSerializable
+class ListItemsResponseItem with _$ListItemsResponseItem {
+  const ListItemsResponseItem({this.id, this.score, this.extra});
 
   factory ListItemsResponseItem.fromJson(Map<String, dynamic> json) =>
       _$ListItemsResponseItemFromJson(json);
+
+  /// id
+  @JsonKey(name: ListItemsResponseItem.idKey_)
+  final dynamic id;
+
+  /// score
+  @JsonKey(name: ListItemsResponseItem.scoreKey_)
+  final double? score;
+
+  /// extra
+  @JsonKey(name: ListItemsResponseItem.extraKey_)
+  final ListItemsResponseItemExtra? extra;
 
   static const String idKey_ = 'id';
 
   static const String scoreKey_ = 'score';
 
   static const String extraKey_ = 'extra';
+
+  Map<String, dynamic> toJson() => _$ListItemsResponseItemToJson(this);
 }

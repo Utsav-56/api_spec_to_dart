@@ -55,34 +55,39 @@ part 'app_router_items_router_item_response.freezed.dart';
 part 'app_router_items_router_item_response.g.dart';
 
 @freezed
-abstract class AppRouterItemsRouterItemResponse
-    with _$AppRouterItemsRouterItemResponse {
-  const AppRouterItemsRouterItemResponse._();
-
-  @jsonSerializable
-  const factory AppRouterItemsRouterItemResponse({
-    /// id
-    @JsonKey(name: AppRouterItemsRouterItemResponse.idKey_) required int id,
-
-    /// name
-    @JsonKey(name: AppRouterItemsRouterItemResponse.nameKey_)
-    required String name,
-
-    /// description
-    @JsonKey(name: AppRouterItemsRouterItemResponse.descriptionKey_)
-    required String? description,
-
-    /// price
-    @JsonKey(name: AppRouterItemsRouterItemResponse.priceKey_)
-    required double price,
-
-    /// tax
-    @JsonKey(name: AppRouterItemsRouterItemResponse.taxKey_) double? tax,
-  }) = _AppRouterItemsRouterItemResponse;
+@jsonSerializable
+class AppRouterItemsRouterItemResponse with _$AppRouterItemsRouterItemResponse {
+  const AppRouterItemsRouterItemResponse({
+    required this.id,
+    required this.name,
+    required this.description,
+    required this.price,
+    this.tax,
+  });
 
   factory AppRouterItemsRouterItemResponse.fromJson(
     Map<String, dynamic> json,
   ) => _$AppRouterItemsRouterItemResponseFromJson(json);
+
+  /// id
+  @JsonKey(name: AppRouterItemsRouterItemResponse.idKey_)
+  final int id;
+
+  /// name
+  @JsonKey(name: AppRouterItemsRouterItemResponse.nameKey_)
+  final String name;
+
+  /// description
+  @JsonKey(name: AppRouterItemsRouterItemResponse.descriptionKey_)
+  final String? description;
+
+  /// price
+  @JsonKey(name: AppRouterItemsRouterItemResponse.priceKey_)
+  final double price;
+
+  /// tax
+  @JsonKey(name: AppRouterItemsRouterItemResponse.taxKey_)
+  final double? tax;
 
   static const String idKey_ = 'id';
 
@@ -93,4 +98,7 @@ abstract class AppRouterItemsRouterItemResponse
   static const String priceKey_ = 'price';
 
   static const String taxKey_ = 'tax';
+
+  Map<String, dynamic> toJson() =>
+      _$AppRouterItemsRouterItemResponseToJson(this);
 }

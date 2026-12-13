@@ -305,67 +305,98 @@ part 'request.freezed.dart';
 part 'request.g.dart';
 
 @freezed
-abstract class Request with _$Request {
-  const Request._();
-
-  @jsonSerializable
-  const factory Request({
-    /// url
-    @JsonKey(name: Request.urlKey_) required Url url,
-
-    /// owner
-    @JsonKey(name: Request.ownerKey_) RequestOwner? owner,
-
-    /// description
-    @JsonKey(name: Request.descriptionKey_) RequestDescription? description,
-
-    /// formdata
-    @JsonKey(name: Request.formdataKey_) List<FormParameter>? formdata,
-
-    /// segments
-    @JsonKey(name: Request.segmentsKey_) List<RequestSegmentsItem>? segments,
-
-    /// exec
-    @JsonKey(name: Request.execKey_) RequestExec? exec,
-
-    /// objectOrString
-    @JsonKey(name: Request.objectOrStringKey_)
-    RequestObjectOrString? objectOrString,
-
-    /// objectOrArray
-    @JsonKey(name: Request.objectOrArrayKey_)
-    RequestObjectOrArray? objectOrArray,
-
-    /// amount
-    @JsonKey(name: Request.amountKey_) RequestAmount? amount,
-
-    /// when
-    @JsonKey(name: Request.whenKey_) RequestWhen? when,
-
-    /// level
-    @JsonKey(name: Request.levelKey_) RequestLevel? level,
-
-    /// companion
-    @JsonKey(name: Request.companionKey_) RequestCompanion? companion,
-
-    /// animal
-    @JsonKey(name: Request.animalKey_) RequestAnimal? animal,
-
-    /// urls
-    @JsonKey(name: Request.urlsKey_) Map<String, Url>? urls,
-
-    /// link
-    @JsonKey(name: Request.linkKey_) RequestLink? link,
-
-    /// herd
-    @JsonKey(name: Request.herdKey_) PetsOrAnimalOrLevelUnion? herd,
-
-    /// target
-    @JsonKey(name: Request.targetKey_) UrlOrpetUnion? target,
-  }) = _Request;
+@jsonSerializable
+class Request with _$Request {
+  const Request({
+    required this.url,
+    this.owner,
+    this.description,
+    this.formdata,
+    this.segments,
+    this.exec,
+    this.objectOrString,
+    this.objectOrArray,
+    this.amount,
+    this.when,
+    this.level,
+    this.companion,
+    this.animal,
+    this.urls,
+    this.link,
+    this.herd,
+    this.target,
+  });
 
   factory Request.fromJson(Map<String, dynamic> json) =>
       _$RequestFromJson(json);
+
+  /// url
+  @JsonKey(name: Request.urlKey_)
+  final Url url;
+
+  /// owner
+  @JsonKey(name: Request.ownerKey_)
+  final RequestOwner? owner;
+
+  /// description
+  @JsonKey(name: Request.descriptionKey_)
+  final RequestDescription? description;
+
+  /// formdata
+  @JsonKey(name: Request.formdataKey_)
+  final List<FormParameter>? formdata;
+
+  /// segments
+  @JsonKey(name: Request.segmentsKey_)
+  final List<RequestSegmentsItem>? segments;
+
+  /// exec
+  @JsonKey(name: Request.execKey_)
+  final RequestExec? exec;
+
+  /// objectOrString
+  @JsonKey(name: Request.objectOrStringKey_)
+  final RequestObjectOrString? objectOrString;
+
+  /// objectOrArray
+  @JsonKey(name: Request.objectOrArrayKey_)
+  final RequestObjectOrArray? objectOrArray;
+
+  /// amount
+  @JsonKey(name: Request.amountKey_)
+  final RequestAmount? amount;
+
+  /// when
+  @JsonKey(name: Request.whenKey_)
+  final RequestWhen? when;
+
+  /// level
+  @JsonKey(name: Request.levelKey_)
+  final RequestLevel? level;
+
+  /// companion
+  @JsonKey(name: Request.companionKey_)
+  final RequestCompanion? companion;
+
+  /// animal
+  @JsonKey(name: Request.animalKey_)
+  final RequestAnimal? animal;
+
+  /// urls
+  @JsonKey(name: Request.urlsKey_)
+  final Map<String, Url>? urls;
+
+  /// link
+  @JsonKey(name: Request.linkKey_)
+  final RequestLink? link;
+
+  /// herd
+  @JsonKey(name: Request.herdKey_)
+  final PetsOrAnimalOrLevelUnion? herd;
+
+  /// target
+  @JsonKey(name: Request.targetKey_)
+  final UrlOrpetUnion? target;
 
   static const String urlKey_ = 'url';
 
@@ -400,4 +431,6 @@ abstract class Request with _$Request {
   static const String herdKey_ = 'herd';
 
   static const String targetKey_ = 'target';
+
+  Map<String, dynamic> toJson() => _$RequestToJson(this);
 }

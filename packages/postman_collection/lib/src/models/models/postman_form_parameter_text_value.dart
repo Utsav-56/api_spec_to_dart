@@ -38,37 +38,43 @@ part 'postman_form_parameter_text_value.freezed.dart';
 part 'postman_form_parameter_text_value.g.dart';
 
 @freezed
-abstract class PostmanFormParameterTextValue
-    with _$PostmanFormParameterTextValue {
-  const PostmanFormParameterTextValue._();
-
-  @jsonSerializable
-  const factory PostmanFormParameterTextValue({
-    /// key
-    @JsonKey(name: PostmanFormParameterTextValue.keyKey_) required String key,
-
-    /// value
-    @JsonKey(name: PostmanFormParameterTextValue.valueKey_) String? value,
-
-    /// disabled
-    @Default(false)
-    @JsonKey(name: PostmanFormParameterTextValue.disabledKey_)
-    bool disabled,
-
-    /// type
-    @JsonKey(name: PostmanFormParameterTextValue.typeKey_) String? type,
-
-    /// contentType
-    @JsonKey(name: PostmanFormParameterTextValue.contentTypeKey_)
-    String? contentType,
-
-    /// description
-    @JsonKey(name: PostmanFormParameterTextValue.descriptionKey_)
-    PostmanDescription? description,
-  }) = _PostmanFormParameterTextValue;
+@jsonSerializable
+class PostmanFormParameterTextValue with _$PostmanFormParameterTextValue {
+  const PostmanFormParameterTextValue({
+    required this.key,
+    this.value,
+    this.disabled = false,
+    this.type,
+    this.contentType,
+    this.description,
+  });
 
   factory PostmanFormParameterTextValue.fromJson(Map<String, dynamic> json) =>
       _$PostmanFormParameterTextValueFromJson(json);
+
+  /// key
+  @JsonKey(name: PostmanFormParameterTextValue.keyKey_)
+  final String key;
+
+  /// value
+  @JsonKey(name: PostmanFormParameterTextValue.valueKey_)
+  final String? value;
+
+  /// disabled
+  @JsonKey(name: PostmanFormParameterTextValue.disabledKey_)
+  final bool disabled;
+
+  /// type
+  @JsonKey(name: PostmanFormParameterTextValue.typeKey_)
+  final String? type;
+
+  /// contentType
+  @JsonKey(name: PostmanFormParameterTextValue.contentTypeKey_)
+  final String? contentType;
+
+  /// description
+  @JsonKey(name: PostmanFormParameterTextValue.descriptionKey_)
+  final PostmanDescription? description;
 
   static const String keyKey_ = 'key';
 
@@ -81,4 +87,6 @@ abstract class PostmanFormParameterTextValue
   static const String contentTypeKey_ = 'contentType';
 
   static const String descriptionKey_ = 'description';
+
+  Map<String, dynamic> toJson() => _$PostmanFormParameterTextValueToJson(this);
 }

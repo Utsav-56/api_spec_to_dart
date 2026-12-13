@@ -36,27 +36,30 @@ part 'search_body.freezed.dart';
 part 'search_body.g.dart';
 
 @freezed
-abstract class SearchBody with _$SearchBody {
-  const SearchBody._();
-
-  @jsonSerializable
-  const factory SearchBody({
-    /// query
-    @JsonKey(name: SearchBody.queryKey_) String? query,
-
-    /// filters
-    @JsonKey(name: SearchBody.filtersKey_) SearchBodyFilters? filters,
-
-    /// page
-    @JsonKey(name: SearchBody.pageKey_) int? page,
-  }) = _SearchBody;
+@jsonSerializable
+class SearchBody with _$SearchBody {
+  const SearchBody({this.query, this.filters, this.page});
 
   factory SearchBody.fromJson(Map<String, dynamic> json) =>
       _$SearchBodyFromJson(json);
+
+  /// query
+  @JsonKey(name: SearchBody.queryKey_)
+  final String? query;
+
+  /// filters
+  @JsonKey(name: SearchBody.filtersKey_)
+  final SearchBodyFilters? filters;
+
+  /// page
+  @JsonKey(name: SearchBody.pageKey_)
+  final int? page;
 
   static const String queryKey_ = 'query';
 
   static const String filtersKey_ = 'filters';
 
   static const String pageKey_ = 'page';
+
+  Map<String, dynamic> toJson() => _$SearchBodyToJson(this);
 }

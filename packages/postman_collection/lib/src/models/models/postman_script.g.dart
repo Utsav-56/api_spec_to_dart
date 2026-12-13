@@ -6,8 +6,8 @@ part of 'postman_script.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_PostmanScript _$PostmanScriptFromJson(Map<String, dynamic> json) =>
-    _PostmanScript(
+PostmanScript _$PostmanScriptFromJson(Map<String, dynamic> json) =>
+    PostmanScript(
       id: json['id'] as String?,
       type: json['type'] as String?,
       exec: json['exec'] == null
@@ -17,7 +17,7 @@ _PostmanScript _$PostmanScriptFromJson(Map<String, dynamic> json) =>
       name: json['name'] as String?,
     );
 
-Map<String, dynamic> _$PostmanScriptToJson(_PostmanScript instance) =>
+Map<String, dynamic> _$PostmanScriptToJson(PostmanScript instance) =>
     <String, dynamic>{
       'id': ?instance.id,
       'type': ?instance.type,

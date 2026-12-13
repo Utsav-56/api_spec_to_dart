@@ -17,17 +17,18 @@ part 'login_response.freezed.dart';
 part 'login_response.g.dart';
 
 @freezed
-abstract class LoginResponse with _$LoginResponse {
-  const LoginResponse._();
-
-  @jsonSerializable
-  const factory LoginResponse({
-    /// expiresIn
-    @JsonKey(name: LoginResponse.expiresInKey_) int? expiresIn,
-  }) = _LoginResponse;
+@jsonSerializable
+class LoginResponse with _$LoginResponse {
+  const LoginResponse({this.expiresIn});
 
   factory LoginResponse.fromJson(Map<String, dynamic> json) =>
       _$LoginResponseFromJson(json);
 
+  /// expiresIn
+  @JsonKey(name: LoginResponse.expiresInKey_)
+  final int? expiresIn;
+
   static const String expiresInKey_ = 'expiresIn';
+
+  Map<String, dynamic> toJson() => _$LoginResponseToJson(this);
 }

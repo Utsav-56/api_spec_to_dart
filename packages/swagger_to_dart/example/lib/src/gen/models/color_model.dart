@@ -23,17 +23,18 @@ part 'color_model.freezed.dart';
 part 'color_model.g.dart';
 
 @freezed
-abstract class ColorModel with _$ColorModel {
-  const ColorModel._();
-
-  @jsonSerializable
-  const factory ColorModel({
-    /// color
-    @JsonKey(name: ColorModel.colorKey_) required Color color,
-  }) = _ColorModel;
+@jsonSerializable
+class ColorModel with _$ColorModel {
+  const ColorModel({required this.color});
 
   factory ColorModel.fromJson(Map<String, dynamic> json) =>
       _$ColorModelFromJson(json);
 
+  /// color
+  @JsonKey(name: ColorModel.colorKey_)
+  final Color color;
+
   static const String colorKey_ = 'color';
+
+  Map<String, dynamic> toJson() => _$ColorModelToJson(this);
 }

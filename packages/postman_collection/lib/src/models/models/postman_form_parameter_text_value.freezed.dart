@@ -14,30 +14,6 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$PostmanFormParameterTextValue {
-  /// key
-  @JsonKey(name: PostmanFormParameterTextValue.keyKey_)
-  String get key;
-
-  /// value
-  @JsonKey(name: PostmanFormParameterTextValue.valueKey_)
-  String? get value;
-
-  /// disabled
-  @JsonKey(name: PostmanFormParameterTextValue.disabledKey_)
-  bool get disabled;
-
-  /// type
-  @JsonKey(name: PostmanFormParameterTextValue.typeKey_)
-  String? get type;
-
-  /// contentType
-  @JsonKey(name: PostmanFormParameterTextValue.contentTypeKey_)
-  String? get contentType;
-
-  /// description
-  @JsonKey(name: PostmanFormParameterTextValue.descriptionKey_)
-  PostmanDescription? get description;
-
   /// Create a copy of PostmanFormParameterTextValue
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -47,9 +23,6 @@ mixin _$PostmanFormParameterTextValue {
       _$PostmanFormParameterTextValueCopyWithImpl<
         PostmanFormParameterTextValue
       >(this as PostmanFormParameterTextValue, _$identity);
-
-  /// Serializes this PostmanFormParameterTextValue to a JSON map.
-  Map<String, dynamic> toJson();
 
   @override
   bool operator ==(Object other) {
@@ -99,13 +72,11 @@ abstract mixin class $PostmanFormParameterTextValueCopyWith<$Res> {
   ) = _$PostmanFormParameterTextValueCopyWithImpl;
   @useResult
   $Res call({
-    @JsonKey(name: PostmanFormParameterTextValue.keyKey_) String key,
-    @JsonKey(name: PostmanFormParameterTextValue.valueKey_) String? value,
-    @JsonKey(name: PostmanFormParameterTextValue.disabledKey_) bool disabled,
-    @JsonKey(name: PostmanFormParameterTextValue.typeKey_) String? type,
-    @JsonKey(name: PostmanFormParameterTextValue.contentTypeKey_)
+    String key,
+    String? value,
+    bool disabled,
+    String? type,
     String? contentType,
-    @JsonKey(name: PostmanFormParameterTextValue.descriptionKey_)
     PostmanDescription? description,
   });
 }
@@ -177,14 +148,9 @@ extension PostmanFormParameterTextValuePatterns
   /// ```
 
   @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>(
-    TResult Function(_PostmanFormParameterTextValue value)? $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanFormParameterTextValue() when $default != null:
-        return $default(_that);
       case _:
         return orElse();
     }
@@ -204,13 +170,9 @@ extension PostmanFormParameterTextValuePatterns
   /// ```
 
   @optionalTypeArgs
-  TResult map<TResult extends Object?>(
-    TResult Function(_PostmanFormParameterTextValue value) $default,
-  ) {
+  TResult map<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanFormParameterTextValue():
-        return $default(_that);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -229,13 +191,9 @@ extension PostmanFormParameterTextValuePatterns
   /// ```
 
   @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>(
-    TResult? Function(_PostmanFormParameterTextValue value)? $default,
-  ) {
+  TResult? mapOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanFormParameterTextValue() when $default != null:
-        return $default(_that);
       case _:
         return null;
     }
@@ -254,31 +212,9 @@ extension PostmanFormParameterTextValuePatterns
   /// ```
 
   @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanFormParameterTextValue.keyKey_) String key,
-      @JsonKey(name: PostmanFormParameterTextValue.valueKey_) String? value,
-      @JsonKey(name: PostmanFormParameterTextValue.disabledKey_) bool disabled,
-      @JsonKey(name: PostmanFormParameterTextValue.typeKey_) String? type,
-      @JsonKey(name: PostmanFormParameterTextValue.contentTypeKey_)
-      String? contentType,
-      @JsonKey(name: PostmanFormParameterTextValue.descriptionKey_)
-      PostmanDescription? description,
-    )?
-    $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanFormParameterTextValue() when $default != null:
-        return $default(
-          _that.key,
-          _that.value,
-          _that.disabled,
-          _that.type,
-          _that.contentType,
-          _that.description,
-        );
       case _:
         return orElse();
     }
@@ -298,30 +234,9 @@ extension PostmanFormParameterTextValuePatterns
   /// ```
 
   @optionalTypeArgs
-  TResult when<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanFormParameterTextValue.keyKey_) String key,
-      @JsonKey(name: PostmanFormParameterTextValue.valueKey_) String? value,
-      @JsonKey(name: PostmanFormParameterTextValue.disabledKey_) bool disabled,
-      @JsonKey(name: PostmanFormParameterTextValue.typeKey_) String? type,
-      @JsonKey(name: PostmanFormParameterTextValue.contentTypeKey_)
-      String? contentType,
-      @JsonKey(name: PostmanFormParameterTextValue.descriptionKey_)
-      PostmanDescription? description,
-    )
-    $default,
-  ) {
+  TResult when<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanFormParameterTextValue():
-        return $default(
-          _that.key,
-          _that.value,
-          _that.disabled,
-          _that.type,
-          _that.contentType,
-          _that.description,
-        );
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -340,204 +255,11 @@ extension PostmanFormParameterTextValuePatterns
   /// ```
 
   @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-      @JsonKey(name: PostmanFormParameterTextValue.keyKey_) String key,
-      @JsonKey(name: PostmanFormParameterTextValue.valueKey_) String? value,
-      @JsonKey(name: PostmanFormParameterTextValue.disabledKey_) bool disabled,
-      @JsonKey(name: PostmanFormParameterTextValue.typeKey_) String? type,
-      @JsonKey(name: PostmanFormParameterTextValue.contentTypeKey_)
-      String? contentType,
-      @JsonKey(name: PostmanFormParameterTextValue.descriptionKey_)
-      PostmanDescription? description,
-    )?
-    $default,
-  ) {
+  TResult? whenOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanFormParameterTextValue() when $default != null:
-        return $default(
-          _that.key,
-          _that.value,
-          _that.disabled,
-          _that.type,
-          _that.contentType,
-          _that.description,
-        );
       case _:
         return null;
     }
-  }
-}
-
-/// @nodoc
-
-@jsonSerializable
-class _PostmanFormParameterTextValue extends PostmanFormParameterTextValue {
-  const _PostmanFormParameterTextValue({
-    @JsonKey(name: PostmanFormParameterTextValue.keyKey_) required this.key,
-    @JsonKey(name: PostmanFormParameterTextValue.valueKey_) this.value,
-    @JsonKey(name: PostmanFormParameterTextValue.disabledKey_)
-    this.disabled = false,
-    @JsonKey(name: PostmanFormParameterTextValue.typeKey_) this.type,
-    @JsonKey(name: PostmanFormParameterTextValue.contentTypeKey_)
-    this.contentType,
-    @JsonKey(name: PostmanFormParameterTextValue.descriptionKey_)
-    this.description,
-  }) : super._();
-  factory _PostmanFormParameterTextValue.fromJson(Map<String, dynamic> json) =>
-      _$PostmanFormParameterTextValueFromJson(json);
-
-  /// key
-  @override
-  @JsonKey(name: PostmanFormParameterTextValue.keyKey_)
-  final String key;
-
-  /// value
-  @override
-  @JsonKey(name: PostmanFormParameterTextValue.valueKey_)
-  final String? value;
-
-  /// disabled
-  @override
-  @JsonKey(name: PostmanFormParameterTextValue.disabledKey_)
-  final bool disabled;
-
-  /// type
-  @override
-  @JsonKey(name: PostmanFormParameterTextValue.typeKey_)
-  final String? type;
-
-  /// contentType
-  @override
-  @JsonKey(name: PostmanFormParameterTextValue.contentTypeKey_)
-  final String? contentType;
-
-  /// description
-  @override
-  @JsonKey(name: PostmanFormParameterTextValue.descriptionKey_)
-  final PostmanDescription? description;
-
-  /// Create a copy of PostmanFormParameterTextValue
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  _$PostmanFormParameterTextValueCopyWith<_PostmanFormParameterTextValue>
-  get copyWith =>
-      __$PostmanFormParameterTextValueCopyWithImpl<
-        _PostmanFormParameterTextValue
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$PostmanFormParameterTextValueToJson(this);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _PostmanFormParameterTextValue &&
-            (identical(other.key, key) || other.key == key) &&
-            (identical(other.value, value) || other.value == value) &&
-            (identical(other.disabled, disabled) ||
-                other.disabled == disabled) &&
-            (identical(other.type, type) || other.type == type) &&
-            (identical(other.contentType, contentType) ||
-                other.contentType == contentType) &&
-            (identical(other.description, description) ||
-                other.description == description));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode {
-    return Object.hash(
-      runtimeType,
-      key,
-      value,
-      disabled,
-      type,
-      contentType,
-      description,
-    );
-  }
-
-  @override
-  String toString() {
-    return 'PostmanFormParameterTextValue(key: $key, value: $value, disabled: $disabled, type: $type, contentType: $contentType, description: $description)';
-  }
-}
-
-/// @nodoc
-abstract mixin class _$PostmanFormParameterTextValueCopyWith<$Res>
-    implements $PostmanFormParameterTextValueCopyWith<$Res> {
-  factory _$PostmanFormParameterTextValueCopyWith(
-    _PostmanFormParameterTextValue value,
-    $Res Function(_PostmanFormParameterTextValue) _then,
-  ) = __$PostmanFormParameterTextValueCopyWithImpl;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: PostmanFormParameterTextValue.keyKey_) String key,
-    @JsonKey(name: PostmanFormParameterTextValue.valueKey_) String? value,
-    @JsonKey(name: PostmanFormParameterTextValue.disabledKey_) bool disabled,
-    @JsonKey(name: PostmanFormParameterTextValue.typeKey_) String? type,
-    @JsonKey(name: PostmanFormParameterTextValue.contentTypeKey_)
-    String? contentType,
-    @JsonKey(name: PostmanFormParameterTextValue.descriptionKey_)
-    PostmanDescription? description,
-  });
-}
-
-/// @nodoc
-class __$PostmanFormParameterTextValueCopyWithImpl<$Res>
-    implements _$PostmanFormParameterTextValueCopyWith<$Res> {
-  __$PostmanFormParameterTextValueCopyWithImpl(this._self, this._then);
-
-  final _PostmanFormParameterTextValue _self;
-  final $Res Function(_PostmanFormParameterTextValue) _then;
-
-  /// Create a copy of PostmanFormParameterTextValue
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $Res call({
-    Object? key = null,
-    Object? value = freezed,
-    Object? disabled = null,
-    Object? type = freezed,
-    Object? contentType = freezed,
-    Object? description = freezed,
-  }) {
-    return _then(
-      _PostmanFormParameterTextValue(
-        key: null == key
-            ? _self.key
-            : key // ignore: cast_nullable_to_non_nullable
-                  as String,
-        value: freezed == value
-            ? _self.value
-            : value // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        disabled: null == disabled
-            ? _self.disabled
-            : disabled // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        type: freezed == type
-            ? _self.type
-            : type // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        contentType: freezed == contentType
-            ? _self.contentType
-            : contentType // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        description: freezed == description
-            ? _self.description
-            : description // ignore: cast_nullable_to_non_nullable
-                  as PostmanDescription?,
-      ),
-    );
   }
 }

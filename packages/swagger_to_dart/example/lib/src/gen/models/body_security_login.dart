@@ -66,32 +66,43 @@ part 'body_security_login.freezed.dart';
 part 'body_security_login.g.dart';
 
 @freezed
-abstract class BodySecurityLogin with _$BodySecurityLogin {
-  const BodySecurityLogin._();
-
-  @jsonSerializable
-  const factory BodySecurityLogin({
-    /// grantType
-    @JsonKey(name: BodySecurityLogin.grantTypeKey_) String? grantType,
-
-    /// username
-    @JsonKey(name: BodySecurityLogin.usernameKey_) required String username,
-
-    /// password
-    @JsonKey(name: BodySecurityLogin.passwordKey_) required String password,
-
-    /// scope
-    @Default('') @JsonKey(name: BodySecurityLogin.scopeKey_) String scope,
-
-    /// clientId
-    @JsonKey(name: BodySecurityLogin.clientIdKey_) String? clientId,
-
-    /// clientSecret
-    @JsonKey(name: BodySecurityLogin.clientSecretKey_) String? clientSecret,
-  }) = _BodySecurityLogin;
+@jsonSerializable
+class BodySecurityLogin with _$BodySecurityLogin {
+  const BodySecurityLogin({
+    this.grantType,
+    required this.username,
+    required this.password,
+    this.scope = '',
+    this.clientId,
+    this.clientSecret,
+  });
 
   factory BodySecurityLogin.fromJson(Map<String, dynamic> json) =>
       _$BodySecurityLoginFromJson(json);
+
+  /// grantType
+  @JsonKey(name: BodySecurityLogin.grantTypeKey_)
+  final String? grantType;
+
+  /// username
+  @JsonKey(name: BodySecurityLogin.usernameKey_)
+  final String username;
+
+  /// password
+  @JsonKey(name: BodySecurityLogin.passwordKey_)
+  final String password;
+
+  /// scope
+  @JsonKey(name: BodySecurityLogin.scopeKey_)
+  final String scope;
+
+  /// clientId
+  @JsonKey(name: BodySecurityLogin.clientIdKey_)
+  final String? clientId;
+
+  /// clientSecret
+  @JsonKey(name: BodySecurityLogin.clientSecretKey_)
+  final String? clientSecret;
 
   static const String grantTypeKey_ = 'grant_type';
 
@@ -104,4 +115,6 @@ abstract class BodySecurityLogin with _$BodySecurityLogin {
   static const String clientIdKey_ = 'client_id';
 
   static const String clientSecretKey_ = 'client_secret';
+
+  Map<String, dynamic> toJson() => _$BodySecurityLoginToJson(this);
 }

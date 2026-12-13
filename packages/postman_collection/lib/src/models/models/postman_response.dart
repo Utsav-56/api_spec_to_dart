@@ -77,42 +77,58 @@ part 'postman_response.freezed.dart';
 part 'postman_response.g.dart';
 
 @freezed
-abstract class PostmanResponse with _$PostmanResponse {
-  const PostmanResponse._();
-
-  @jsonSerializable
-  const factory PostmanResponse({
-    /// id
-    @JsonKey(name: PostmanResponse.idKey_) String? id,
-
-    /// originalRequest
-    @JsonKey(name: PostmanResponse.originalRequestKey_)
-    PostmanRequest? originalRequest,
-
-    /// responseTime
-    @JsonKey(name: PostmanResponse.responseTimeKey_) dynamic responseTime,
-
-    /// timings
-    @JsonKey(name: PostmanResponse.timingsKey_) Map<String, dynamic>? timings,
-
-    /// header
-    @JsonKey(name: PostmanResponse.headerKey_) PostmanHeaders? header,
-
-    /// cookie
-    @JsonKey(name: PostmanResponse.cookieKey_) List<PostmanCookie>? cookie,
-
-    /// body
-    @JsonKey(name: PostmanResponse.bodyKey_) String? body,
-
-    /// status
-    @JsonKey(name: PostmanResponse.statusKey_) String? status,
-
-    /// code
-    @JsonKey(name: PostmanResponse.codeKey_) int? code,
-  }) = _PostmanResponse;
+@jsonSerializable
+class PostmanResponse with _$PostmanResponse {
+  const PostmanResponse({
+    this.id,
+    this.originalRequest,
+    this.responseTime,
+    this.timings,
+    this.header,
+    this.cookie,
+    this.body,
+    this.status,
+    this.code,
+  });
 
   factory PostmanResponse.fromJson(Map<String, dynamic> json) =>
       _$PostmanResponseFromJson(json);
+
+  /// id
+  @JsonKey(name: PostmanResponse.idKey_)
+  final String? id;
+
+  /// originalRequest
+  @JsonKey(name: PostmanResponse.originalRequestKey_)
+  final PostmanRequest? originalRequest;
+
+  /// responseTime
+  @JsonKey(name: PostmanResponse.responseTimeKey_)
+  final dynamic responseTime;
+
+  /// timings
+  @JsonKey(name: PostmanResponse.timingsKey_)
+  final Map<String, dynamic>? timings;
+
+  /// header
+  @JsonKey(name: PostmanResponse.headerKey_)
+  final PostmanHeaders? header;
+
+  /// cookie
+  @JsonKey(name: PostmanResponse.cookieKey_)
+  final List<PostmanCookie>? cookie;
+
+  /// body
+  @JsonKey(name: PostmanResponse.bodyKey_)
+  final String? body;
+
+  /// status
+  @JsonKey(name: PostmanResponse.statusKey_)
+  final String? status;
+
+  /// code
+  @JsonKey(name: PostmanResponse.codeKey_)
+  final int? code;
 
   static const String idKey_ = 'id';
 
@@ -131,4 +147,6 @@ abstract class PostmanResponse with _$PostmanResponse {
   static const String statusKey_ = 'status';
 
   static const String codeKey_ = 'code';
+
+  Map<String, dynamic> toJson() => _$PostmanResponseToJson(this);
 }

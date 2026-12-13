@@ -20,21 +20,23 @@ part 'person.freezed.dart';
 part 'person.g.dart';
 
 @freezed
-abstract class Person with _$Person {
-  const Person._();
-
-  @jsonSerializable
-  const factory Person({
-    /// id
-    @JsonKey(name: Person.idKey_) int? id,
-
-    /// name
-    @JsonKey(name: Person.nameKey_) String? name,
-  }) = _Person;
+@jsonSerializable
+class Person with _$Person {
+  const Person({this.id, this.name});
 
   factory Person.fromJson(Map<String, dynamic> json) => _$PersonFromJson(json);
+
+  /// id
+  @JsonKey(name: Person.idKey_)
+  final int? id;
+
+  /// name
+  @JsonKey(name: Person.nameKey_)
+  final String? name;
 
   static const String idKey_ = 'id';
 
   static const String nameKey_ = 'name';
+
+  Map<String, dynamic> toJson() => _$PersonToJson(this);
 }

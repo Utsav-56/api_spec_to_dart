@@ -17,19 +17,20 @@ part 'not_yet_get_all_service_locations_body.freezed.dart';
 part 'not_yet_get_all_service_locations_body.g.dart';
 
 @freezed
-abstract class NotYetGetAllServiceLocationsBody
-    with _$NotYetGetAllServiceLocationsBody {
-  const NotYetGetAllServiceLocationsBody._();
-
-  @jsonSerializable
-  const factory NotYetGetAllServiceLocationsBody({
-    /// lang
-    @JsonKey(name: NotYetGetAllServiceLocationsBody.langKey_) String? lang,
-  }) = _NotYetGetAllServiceLocationsBody;
+@jsonSerializable
+class NotYetGetAllServiceLocationsBody with _$NotYetGetAllServiceLocationsBody {
+  const NotYetGetAllServiceLocationsBody({this.lang});
 
   factory NotYetGetAllServiceLocationsBody.fromJson(
     Map<String, dynamic> json,
   ) => _$NotYetGetAllServiceLocationsBodyFromJson(json);
 
+  /// lang
+  @JsonKey(name: NotYetGetAllServiceLocationsBody.langKey_)
+  final String? lang;
+
   static const String langKey_ = 'lang';
+
+  Map<String, dynamic> toJson() =>
+      _$NotYetGetAllServiceLocationsBodyToJson(this);
 }

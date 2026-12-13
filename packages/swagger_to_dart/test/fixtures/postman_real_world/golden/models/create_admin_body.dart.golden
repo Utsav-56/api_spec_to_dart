@@ -32,29 +32,38 @@ part 'create_admin_body.freezed.dart';
 part 'create_admin_body.g.dart';
 
 @freezed
-abstract class CreateAdminBody with _$CreateAdminBody {
-  const CreateAdminBody._();
-
-  @jsonSerializable
-  const factory CreateAdminBody({
-    /// username
-    @JsonKey(name: CreateAdminBody.usernameKey_) String? username,
-
-    /// password
-    @JsonKey(name: CreateAdminBody.passwordKey_) String? password,
-
-    /// email
-    @JsonKey(name: CreateAdminBody.emailKey_) String? email,
-
-    /// accountId
-    @JsonKey(name: CreateAdminBody.accountIdKey_) int? accountId,
-
-    /// roles
-    @JsonKey(name: CreateAdminBody.rolesKey_) List<int>? roles,
-  }) = _CreateAdminBody;
+@jsonSerializable
+class CreateAdminBody with _$CreateAdminBody {
+  const CreateAdminBody({
+    this.username,
+    this.password,
+    this.email,
+    this.accountId,
+    this.roles,
+  });
 
   factory CreateAdminBody.fromJson(Map<String, dynamic> json) =>
       _$CreateAdminBodyFromJson(json);
+
+  /// username
+  @JsonKey(name: CreateAdminBody.usernameKey_)
+  final String? username;
+
+  /// password
+  @JsonKey(name: CreateAdminBody.passwordKey_)
+  final String? password;
+
+  /// email
+  @JsonKey(name: CreateAdminBody.emailKey_)
+  final String? email;
+
+  /// accountId
+  @JsonKey(name: CreateAdminBody.accountIdKey_)
+  final int? accountId;
+
+  /// roles
+  @JsonKey(name: CreateAdminBody.rolesKey_)
+  final List<int>? roles;
 
   static const String usernameKey_ = 'username';
 
@@ -65,4 +74,6 @@ abstract class CreateAdminBody with _$CreateAdminBody {
   static const String accountIdKey_ = 'account_id';
 
   static const String rolesKey_ = 'roles';
+
+  Map<String, dynamic> toJson() => _$CreateAdminBodyToJson(this);
 }

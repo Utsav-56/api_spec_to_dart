@@ -21,22 +21,24 @@ part 'login_body.freezed.dart';
 part 'login_body.g.dart';
 
 @freezed
-abstract class LoginBody with _$LoginBody {
-  const LoginBody._();
-
-  @jsonSerializable
-  const factory LoginBody({
-    /// username
-    @JsonKey(name: LoginBody.usernameKey_) String? username,
-
-    /// avatar
-    @JsonKey(name: LoginBody.avatarKey_) MultipartFile? avatar,
-  }) = _LoginBody;
+@jsonSerializable
+class LoginBody with _$LoginBody {
+  const LoginBody({this.username, this.avatar});
 
   factory LoginBody.fromJson(Map<String, dynamic> json) =>
       _$LoginBodyFromJson(json);
 
+  /// username
+  @JsonKey(name: LoginBody.usernameKey_)
+  final String? username;
+
+  /// avatar
+  @JsonKey(name: LoginBody.avatarKey_)
+  final MultipartFile? avatar;
+
   static const String usernameKey_ = 'username';
 
   static const String avatarKey_ = 'avatar';
+
+  Map<String, dynamic> toJson() => _$LoginBodyToJson(this);
 }

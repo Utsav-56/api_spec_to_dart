@@ -46,36 +46,43 @@ part 'form_parameter_file_value.freezed.dart';
 part 'form_parameter_file_value.g.dart';
 
 @freezed
-abstract class FormParameterFileValue with _$FormParameterFileValue {
-  const FormParameterFileValue._();
-
-  @jsonSerializable
-  const factory FormParameterFileValue({
-    /// key
-    @JsonKey(name: FormParameterFileValue.keyKey_) required String key,
-
-    /// src
-    @JsonKey(name: FormParameterFileValue.srcKey_)
-    FormParameterFileValueSrc? src,
-
-    /// disabled
-    @Default(false)
-    @JsonKey(name: FormParameterFileValue.disabledKey_)
-    bool disabled,
-
-    /// type
-    @JsonKey(name: FormParameterFileValue.typeKey_) String? type,
-
-    /// contentType
-    @JsonKey(name: FormParameterFileValue.contentTypeKey_) String? contentType,
-
-    /// description
-    @JsonKey(name: FormParameterFileValue.descriptionKey_)
-    Description? description,
-  }) = _FormParameterFileValue;
+@jsonSerializable
+class FormParameterFileValue with _$FormParameterFileValue {
+  const FormParameterFileValue({
+    required this.key,
+    this.src,
+    this.disabled = false,
+    this.type,
+    this.contentType,
+    this.description,
+  });
 
   factory FormParameterFileValue.fromJson(Map<String, dynamic> json) =>
       _$FormParameterFileValueFromJson(json);
+
+  /// key
+  @JsonKey(name: FormParameterFileValue.keyKey_)
+  final String key;
+
+  /// src
+  @JsonKey(name: FormParameterFileValue.srcKey_)
+  final FormParameterFileValueSrc? src;
+
+  /// disabled
+  @JsonKey(name: FormParameterFileValue.disabledKey_)
+  final bool disabled;
+
+  /// type
+  @JsonKey(name: FormParameterFileValue.typeKey_)
+  final String? type;
+
+  /// contentType
+  @JsonKey(name: FormParameterFileValue.contentTypeKey_)
+  final String? contentType;
+
+  /// description
+  @JsonKey(name: FormParameterFileValue.descriptionKey_)
+  final Description? description;
 
   static const String keyKey_ = 'key';
 
@@ -88,4 +95,6 @@ abstract class FormParameterFileValue with _$FormParameterFileValue {
   static const String contentTypeKey_ = 'contentType';
 
   static const String descriptionKey_ = 'description';
+
+  Map<String, dynamic> toJson() => _$FormParameterFileValueToJson(this);
 }

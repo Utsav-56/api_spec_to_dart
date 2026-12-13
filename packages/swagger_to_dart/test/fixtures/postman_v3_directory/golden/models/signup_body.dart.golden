@@ -20,22 +20,24 @@ part 'signup_body.freezed.dart';
 part 'signup_body.g.dart';
 
 @freezed
-abstract class SignupBody with _$SignupBody {
-  const SignupBody._();
-
-  @jsonSerializable
-  const factory SignupBody({
-    /// email
-    @JsonKey(name: SignupBody.emailKey_) String? email,
-
-    /// password
-    @JsonKey(name: SignupBody.passwordKey_) String? password,
-  }) = _SignupBody;
+@jsonSerializable
+class SignupBody with _$SignupBody {
+  const SignupBody({this.email, this.password});
 
   factory SignupBody.fromJson(Map<String, dynamic> json) =>
       _$SignupBodyFromJson(json);
 
+  /// email
+  @JsonKey(name: SignupBody.emailKey_)
+  final String? email;
+
+  /// password
+  @JsonKey(name: SignupBody.passwordKey_)
+  final String? password;
+
   static const String emailKey_ = 'email';
 
   static const String passwordKey_ = 'password';
+
+  Map<String, dynamic> toJson() => _$SignupBodyToJson(this);
 }

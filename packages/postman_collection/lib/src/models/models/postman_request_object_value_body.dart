@@ -159,47 +159,53 @@ part 'postman_request_object_value_body.freezed.dart';
 part 'postman_request_object_value_body.g.dart';
 
 @freezed
-abstract class PostmanRequestObjectValueBody
-    with _$PostmanRequestObjectValueBody {
-  const PostmanRequestObjectValueBody._();
-
-  @jsonSerializable
-  const factory PostmanRequestObjectValueBody({
-    /// mode
-    @JsonKey(name: PostmanRequestObjectValueBody.modeKey_)
-    PostmanRequestObjectValueBodyMode? mode,
-
-    /// raw
-    @JsonKey(name: PostmanRequestObjectValueBody.rawKey_) String? raw,
-
-    /// graphql
-    @JsonKey(name: PostmanRequestObjectValueBody.graphqlKey_)
-    Map<String, dynamic>? graphql,
-
-    /// urlencoded
-    @JsonKey(name: PostmanRequestObjectValueBody.urlencodedKey_)
-    List<PostmanUrlEncodedParameter>? urlencoded,
-
-    /// formdata
-    @JsonKey(name: PostmanRequestObjectValueBody.formdataKey_)
-    List<PostmanFormParameter>? formdata,
-
-    /// file
-    @JsonKey(name: PostmanRequestObjectValueBody.fileKey_)
-    PostmanRequestObjectValueBodyFile? file,
-
-    /// options
-    @JsonKey(name: PostmanRequestObjectValueBody.optionsKey_)
-    Map<String, dynamic>? options,
-
-    /// disabled
-    @Default(false)
-    @JsonKey(name: PostmanRequestObjectValueBody.disabledKey_)
-    bool disabled,
-  }) = _PostmanRequestObjectValueBody;
+@jsonSerializable
+class PostmanRequestObjectValueBody with _$PostmanRequestObjectValueBody {
+  const PostmanRequestObjectValueBody({
+    this.mode,
+    this.raw,
+    this.graphql,
+    this.urlencoded,
+    this.formdata,
+    this.file,
+    this.options,
+    this.disabled = false,
+  });
 
   factory PostmanRequestObjectValueBody.fromJson(Map<String, dynamic> json) =>
       _$PostmanRequestObjectValueBodyFromJson(json);
+
+  /// mode
+  @JsonKey(name: PostmanRequestObjectValueBody.modeKey_)
+  final PostmanRequestObjectValueBodyMode? mode;
+
+  /// raw
+  @JsonKey(name: PostmanRequestObjectValueBody.rawKey_)
+  final String? raw;
+
+  /// graphql
+  @JsonKey(name: PostmanRequestObjectValueBody.graphqlKey_)
+  final Map<String, dynamic>? graphql;
+
+  /// urlencoded
+  @JsonKey(name: PostmanRequestObjectValueBody.urlencodedKey_)
+  final List<PostmanUrlEncodedParameter>? urlencoded;
+
+  /// formdata
+  @JsonKey(name: PostmanRequestObjectValueBody.formdataKey_)
+  final List<PostmanFormParameter>? formdata;
+
+  /// file
+  @JsonKey(name: PostmanRequestObjectValueBody.fileKey_)
+  final PostmanRequestObjectValueBodyFile? file;
+
+  /// options
+  @JsonKey(name: PostmanRequestObjectValueBody.optionsKey_)
+  final Map<String, dynamic>? options;
+
+  /// disabled
+  @JsonKey(name: PostmanRequestObjectValueBody.disabledKey_)
+  final bool disabled;
 
   static const String modeKey_ = 'mode';
 
@@ -216,4 +222,6 @@ abstract class PostmanRequestObjectValueBody
   static const String optionsKey_ = 'options';
 
   static const String disabledKey_ = 'disabled';
+
+  Map<String, dynamic> toJson() => _$PostmanRequestObjectValueBodyToJson(this);
 }

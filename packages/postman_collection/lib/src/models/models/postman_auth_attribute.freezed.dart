@@ -14,18 +14,6 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$PostmanAuthAttribute {
-  /// key
-  @JsonKey(name: PostmanAuthAttribute.keyKey_)
-  String get key;
-
-  /// value
-  @JsonKey(name: PostmanAuthAttribute.valueKey_)
-  dynamic get value;
-
-  /// type
-  @JsonKey(name: PostmanAuthAttribute.typeKey_)
-  String? get type;
-
   /// Create a copy of PostmanAuthAttribute
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -35,9 +23,6 @@ mixin _$PostmanAuthAttribute {
         this as PostmanAuthAttribute,
         _$identity,
       );
-
-  /// Serializes this PostmanAuthAttribute to a JSON map.
-  Map<String, dynamic> toJson();
 
   @override
   bool operator ==(Object other) {
@@ -76,11 +61,7 @@ abstract mixin class $PostmanAuthAttributeCopyWith<$Res> {
     $Res Function(PostmanAuthAttribute) _then,
   ) = _$PostmanAuthAttributeCopyWithImpl;
   @useResult
-  $Res call({
-    @JsonKey(name: PostmanAuthAttribute.keyKey_) String key,
-    @JsonKey(name: PostmanAuthAttribute.valueKey_) dynamic value,
-    @JsonKey(name: PostmanAuthAttribute.typeKey_) String? type,
-  });
+  $Res call({String key, dynamic value, String? type});
 }
 
 /// @nodoc
@@ -134,14 +115,9 @@ extension PostmanAuthAttributePatterns on PostmanAuthAttribute {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>(
-    TResult Function(_PostmanAuthAttribute value)? $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanAuthAttribute() when $default != null:
-        return $default(_that);
       case _:
         return orElse();
     }
@@ -161,13 +137,9 @@ extension PostmanAuthAttributePatterns on PostmanAuthAttribute {
   /// ```
 
   @optionalTypeArgs
-  TResult map<TResult extends Object?>(
-    TResult Function(_PostmanAuthAttribute value) $default,
-  ) {
+  TResult map<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanAuthAttribute():
-        return $default(_that);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -186,13 +158,9 @@ extension PostmanAuthAttributePatterns on PostmanAuthAttribute {
   /// ```
 
   @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>(
-    TResult? Function(_PostmanAuthAttribute value)? $default,
-  ) {
+  TResult? mapOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanAuthAttribute() when $default != null:
-        return $default(_that);
       case _:
         return null;
     }
@@ -211,19 +179,9 @@ extension PostmanAuthAttributePatterns on PostmanAuthAttribute {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanAuthAttribute.keyKey_) String key,
-      @JsonKey(name: PostmanAuthAttribute.valueKey_) dynamic value,
-      @JsonKey(name: PostmanAuthAttribute.typeKey_) String? type,
-    )?
-    $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanAuthAttribute() when $default != null:
-        return $default(_that.key, _that.value, _that.type);
       case _:
         return orElse();
     }
@@ -243,18 +201,9 @@ extension PostmanAuthAttributePatterns on PostmanAuthAttribute {
   /// ```
 
   @optionalTypeArgs
-  TResult when<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanAuthAttribute.keyKey_) String key,
-      @JsonKey(name: PostmanAuthAttribute.valueKey_) dynamic value,
-      @JsonKey(name: PostmanAuthAttribute.typeKey_) String? type,
-    )
-    $default,
-  ) {
+  TResult when<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanAuthAttribute():
-        return $default(_that.key, _that.value, _that.type);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -273,142 +222,11 @@ extension PostmanAuthAttributePatterns on PostmanAuthAttribute {
   /// ```
 
   @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-      @JsonKey(name: PostmanAuthAttribute.keyKey_) String key,
-      @JsonKey(name: PostmanAuthAttribute.valueKey_) dynamic value,
-      @JsonKey(name: PostmanAuthAttribute.typeKey_) String? type,
-    )?
-    $default,
-  ) {
+  TResult? whenOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanAuthAttribute() when $default != null:
-        return $default(_that.key, _that.value, _that.type);
       case _:
         return null;
     }
-  }
-}
-
-/// @nodoc
-
-@jsonSerializable
-class _PostmanAuthAttribute extends PostmanAuthAttribute {
-  const _PostmanAuthAttribute({
-    @JsonKey(name: PostmanAuthAttribute.keyKey_) required this.key,
-    @JsonKey(name: PostmanAuthAttribute.valueKey_) this.value,
-    @JsonKey(name: PostmanAuthAttribute.typeKey_) this.type,
-  }) : super._();
-  factory _PostmanAuthAttribute.fromJson(Map<String, dynamic> json) =>
-      _$PostmanAuthAttributeFromJson(json);
-
-  /// key
-  @override
-  @JsonKey(name: PostmanAuthAttribute.keyKey_)
-  final String key;
-
-  /// value
-  @override
-  @JsonKey(name: PostmanAuthAttribute.valueKey_)
-  final dynamic value;
-
-  /// type
-  @override
-  @JsonKey(name: PostmanAuthAttribute.typeKey_)
-  final String? type;
-
-  /// Create a copy of PostmanAuthAttribute
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  _$PostmanAuthAttributeCopyWith<_PostmanAuthAttribute> get copyWith =>
-      __$PostmanAuthAttributeCopyWithImpl<_PostmanAuthAttribute>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$PostmanAuthAttributeToJson(this);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _PostmanAuthAttribute &&
-            (identical(other.key, key) || other.key == key) &&
-            const DeepCollectionEquality().equals(other.value, value) &&
-            (identical(other.type, type) || other.type == type));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode {
-    return Object.hash(
-      runtimeType,
-      key,
-      const DeepCollectionEquality().hash(value),
-      type,
-    );
-  }
-
-  @override
-  String toString() {
-    return 'PostmanAuthAttribute(key: $key, value: $value, type: $type)';
-  }
-}
-
-/// @nodoc
-abstract mixin class _$PostmanAuthAttributeCopyWith<$Res>
-    implements $PostmanAuthAttributeCopyWith<$Res> {
-  factory _$PostmanAuthAttributeCopyWith(
-    _PostmanAuthAttribute value,
-    $Res Function(_PostmanAuthAttribute) _then,
-  ) = __$PostmanAuthAttributeCopyWithImpl;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: PostmanAuthAttribute.keyKey_) String key,
-    @JsonKey(name: PostmanAuthAttribute.valueKey_) dynamic value,
-    @JsonKey(name: PostmanAuthAttribute.typeKey_) String? type,
-  });
-}
-
-/// @nodoc
-class __$PostmanAuthAttributeCopyWithImpl<$Res>
-    implements _$PostmanAuthAttributeCopyWith<$Res> {
-  __$PostmanAuthAttributeCopyWithImpl(this._self, this._then);
-
-  final _PostmanAuthAttribute _self;
-  final $Res Function(_PostmanAuthAttribute) _then;
-
-  /// Create a copy of PostmanAuthAttribute
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $Res call({
-    Object? key = null,
-    Object? value = freezed,
-    Object? type = freezed,
-  }) {
-    return _then(
-      _PostmanAuthAttribute(
-        key: null == key
-            ? _self.key
-            : key // ignore: cast_nullable_to_non_nullable
-                  as String,
-        value: freezed == value
-            ? _self.value
-            : value // ignore: cast_nullable_to_non_nullable
-                  as dynamic,
-        type: freezed == type
-            ? _self.type
-            : type // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
   }
 }

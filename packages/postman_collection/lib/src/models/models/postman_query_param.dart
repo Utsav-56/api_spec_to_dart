@@ -31,29 +31,33 @@ part 'postman_query_param.freezed.dart';
 part 'postman_query_param.g.dart';
 
 @freezed
-abstract class PostmanQueryParam with _$PostmanQueryParam {
-  const PostmanQueryParam._();
-
-  @jsonSerializable
-  const factory PostmanQueryParam({
-    /// key
-    @JsonKey(name: PostmanQueryParam.keyKey_) String? key,
-
-    /// value
-    @JsonKey(name: PostmanQueryParam.valueKey_) String? value,
-
-    /// disabled
-    @Default(false)
-    @JsonKey(name: PostmanQueryParam.disabledKey_)
-    bool disabled,
-
-    /// description
-    @JsonKey(name: PostmanQueryParam.descriptionKey_)
-    PostmanDescription? description,
-  }) = _PostmanQueryParam;
+@jsonSerializable
+class PostmanQueryParam with _$PostmanQueryParam {
+  const PostmanQueryParam({
+    this.key,
+    this.value,
+    this.disabled = false,
+    this.description,
+  });
 
   factory PostmanQueryParam.fromJson(Map<String, dynamic> json) =>
       _$PostmanQueryParamFromJson(json);
+
+  /// key
+  @JsonKey(name: PostmanQueryParam.keyKey_)
+  final String? key;
+
+  /// value
+  @JsonKey(name: PostmanQueryParam.valueKey_)
+  final String? value;
+
+  /// disabled
+  @JsonKey(name: PostmanQueryParam.disabledKey_)
+  final bool disabled;
+
+  /// description
+  @JsonKey(name: PostmanQueryParam.descriptionKey_)
+  final PostmanDescription? description;
 
   static const String keyKey_ = 'key';
 
@@ -62,4 +66,6 @@ abstract class PostmanQueryParam with _$PostmanQueryParam {
   static const String disabledKey_ = 'disabled';
 
   static const String descriptionKey_ = 'description';
+
+  Map<String, dynamic> toJson() => _$PostmanQueryParamToJson(this);
 }

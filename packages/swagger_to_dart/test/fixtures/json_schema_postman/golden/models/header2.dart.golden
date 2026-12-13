@@ -35,26 +35,33 @@ part 'header2.freezed.dart';
 part 'header2.g.dart';
 
 @freezed
-abstract class Header2 with _$Header2 {
-  const Header2._();
-
-  @jsonSerializable
-  const factory Header2({
-    /// key
-    @JsonKey(name: Header2.keyKey_) required String key,
-
-    /// value
-    @JsonKey(name: Header2.valueKey_) required String value,
-
-    /// disabled
-    @Default(false) @JsonKey(name: Header2.disabledKey_) bool disabled,
-
-    /// description
-    @JsonKey(name: Header2.descriptionKey_) Description? description,
-  }) = _Header2;
+@jsonSerializable
+class Header2 with _$Header2 {
+  const Header2({
+    required this.key,
+    required this.value,
+    this.disabled = false,
+    this.description,
+  });
 
   factory Header2.fromJson(Map<String, dynamic> json) =>
       _$Header2FromJson(json);
+
+  /// key
+  @JsonKey(name: Header2.keyKey_)
+  final String key;
+
+  /// value
+  @JsonKey(name: Header2.valueKey_)
+  final String value;
+
+  /// disabled
+  @JsonKey(name: Header2.disabledKey_)
+  final bool disabled;
+
+  /// description
+  @JsonKey(name: Header2.descriptionKey_)
+  final Description? description;
 
   static const String keyKey_ = 'key';
 
@@ -63,4 +70,6 @@ abstract class Header2 with _$Header2 {
   static const String disabledKey_ = 'disabled';
 
   static const String descriptionKey_ = 'description';
+
+  Map<String, dynamic> toJson() => _$Header2ToJson(this);
 }

@@ -208,18 +208,18 @@ part 'script_code_model.freezed.dart';
 part 'script_code_model.g.dart';
 
 @freezed
-abstract class ScriptCodeModel with _$ScriptCodeModel {
-  const ScriptCodeModel._();
-
-  @jsonSerializable
-  const factory ScriptCodeModel({
-    /// scriptCode
-    @JsonKey(name: ScriptCodeModel.scriptCodeKey_)
-    required ScriptCode scriptCode,
-  }) = _ScriptCodeModel;
+@jsonSerializable
+class ScriptCodeModel with _$ScriptCodeModel {
+  const ScriptCodeModel({required this.scriptCode});
 
   factory ScriptCodeModel.fromJson(Map<String, dynamic> json) =>
       _$ScriptCodeModelFromJson(json);
 
+  /// scriptCode
+  @JsonKey(name: ScriptCodeModel.scriptCodeKey_)
+  final ScriptCode scriptCode;
+
   static const String scriptCodeKey_ = 'script_code';
+
+  Map<String, dynamic> toJson() => _$ScriptCodeModelToJson(this);
 }

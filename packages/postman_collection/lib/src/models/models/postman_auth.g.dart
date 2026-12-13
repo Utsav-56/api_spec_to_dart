@@ -6,7 +6,7 @@ part of 'postman_auth.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_PostmanAuth _$PostmanAuthFromJson(Map<String, dynamic> json) => _PostmanAuth(
+PostmanAuth _$PostmanAuthFromJson(Map<String, dynamic> json) => PostmanAuth(
   type: PostmanAuthType.fromJson(json['type'] as String),
   noauth: json['noauth'],
   apikey: (json['apikey'] as List<dynamic>?)
@@ -41,7 +41,7 @@ _PostmanAuth _$PostmanAuthFromJson(Map<String, dynamic> json) => _PostmanAuth(
       .toList(),
 );
 
-Map<String, dynamic> _$PostmanAuthToJson(_PostmanAuth instance) =>
+Map<String, dynamic> _$PostmanAuthToJson(PostmanAuth instance) =>
     <String, dynamic>{
       'type': instance.type.toJson(),
       'noauth': ?instance.noauth,

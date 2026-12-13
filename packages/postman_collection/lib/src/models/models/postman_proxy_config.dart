@@ -39,33 +39,38 @@ part 'postman_proxy_config.freezed.dart';
 part 'postman_proxy_config.g.dart';
 
 @freezed
-abstract class PostmanProxyConfig with _$PostmanProxyConfig {
-  const PostmanProxyConfig._();
-
-  @jsonSerializable
-  const factory PostmanProxyConfig({
-    /// match
-    @Default('http+https://*/*')
-    @JsonKey(name: PostmanProxyConfig.matchKey_)
-    String match,
-
-    /// host
-    @JsonKey(name: PostmanProxyConfig.hostKey_) String? host,
-
-    /// port
-    @Default(8080) @JsonKey(name: PostmanProxyConfig.portKey_) int port,
-
-    /// tunnel
-    @Default(false) @JsonKey(name: PostmanProxyConfig.tunnelKey_) bool tunnel,
-
-    /// disabled
-    @Default(false)
-    @JsonKey(name: PostmanProxyConfig.disabledKey_)
-    bool disabled,
-  }) = _PostmanProxyConfig;
+@jsonSerializable
+class PostmanProxyConfig with _$PostmanProxyConfig {
+  const PostmanProxyConfig({
+    this.match = 'http+https://*/*',
+    this.host,
+    this.port = 8080,
+    this.tunnel = false,
+    this.disabled = false,
+  });
 
   factory PostmanProxyConfig.fromJson(Map<String, dynamic> json) =>
       _$PostmanProxyConfigFromJson(json);
+
+  /// match
+  @JsonKey(name: PostmanProxyConfig.matchKey_)
+  final String match;
+
+  /// host
+  @JsonKey(name: PostmanProxyConfig.hostKey_)
+  final String? host;
+
+  /// port
+  @JsonKey(name: PostmanProxyConfig.portKey_)
+  final int port;
+
+  /// tunnel
+  @JsonKey(name: PostmanProxyConfig.tunnelKey_)
+  final bool tunnel;
+
+  /// disabled
+  @JsonKey(name: PostmanProxyConfig.disabledKey_)
+  final bool disabled;
 
   static const String matchKey_ = 'match';
 
@@ -76,4 +81,6 @@ abstract class PostmanProxyConfig with _$PostmanProxyConfig {
   static const String tunnelKey_ = 'tunnel';
 
   static const String disabledKey_ = 'disabled';
+
+  Map<String, dynamic> toJson() => _$PostmanProxyConfigToJson(this);
 }

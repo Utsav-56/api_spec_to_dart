@@ -28,21 +28,23 @@ part 'error.freezed.dart';
 part 'error.g.dart';
 
 @freezed
-abstract class Error with _$Error {
-  const Error._();
-
-  @jsonSerializable
-  const factory Error({
-    /// message
-    @JsonKey(name: Error.messageKey_) String? message,
-
-    /// response
-    @JsonKey(name: Error.responseKey_) ErrorResponse2? response,
-  }) = _Error;
+@jsonSerializable
+class Error with _$Error {
+  const Error({this.message, this.response});
 
   factory Error.fromJson(Map<String, dynamic> json) => _$ErrorFromJson(json);
+
+  /// message
+  @JsonKey(name: Error.messageKey_)
+  final String? message;
+
+  /// response
+  @JsonKey(name: Error.responseKey_)
+  final ErrorResponse2? response;
 
   static const String messageKey_ = 'message';
 
   static const String responseKey_ = 'response';
+
+  Map<String, dynamic> toJson() => _$ErrorToJson(this);
 }

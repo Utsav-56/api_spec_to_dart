@@ -41,27 +41,30 @@ part 'location.freezed.dart';
 part 'location.g.dart';
 
 @freezed
-abstract class Location with _$Location {
-  const Location._();
-
-  @jsonSerializable
-  const factory Location({
-    /// lat
-    @JsonKey(name: Location.latKey_) required double lat,
-
-    /// lng
-    @JsonKey(name: Location.lngKey_) required double lng,
-
-    /// name
-    @JsonKey(name: Location.nameKey_) String? name,
-  }) = _Location;
+@jsonSerializable
+class Location with _$Location {
+  const Location({required this.lat, required this.lng, this.name});
 
   factory Location.fromJson(Map<String, dynamic> json) =>
       _$LocationFromJson(json);
+
+  /// lat
+  @JsonKey(name: Location.latKey_)
+  final double lat;
+
+  /// lng
+  @JsonKey(name: Location.lngKey_)
+  final double lng;
+
+  /// name
+  @JsonKey(name: Location.nameKey_)
+  final String? name;
 
   static const String latKey_ = 'lat';
 
   static const String lngKey_ = 'lng';
 
   static const String nameKey_ = 'name';
+
+  Map<String, dynamic> toJson() => _$LocationToJson(this);
 }

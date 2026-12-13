@@ -27,21 +27,21 @@ part 'advanced_collection_set_query_parameters.freezed.dart';
 part 'advanced_collection_set_query_parameters.g.dart';
 
 @freezed
-abstract class AdvancedCollectionSetQueryParameters
+@jsonSerializable
+class AdvancedCollectionSetQueryParameters
     with _$AdvancedCollectionSetQueryParameters {
-  const AdvancedCollectionSetQueryParameters._();
-
-  @jsonSerializable
-  const factory AdvancedCollectionSetQueryParameters({
-    /// items
-    @Default([1, 2, 3])
-    @JsonKey(name: AdvancedCollectionSetQueryParameters.itemsKey_)
-    List<int> items,
-  }) = _AdvancedCollectionSetQueryParameters;
+  const AdvancedCollectionSetQueryParameters({this.items = const [1, 2, 3]});
 
   factory AdvancedCollectionSetQueryParameters.fromJson(
     Map<String, dynamic> json,
   ) => _$AdvancedCollectionSetQueryParametersFromJson(json);
 
+  /// items
+  @JsonKey(name: AdvancedCollectionSetQueryParameters.itemsKey_)
+  final List<int> items;
+
   static const String itemsKey_ = 'items';
+
+  Map<String, dynamic> toJson() =>
+      _$AdvancedCollectionSetQueryParametersToJson(this);
 }

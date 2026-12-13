@@ -23,27 +23,30 @@ part 'get_users_response_item.freezed.dart';
 part 'get_users_response_item.g.dart';
 
 @freezed
-abstract class GetUsersResponseItem with _$GetUsersResponseItem {
-  const GetUsersResponseItem._();
-
-  @jsonSerializable
-  const factory GetUsersResponseItem({
-    /// empty
-    @JsonKey(name: GetUsersResponseItem.emptyKey_) String? empty,
-
-    /// name
-    @JsonKey(name: GetUsersResponseItem.nameKey_) String? name,
-
-    /// empty2
-    @JsonKey(name: GetUsersResponseItem.empty2Key_) int? empty2,
-  }) = _GetUsersResponseItem;
+@jsonSerializable
+class GetUsersResponseItem with _$GetUsersResponseItem {
+  const GetUsersResponseItem({this.empty, this.name, this.empty2});
 
   factory GetUsersResponseItem.fromJson(Map<String, dynamic> json) =>
       _$GetUsersResponseItemFromJson(json);
+
+  /// empty
+  @JsonKey(name: GetUsersResponseItem.emptyKey_)
+  final String? empty;
+
+  /// name
+  @JsonKey(name: GetUsersResponseItem.nameKey_)
+  final String? name;
+
+  /// empty2
+  @JsonKey(name: GetUsersResponseItem.empty2Key_)
+  final int? empty2;
 
   static const String emptyKey_ = 'الاسم';
 
   static const String nameKey_ = 'name';
 
   static const String empty2Key_ = 'عمر';
+
+  Map<String, dynamic> toJson() => _$GetUsersResponseItemToJson(this);
 }

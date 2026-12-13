@@ -14,63 +14,12 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$PostmanAuth {
-  /// type
-  @JsonKey(name: PostmanAuth.typeKey_)
-  PostmanAuthType get type;
-
-  /// noauth
-  @JsonKey(name: PostmanAuth.noauthKey_)
-  dynamic get noauth;
-
-  /// apikey
-  @JsonKey(name: PostmanAuth.apikeyKey_)
-  List<PostmanAuthAttribute>? get apikey;
-
-  /// awsv4
-  @JsonKey(name: PostmanAuth.awsv4Key_)
-  List<PostmanAuthAttribute>? get awsv4;
-
-  /// basic
-  @JsonKey(name: PostmanAuth.basicKey_)
-  List<PostmanAuthAttribute>? get basic;
-
-  /// bearer
-  @JsonKey(name: PostmanAuth.bearerKey_)
-  List<PostmanAuthAttribute>? get bearer;
-
-  /// digest
-  @JsonKey(name: PostmanAuth.digestKey_)
-  List<PostmanAuthAttribute>? get digest;
-
-  /// edgegrid
-  @JsonKey(name: PostmanAuth.edgegridKey_)
-  List<PostmanAuthAttribute>? get edgegrid;
-
-  /// hawk
-  @JsonKey(name: PostmanAuth.hawkKey_)
-  List<PostmanAuthAttribute>? get hawk;
-
-  /// ntlm
-  @JsonKey(name: PostmanAuth.ntlmKey_)
-  List<PostmanAuthAttribute>? get ntlm;
-
-  /// oauth1
-  @JsonKey(name: PostmanAuth.oauth1Key_)
-  List<PostmanAuthAttribute>? get oauth1;
-
-  /// oauth2
-  @JsonKey(name: PostmanAuth.oauth2Key_)
-  List<PostmanAuthAttribute>? get oauth2;
-
   /// Create a copy of PostmanAuth
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
   $PostmanAuthCopyWith<PostmanAuth> get copyWith =>
       _$PostmanAuthCopyWithImpl<PostmanAuth>(this as PostmanAuth, _$identity);
-
-  /// Serializes this PostmanAuth to a JSON map.
-  Map<String, dynamic> toJson();
 
   @override
   bool operator ==(Object other) {
@@ -131,19 +80,18 @@ abstract mixin class $PostmanAuthCopyWith<$Res> {
   ) = _$PostmanAuthCopyWithImpl;
   @useResult
   $Res call({
-    @JsonKey(name: PostmanAuth.typeKey_) PostmanAuthType type,
-    @JsonKey(name: PostmanAuth.noauthKey_) dynamic noauth,
-    @JsonKey(name: PostmanAuth.apikeyKey_) List<PostmanAuthAttribute>? apikey,
-    @JsonKey(name: PostmanAuth.awsv4Key_) List<PostmanAuthAttribute>? awsv4,
-    @JsonKey(name: PostmanAuth.basicKey_) List<PostmanAuthAttribute>? basic,
-    @JsonKey(name: PostmanAuth.bearerKey_) List<PostmanAuthAttribute>? bearer,
-    @JsonKey(name: PostmanAuth.digestKey_) List<PostmanAuthAttribute>? digest,
-    @JsonKey(name: PostmanAuth.edgegridKey_)
+    PostmanAuthType type,
+    dynamic noauth,
+    List<PostmanAuthAttribute>? apikey,
+    List<PostmanAuthAttribute>? awsv4,
+    List<PostmanAuthAttribute>? basic,
+    List<PostmanAuthAttribute>? bearer,
+    List<PostmanAuthAttribute>? digest,
     List<PostmanAuthAttribute>? edgegrid,
-    @JsonKey(name: PostmanAuth.hawkKey_) List<PostmanAuthAttribute>? hawk,
-    @JsonKey(name: PostmanAuth.ntlmKey_) List<PostmanAuthAttribute>? ntlm,
-    @JsonKey(name: PostmanAuth.oauth1Key_) List<PostmanAuthAttribute>? oauth1,
-    @JsonKey(name: PostmanAuth.oauth2Key_) List<PostmanAuthAttribute>? oauth2,
+    List<PostmanAuthAttribute>? hawk,
+    List<PostmanAuthAttribute>? ntlm,
+    List<PostmanAuthAttribute>? oauth1,
+    List<PostmanAuthAttribute>? oauth2,
   });
 }
 
@@ -242,14 +190,9 @@ extension PostmanAuthPatterns on PostmanAuth {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>(
-    TResult Function(_PostmanAuth value)? $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeMap<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanAuth() when $default != null:
-        return $default(_that);
       case _:
         return orElse();
     }
@@ -269,13 +212,9 @@ extension PostmanAuthPatterns on PostmanAuth {
   /// ```
 
   @optionalTypeArgs
-  TResult map<TResult extends Object?>(
-    TResult Function(_PostmanAuth value) $default,
-  ) {
+  TResult map<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanAuth():
-        return $default(_that);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -294,13 +233,9 @@ extension PostmanAuthPatterns on PostmanAuth {
   /// ```
 
   @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>(
-    TResult? Function(_PostmanAuth value)? $default,
-  ) {
+  TResult? mapOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanAuth() when $default != null:
-        return $default(_that);
       case _:
         return null;
     }
@@ -319,42 +254,9 @@ extension PostmanAuthPatterns on PostmanAuth {
   /// ```
 
   @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanAuth.typeKey_) PostmanAuthType type,
-      @JsonKey(name: PostmanAuth.noauthKey_) dynamic noauth,
-      @JsonKey(name: PostmanAuth.apikeyKey_) List<PostmanAuthAttribute>? apikey,
-      @JsonKey(name: PostmanAuth.awsv4Key_) List<PostmanAuthAttribute>? awsv4,
-      @JsonKey(name: PostmanAuth.basicKey_) List<PostmanAuthAttribute>? basic,
-      @JsonKey(name: PostmanAuth.bearerKey_) List<PostmanAuthAttribute>? bearer,
-      @JsonKey(name: PostmanAuth.digestKey_) List<PostmanAuthAttribute>? digest,
-      @JsonKey(name: PostmanAuth.edgegridKey_)
-      List<PostmanAuthAttribute>? edgegrid,
-      @JsonKey(name: PostmanAuth.hawkKey_) List<PostmanAuthAttribute>? hawk,
-      @JsonKey(name: PostmanAuth.ntlmKey_) List<PostmanAuthAttribute>? ntlm,
-      @JsonKey(name: PostmanAuth.oauth1Key_) List<PostmanAuthAttribute>? oauth1,
-      @JsonKey(name: PostmanAuth.oauth2Key_) List<PostmanAuthAttribute>? oauth2,
-    )?
-    $default, {
-    required TResult orElse(),
-  }) {
+  TResult maybeWhen<TResult extends Object?>({required TResult orElse()}) {
     final _that = this;
     switch (_that) {
-      case _PostmanAuth() when $default != null:
-        return $default(
-          _that.type,
-          _that.noauth,
-          _that.apikey,
-          _that.awsv4,
-          _that.basic,
-          _that.bearer,
-          _that.digest,
-          _that.edgegrid,
-          _that.hawk,
-          _that.ntlm,
-          _that.oauth1,
-          _that.oauth2,
-        );
       case _:
         return orElse();
     }
@@ -374,41 +276,9 @@ extension PostmanAuthPatterns on PostmanAuth {
   /// ```
 
   @optionalTypeArgs
-  TResult when<TResult extends Object?>(
-    TResult Function(
-      @JsonKey(name: PostmanAuth.typeKey_) PostmanAuthType type,
-      @JsonKey(name: PostmanAuth.noauthKey_) dynamic noauth,
-      @JsonKey(name: PostmanAuth.apikeyKey_) List<PostmanAuthAttribute>? apikey,
-      @JsonKey(name: PostmanAuth.awsv4Key_) List<PostmanAuthAttribute>? awsv4,
-      @JsonKey(name: PostmanAuth.basicKey_) List<PostmanAuthAttribute>? basic,
-      @JsonKey(name: PostmanAuth.bearerKey_) List<PostmanAuthAttribute>? bearer,
-      @JsonKey(name: PostmanAuth.digestKey_) List<PostmanAuthAttribute>? digest,
-      @JsonKey(name: PostmanAuth.edgegridKey_)
-      List<PostmanAuthAttribute>? edgegrid,
-      @JsonKey(name: PostmanAuth.hawkKey_) List<PostmanAuthAttribute>? hawk,
-      @JsonKey(name: PostmanAuth.ntlmKey_) List<PostmanAuthAttribute>? ntlm,
-      @JsonKey(name: PostmanAuth.oauth1Key_) List<PostmanAuthAttribute>? oauth1,
-      @JsonKey(name: PostmanAuth.oauth2Key_) List<PostmanAuthAttribute>? oauth2,
-    )
-    $default,
-  ) {
+  TResult when<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanAuth():
-        return $default(
-          _that.type,
-          _that.noauth,
-          _that.apikey,
-          _that.awsv4,
-          _that.basic,
-          _that.bearer,
-          _that.digest,
-          _that.edgegrid,
-          _that.hawk,
-          _that.ntlm,
-          _that.oauth1,
-          _that.oauth2,
-        );
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -427,389 +297,11 @@ extension PostmanAuthPatterns on PostmanAuth {
   /// ```
 
   @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-      @JsonKey(name: PostmanAuth.typeKey_) PostmanAuthType type,
-      @JsonKey(name: PostmanAuth.noauthKey_) dynamic noauth,
-      @JsonKey(name: PostmanAuth.apikeyKey_) List<PostmanAuthAttribute>? apikey,
-      @JsonKey(name: PostmanAuth.awsv4Key_) List<PostmanAuthAttribute>? awsv4,
-      @JsonKey(name: PostmanAuth.basicKey_) List<PostmanAuthAttribute>? basic,
-      @JsonKey(name: PostmanAuth.bearerKey_) List<PostmanAuthAttribute>? bearer,
-      @JsonKey(name: PostmanAuth.digestKey_) List<PostmanAuthAttribute>? digest,
-      @JsonKey(name: PostmanAuth.edgegridKey_)
-      List<PostmanAuthAttribute>? edgegrid,
-      @JsonKey(name: PostmanAuth.hawkKey_) List<PostmanAuthAttribute>? hawk,
-      @JsonKey(name: PostmanAuth.ntlmKey_) List<PostmanAuthAttribute>? ntlm,
-      @JsonKey(name: PostmanAuth.oauth1Key_) List<PostmanAuthAttribute>? oauth1,
-      @JsonKey(name: PostmanAuth.oauth2Key_) List<PostmanAuthAttribute>? oauth2,
-    )?
-    $default,
-  ) {
+  TResult? whenOrNull<TResult extends Object?>() {
     final _that = this;
     switch (_that) {
-      case _PostmanAuth() when $default != null:
-        return $default(
-          _that.type,
-          _that.noauth,
-          _that.apikey,
-          _that.awsv4,
-          _that.basic,
-          _that.bearer,
-          _that.digest,
-          _that.edgegrid,
-          _that.hawk,
-          _that.ntlm,
-          _that.oauth1,
-          _that.oauth2,
-        );
       case _:
         return null;
     }
-  }
-}
-
-/// @nodoc
-
-@jsonSerializable
-class _PostmanAuth extends PostmanAuth {
-  const _PostmanAuth({
-    @JsonKey(name: PostmanAuth.typeKey_) required this.type,
-    @JsonKey(name: PostmanAuth.noauthKey_) this.noauth,
-    @JsonKey(name: PostmanAuth.apikeyKey_) List<PostmanAuthAttribute>? apikey,
-    @JsonKey(name: PostmanAuth.awsv4Key_) List<PostmanAuthAttribute>? awsv4,
-    @JsonKey(name: PostmanAuth.basicKey_) List<PostmanAuthAttribute>? basic,
-    @JsonKey(name: PostmanAuth.bearerKey_) List<PostmanAuthAttribute>? bearer,
-    @JsonKey(name: PostmanAuth.digestKey_) List<PostmanAuthAttribute>? digest,
-    @JsonKey(name: PostmanAuth.edgegridKey_)
-    List<PostmanAuthAttribute>? edgegrid,
-    @JsonKey(name: PostmanAuth.hawkKey_) List<PostmanAuthAttribute>? hawk,
-    @JsonKey(name: PostmanAuth.ntlmKey_) List<PostmanAuthAttribute>? ntlm,
-    @JsonKey(name: PostmanAuth.oauth1Key_) List<PostmanAuthAttribute>? oauth1,
-    @JsonKey(name: PostmanAuth.oauth2Key_) List<PostmanAuthAttribute>? oauth2,
-  }) : _apikey = apikey,
-       _awsv4 = awsv4,
-       _basic = basic,
-       _bearer = bearer,
-       _digest = digest,
-       _edgegrid = edgegrid,
-       _hawk = hawk,
-       _ntlm = ntlm,
-       _oauth1 = oauth1,
-       _oauth2 = oauth2,
-       super._();
-  factory _PostmanAuth.fromJson(Map<String, dynamic> json) =>
-      _$PostmanAuthFromJson(json);
-
-  /// type
-  @override
-  @JsonKey(name: PostmanAuth.typeKey_)
-  final PostmanAuthType type;
-
-  /// noauth
-  @override
-  @JsonKey(name: PostmanAuth.noauthKey_)
-  final dynamic noauth;
-
-  /// apikey
-  final List<PostmanAuthAttribute>? _apikey;
-
-  /// apikey
-  @override
-  @JsonKey(name: PostmanAuth.apikeyKey_)
-  List<PostmanAuthAttribute>? get apikey {
-    final value = _apikey;
-    if (value == null) return null;
-    if (_apikey is EqualUnmodifiableListView) return _apikey;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
-
-  /// awsv4
-  final List<PostmanAuthAttribute>? _awsv4;
-
-  /// awsv4
-  @override
-  @JsonKey(name: PostmanAuth.awsv4Key_)
-  List<PostmanAuthAttribute>? get awsv4 {
-    final value = _awsv4;
-    if (value == null) return null;
-    if (_awsv4 is EqualUnmodifiableListView) return _awsv4;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
-
-  /// basic
-  final List<PostmanAuthAttribute>? _basic;
-
-  /// basic
-  @override
-  @JsonKey(name: PostmanAuth.basicKey_)
-  List<PostmanAuthAttribute>? get basic {
-    final value = _basic;
-    if (value == null) return null;
-    if (_basic is EqualUnmodifiableListView) return _basic;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
-
-  /// bearer
-  final List<PostmanAuthAttribute>? _bearer;
-
-  /// bearer
-  @override
-  @JsonKey(name: PostmanAuth.bearerKey_)
-  List<PostmanAuthAttribute>? get bearer {
-    final value = _bearer;
-    if (value == null) return null;
-    if (_bearer is EqualUnmodifiableListView) return _bearer;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
-
-  /// digest
-  final List<PostmanAuthAttribute>? _digest;
-
-  /// digest
-  @override
-  @JsonKey(name: PostmanAuth.digestKey_)
-  List<PostmanAuthAttribute>? get digest {
-    final value = _digest;
-    if (value == null) return null;
-    if (_digest is EqualUnmodifiableListView) return _digest;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
-
-  /// edgegrid
-  final List<PostmanAuthAttribute>? _edgegrid;
-
-  /// edgegrid
-  @override
-  @JsonKey(name: PostmanAuth.edgegridKey_)
-  List<PostmanAuthAttribute>? get edgegrid {
-    final value = _edgegrid;
-    if (value == null) return null;
-    if (_edgegrid is EqualUnmodifiableListView) return _edgegrid;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
-
-  /// hawk
-  final List<PostmanAuthAttribute>? _hawk;
-
-  /// hawk
-  @override
-  @JsonKey(name: PostmanAuth.hawkKey_)
-  List<PostmanAuthAttribute>? get hawk {
-    final value = _hawk;
-    if (value == null) return null;
-    if (_hawk is EqualUnmodifiableListView) return _hawk;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
-
-  /// ntlm
-  final List<PostmanAuthAttribute>? _ntlm;
-
-  /// ntlm
-  @override
-  @JsonKey(name: PostmanAuth.ntlmKey_)
-  List<PostmanAuthAttribute>? get ntlm {
-    final value = _ntlm;
-    if (value == null) return null;
-    if (_ntlm is EqualUnmodifiableListView) return _ntlm;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
-
-  /// oauth1
-  final List<PostmanAuthAttribute>? _oauth1;
-
-  /// oauth1
-  @override
-  @JsonKey(name: PostmanAuth.oauth1Key_)
-  List<PostmanAuthAttribute>? get oauth1 {
-    final value = _oauth1;
-    if (value == null) return null;
-    if (_oauth1 is EqualUnmodifiableListView) return _oauth1;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
-
-  /// oauth2
-  final List<PostmanAuthAttribute>? _oauth2;
-
-  /// oauth2
-  @override
-  @JsonKey(name: PostmanAuth.oauth2Key_)
-  List<PostmanAuthAttribute>? get oauth2 {
-    final value = _oauth2;
-    if (value == null) return null;
-    if (_oauth2 is EqualUnmodifiableListView) return _oauth2;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
-
-  /// Create a copy of PostmanAuth
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  _$PostmanAuthCopyWith<_PostmanAuth> get copyWith =>
-      __$PostmanAuthCopyWithImpl<_PostmanAuth>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$PostmanAuthToJson(this);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _PostmanAuth &&
-            (identical(other.type, type) || other.type == type) &&
-            const DeepCollectionEquality().equals(other.noauth, noauth) &&
-            const DeepCollectionEquality().equals(other.apikey, _apikey) &&
-            const DeepCollectionEquality().equals(other.awsv4, _awsv4) &&
-            const DeepCollectionEquality().equals(other.basic, _basic) &&
-            const DeepCollectionEquality().equals(other.bearer, _bearer) &&
-            const DeepCollectionEquality().equals(other.digest, _digest) &&
-            const DeepCollectionEquality().equals(other.edgegrid, _edgegrid) &&
-            const DeepCollectionEquality().equals(other.hawk, _hawk) &&
-            const DeepCollectionEquality().equals(other.ntlm, _ntlm) &&
-            const DeepCollectionEquality().equals(other.oauth1, _oauth1) &&
-            const DeepCollectionEquality().equals(other.oauth2, _oauth2));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode {
-    return Object.hash(
-      runtimeType,
-      type,
-      const DeepCollectionEquality().hash(noauth),
-      const DeepCollectionEquality().hash(_apikey),
-      const DeepCollectionEquality().hash(_awsv4),
-      const DeepCollectionEquality().hash(_basic),
-      const DeepCollectionEquality().hash(_bearer),
-      const DeepCollectionEquality().hash(_digest),
-      const DeepCollectionEquality().hash(_edgegrid),
-      const DeepCollectionEquality().hash(_hawk),
-      const DeepCollectionEquality().hash(_ntlm),
-      const DeepCollectionEquality().hash(_oauth1),
-      const DeepCollectionEquality().hash(_oauth2),
-    );
-  }
-
-  @override
-  String toString() {
-    return 'PostmanAuth(type: $type, noauth: $noauth, apikey: $apikey, awsv4: $awsv4, basic: $basic, bearer: $bearer, digest: $digest, edgegrid: $edgegrid, hawk: $hawk, ntlm: $ntlm, oauth1: $oauth1, oauth2: $oauth2)';
-  }
-}
-
-/// @nodoc
-abstract mixin class _$PostmanAuthCopyWith<$Res>
-    implements $PostmanAuthCopyWith<$Res> {
-  factory _$PostmanAuthCopyWith(
-    _PostmanAuth value,
-    $Res Function(_PostmanAuth) _then,
-  ) = __$PostmanAuthCopyWithImpl;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: PostmanAuth.typeKey_) PostmanAuthType type,
-    @JsonKey(name: PostmanAuth.noauthKey_) dynamic noauth,
-    @JsonKey(name: PostmanAuth.apikeyKey_) List<PostmanAuthAttribute>? apikey,
-    @JsonKey(name: PostmanAuth.awsv4Key_) List<PostmanAuthAttribute>? awsv4,
-    @JsonKey(name: PostmanAuth.basicKey_) List<PostmanAuthAttribute>? basic,
-    @JsonKey(name: PostmanAuth.bearerKey_) List<PostmanAuthAttribute>? bearer,
-    @JsonKey(name: PostmanAuth.digestKey_) List<PostmanAuthAttribute>? digest,
-    @JsonKey(name: PostmanAuth.edgegridKey_)
-    List<PostmanAuthAttribute>? edgegrid,
-    @JsonKey(name: PostmanAuth.hawkKey_) List<PostmanAuthAttribute>? hawk,
-    @JsonKey(name: PostmanAuth.ntlmKey_) List<PostmanAuthAttribute>? ntlm,
-    @JsonKey(name: PostmanAuth.oauth1Key_) List<PostmanAuthAttribute>? oauth1,
-    @JsonKey(name: PostmanAuth.oauth2Key_) List<PostmanAuthAttribute>? oauth2,
-  });
-}
-
-/// @nodoc
-class __$PostmanAuthCopyWithImpl<$Res> implements _$PostmanAuthCopyWith<$Res> {
-  __$PostmanAuthCopyWithImpl(this._self, this._then);
-
-  final _PostmanAuth _self;
-  final $Res Function(_PostmanAuth) _then;
-
-  /// Create a copy of PostmanAuth
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $Res call({
-    Object? type = null,
-    Object? noauth = freezed,
-    Object? apikey = freezed,
-    Object? awsv4 = freezed,
-    Object? basic = freezed,
-    Object? bearer = freezed,
-    Object? digest = freezed,
-    Object? edgegrid = freezed,
-    Object? hawk = freezed,
-    Object? ntlm = freezed,
-    Object? oauth1 = freezed,
-    Object? oauth2 = freezed,
-  }) {
-    return _then(
-      _PostmanAuth(
-        type: null == type
-            ? _self.type
-            : type // ignore: cast_nullable_to_non_nullable
-                  as PostmanAuthType,
-        noauth: freezed == noauth
-            ? _self.noauth
-            : noauth // ignore: cast_nullable_to_non_nullable
-                  as dynamic,
-        apikey: freezed == apikey
-            ? _self._apikey
-            : apikey // ignore: cast_nullable_to_non_nullable
-                  as List<PostmanAuthAttribute>?,
-        awsv4: freezed == awsv4
-            ? _self._awsv4
-            : awsv4 // ignore: cast_nullable_to_non_nullable
-                  as List<PostmanAuthAttribute>?,
-        basic: freezed == basic
-            ? _self._basic
-            : basic // ignore: cast_nullable_to_non_nullable
-                  as List<PostmanAuthAttribute>?,
-        bearer: freezed == bearer
-            ? _self._bearer
-            : bearer // ignore: cast_nullable_to_non_nullable
-                  as List<PostmanAuthAttribute>?,
-        digest: freezed == digest
-            ? _self._digest
-            : digest // ignore: cast_nullable_to_non_nullable
-                  as List<PostmanAuthAttribute>?,
-        edgegrid: freezed == edgegrid
-            ? _self._edgegrid
-            : edgegrid // ignore: cast_nullable_to_non_nullable
-                  as List<PostmanAuthAttribute>?,
-        hawk: freezed == hawk
-            ? _self._hawk
-            : hawk // ignore: cast_nullable_to_non_nullable
-                  as List<PostmanAuthAttribute>?,
-        ntlm: freezed == ntlm
-            ? _self._ntlm
-            : ntlm // ignore: cast_nullable_to_non_nullable
-                  as List<PostmanAuthAttribute>?,
-        oauth1: freezed == oauth1
-            ? _self._oauth1
-            : oauth1 // ignore: cast_nullable_to_non_nullable
-                  as List<PostmanAuthAttribute>?,
-        oauth2: freezed == oauth2
-            ? _self._oauth2
-            : oauth2 // ignore: cast_nullable_to_non_nullable
-                  as List<PostmanAuthAttribute>?,
-      ),
-    );
   }
 }

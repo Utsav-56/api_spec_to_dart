@@ -45,7 +45,10 @@ void main() {
   test('binary multipart fields are MultipartFile for every source', () {
     expect(
       files['models/upload_body.dart'],
-      contains('required MultipartFile file,'),
+      allOf(
+        contains('required this.file,'),
+        contains('final MultipartFile file;'),
+      ),
     );
     expect(
       files['models/json_converter.dart'],

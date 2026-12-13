@@ -29,22 +29,24 @@ part 'request_object_value_body_file.freezed.dart';
 part 'request_object_value_body_file.g.dart';
 
 @freezed
-abstract class RequestObjectValueBodyFile with _$RequestObjectValueBodyFile {
-  const RequestObjectValueBodyFile._();
-
-  @jsonSerializable
-  const factory RequestObjectValueBodyFile({
-    /// src
-    @JsonKey(name: RequestObjectValueBodyFile.srcKey_) String? src,
-
-    /// content
-    @JsonKey(name: RequestObjectValueBodyFile.contentKey_) String? content,
-  }) = _RequestObjectValueBodyFile;
+@jsonSerializable
+class RequestObjectValueBodyFile with _$RequestObjectValueBodyFile {
+  const RequestObjectValueBodyFile({this.src, this.content});
 
   factory RequestObjectValueBodyFile.fromJson(Map<String, dynamic> json) =>
       _$RequestObjectValueBodyFileFromJson(json);
 
+  /// src
+  @JsonKey(name: RequestObjectValueBodyFile.srcKey_)
+  final String? src;
+
+  /// content
+  @JsonKey(name: RequestObjectValueBodyFile.contentKey_)
+  final String? content;
+
   static const String srcKey_ = 'src';
 
   static const String contentKey_ = 'content';
+
+  Map<String, dynamic> toJson() => _$RequestObjectValueBodyFileToJson(this);
 }

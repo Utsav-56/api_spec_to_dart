@@ -115,49 +115,72 @@ part 'auth.freezed.dart';
 part 'auth.g.dart';
 
 @freezed
-abstract class Auth with _$Auth {
-  const Auth._();
-
-  @jsonSerializable
-  const factory Auth({
-    /// type
-    @JsonKey(name: Auth.typeKey_) required AuthType type,
-
-    /// noauth
-    @JsonKey(name: Auth.noauthKey_) dynamic noauth,
-
-    /// apikey
-    @JsonKey(name: Auth.apikeyKey_) List<AuthAttribute>? apikey,
-
-    /// awsv4
-    @JsonKey(name: Auth.awsv4Key_) List<AuthAttribute>? awsv4,
-
-    /// basic
-    @JsonKey(name: Auth.basicKey_) List<AuthAttribute>? basic,
-
-    /// bearer
-    @JsonKey(name: Auth.bearerKey_) List<AuthAttribute>? bearer,
-
-    /// digest
-    @JsonKey(name: Auth.digestKey_) List<AuthAttribute>? digest,
-
-    /// edgegrid
-    @JsonKey(name: Auth.edgegridKey_) List<AuthAttribute>? edgegrid,
-
-    /// hawk
-    @JsonKey(name: Auth.hawkKey_) List<AuthAttribute>? hawk,
-
-    /// ntlm
-    @JsonKey(name: Auth.ntlmKey_) List<AuthAttribute>? ntlm,
-
-    /// oauth1
-    @JsonKey(name: Auth.oauth1Key_) List<AuthAttribute>? oauth1,
-
-    /// oauth2
-    @JsonKey(name: Auth.oauth2Key_) List<AuthAttribute>? oauth2,
-  }) = _Auth;
+@jsonSerializable
+class Auth with _$Auth {
+  const Auth({
+    required this.type,
+    this.noauth,
+    this.apikey,
+    this.awsv4,
+    this.basic,
+    this.bearer,
+    this.digest,
+    this.edgegrid,
+    this.hawk,
+    this.ntlm,
+    this.oauth1,
+    this.oauth2,
+  });
 
   factory Auth.fromJson(Map<String, dynamic> json) => _$AuthFromJson(json);
+
+  /// type
+  @JsonKey(name: Auth.typeKey_)
+  final AuthType type;
+
+  /// noauth
+  @JsonKey(name: Auth.noauthKey_)
+  final dynamic noauth;
+
+  /// apikey
+  @JsonKey(name: Auth.apikeyKey_)
+  final List<AuthAttribute>? apikey;
+
+  /// awsv4
+  @JsonKey(name: Auth.awsv4Key_)
+  final List<AuthAttribute>? awsv4;
+
+  /// basic
+  @JsonKey(name: Auth.basicKey_)
+  final List<AuthAttribute>? basic;
+
+  /// bearer
+  @JsonKey(name: Auth.bearerKey_)
+  final List<AuthAttribute>? bearer;
+
+  /// digest
+  @JsonKey(name: Auth.digestKey_)
+  final List<AuthAttribute>? digest;
+
+  /// edgegrid
+  @JsonKey(name: Auth.edgegridKey_)
+  final List<AuthAttribute>? edgegrid;
+
+  /// hawk
+  @JsonKey(name: Auth.hawkKey_)
+  final List<AuthAttribute>? hawk;
+
+  /// ntlm
+  @JsonKey(name: Auth.ntlmKey_)
+  final List<AuthAttribute>? ntlm;
+
+  /// oauth1
+  @JsonKey(name: Auth.oauth1Key_)
+  final List<AuthAttribute>? oauth1;
+
+  /// oauth2
+  @JsonKey(name: Auth.oauth2Key_)
+  final List<AuthAttribute>? oauth2;
 
   static const String typeKey_ = 'type';
 
@@ -182,4 +205,6 @@ abstract class Auth with _$Auth {
   static const String oauth1Key_ = 'oauth1';
 
   static const String oauth2Key_ = 'oauth2';
+
+  Map<String, dynamic> toJson() => _$AuthToJson(this);
 }

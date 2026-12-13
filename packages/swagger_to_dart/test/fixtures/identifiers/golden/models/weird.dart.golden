@@ -59,58 +59,87 @@ part 'weird.freezed.dart';
 part 'weird.g.dart';
 
 @freezed
-abstract class Weird with _$Weird {
-  const Weird._();
-
-  @jsonSerializable
-  const factory Weird({
-    /// someKey
-    @JsonKey(name: Weird.someKeyKey_) String? someKey,
-
-    /// someKey2
-    @JsonKey(name: Weird.someKey2Key_) String? someKey2,
-
-    /// $default
-    @JsonKey(name: Weird.$defaultKey_) String? $default,
-
-    /// $class
-    @JsonKey(name: Weird.$classKey_) int? $class,
-
-    /// $new
-    @JsonKey(name: Weird.$newKey_) bool? $new,
-
-    /// required
-    @JsonKey(name: Weird.requiredKey_) String? required,
-
-    /// get
-    @JsonKey(name: Weird.getKey_) String? get,
-
-    /// set
-    @JsonKey(name: Weird.setKey_) String? set,
-
-    /// external
-    @JsonKey(name: Weird.externalKey_) String? external,
-
-    /// $dynamic
-    @JsonKey(name: Weird.$dynamicKey_) String? $dynamic,
-
-    /// late
-    @JsonKey(name: Weird.lateKey_) String? late,
-
-    /// $2fa
-    @JsonKey(name: Weird.$2faKey_) bool? $2fa,
-
-    /// userS
-    @JsonKey(name: Weird.userSKey_) String? userS,
-
-    /// words
-    @JsonKey(name: Weird.wordsKey_) Words? words,
-
-    /// type
-    @JsonKey(name: Weird.typeKey_) Type? type,
-  }) = _Weird;
+@jsonSerializable
+class Weird with _$Weird {
+  const Weird({
+    this.someKey,
+    this.someKey2,
+    this.$default,
+    this.$class,
+    this.$new,
+    this.required,
+    this.get,
+    this.set,
+    this.external,
+    this.$dynamic,
+    this.late,
+    this.$2fa,
+    this.userS,
+    this.words,
+    this.type,
+  });
 
   factory Weird.fromJson(Map<String, dynamic> json) => _$WeirdFromJson(json);
+
+  /// someKey
+  @JsonKey(name: Weird.someKeyKey_)
+  final String? someKey;
+
+  /// someKey2
+  @JsonKey(name: Weird.someKey2Key_)
+  final String? someKey2;
+
+  /// $default
+  @JsonKey(name: Weird.$defaultKey_)
+  final String? $default;
+
+  /// $class
+  @JsonKey(name: Weird.$classKey_)
+  final int? $class;
+
+  /// $new
+  @JsonKey(name: Weird.$newKey_)
+  final bool? $new;
+
+  /// required
+  @JsonKey(name: Weird.requiredKey_)
+  final String? required;
+
+  /// get
+  @JsonKey(name: Weird.getKey_)
+  final String? get;
+
+  /// set
+  @JsonKey(name: Weird.setKey_)
+  final String? set;
+
+  /// external
+  @JsonKey(name: Weird.externalKey_)
+  final String? external;
+
+  /// $dynamic
+  @JsonKey(name: Weird.$dynamicKey_)
+  final String? $dynamic;
+
+  /// late
+  @JsonKey(name: Weird.lateKey_)
+  final String? late;
+
+  /// $2fa
+  @JsonKey(name: Weird.$2faKey_)
+  final bool? $2fa;
+
+  /// userS
+  @JsonKey(name: Weird.userSKey_)
+  final String? userS;
+
+  /// words
+  @JsonKey(name: Weird.wordsKey_)
+  final Words? words;
+
+  /// type
+  @JsonKey(name: Weird.typeKey_)
+  final Type? type;
 
   static const String someKeyKey_ = 'some-key';
 
@@ -141,4 +170,6 @@ abstract class Weird with _$Weird {
   static const String wordsKey_ = 'words';
 
   static const String typeKey_ = 'type';
+
+  Map<String, dynamic> toJson() => _$WeirdToJson(this);
 }
