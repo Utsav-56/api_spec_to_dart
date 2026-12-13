@@ -1,28 +1,3 @@
-/// Page
-///
-/// ```json
-/// {
-///     "properties": {
-///         "items": {
-///             "type": "array",
-///             "items": {
-///                 "$ref": "#/components/schemas/Pet"
-///             }
-///         },
-///         "meta": {
-///             "type": "object",
-///             "properties": {
-///                 "total": {
-///                     "type": "integer"
-///                 }
-///             }
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'page.freezed.dart';
 part 'page.g.dart';
@@ -47,4 +22,47 @@ class Page with _$Page {
   static const String metaKey_ = 'meta';
 
   Map<String, dynamic> toJson() => _$PageToJson(this);
+}
+
+const _pageSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'Page',
+  'type': 'object',
+  'properties': {
+    'items': {
+      'type': ['array', 'null'],
+      'items': {
+        'type': 'object',
+        'properties': {
+          'id': {
+            'type': ['integer', 'null'],
+          },
+        },
+      },
+    },
+    'meta': {
+      'type': ['object', 'null'],
+      'properties': {
+        'total': {
+          'type': ['integer', 'null'],
+        },
+      },
+    },
+  },
+};
+
+final class PageValidator extends JsonValidator {
+  PageValidator._();
+
+  static final instance = PageValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _pageSchema;
+}
+
+extension PageValidation on Page {
+  List<ValidationError>? validate() {
+    final result = PageValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

@@ -1,17 +1,3 @@
-/// ListResponseItemMap
-///
-/// ```json
-/// {
-///     "properties": {
-///         "string": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'list_response_item_map.freezed.dart';
 part 'list_response_item_map.g.dart';
@@ -31,4 +17,31 @@ class ListResponseItemMap with _$ListResponseItemMap {
   static const String stringKey_ = 'string';
 
   Map<String, dynamic> toJson() => _$ListResponseItemMapToJson(this);
+}
+
+const _listResponseItemMapSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'ListResponseItemMap',
+  'type': 'object',
+  'properties': {
+    'string': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class ListResponseItemMapValidator extends JsonValidator {
+  ListResponseItemMapValidator._();
+
+  static final instance = ListResponseItemMapValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _listResponseItemMapSchema;
+}
+
+extension ListResponseItemMapValidation on ListResponseItemMap {
+  List<ValidationError>? validate() {
+    final result = ListResponseItemMapValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

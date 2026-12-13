@@ -1,50 +1,3 @@
-/// ItemRequestBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "name": {
-///             "type": "string",
-///             "title": "Name"
-///         },
-///         "description": {
-///             "anyOf": [
-///                 {
-///                     "type": "string"
-///                 },
-///                 {
-///                     "type": "null"
-///                 }
-///             ],
-///             "title": "Description"
-///         },
-///         "price": {
-///             "type": "number",
-///             "title": "Price"
-///         },
-///         "tax": {
-///             "anyOf": [
-///                 {
-///                     "type": "number"
-///                 },
-///                 {
-///                     "type": "null"
-///                 }
-///             ],
-///             "title": "Tax"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "name",
-///         "description",
-///         "price"
-///     ],
-///     "title": "ItemRequestBody"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'item_request_body.freezed.dart';
 part 'item_request_body.g.dart';
@@ -87,4 +40,43 @@ class ItemRequestBody with _$ItemRequestBody {
   static const String taxKey_ = 'tax';
 
   Map<String, dynamic> toJson() => _$ItemRequestBodyToJson(this);
+}
+
+const _itemRequestBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'ItemRequestBody',
+  'properties': {
+    'name': {'type': 'string'},
+    'description': {
+      'anyOf': [
+        {'type': 'string'},
+        {'type': 'null'},
+      ],
+    },
+    'price': {'type': 'number'},
+    'tax': {
+      'anyOf': [
+        {'type': 'number'},
+        {'type': 'null'},
+      ],
+    },
+  },
+  'type': 'object',
+  'required': ['name', 'description', 'price'],
+};
+
+final class ItemRequestBodyValidator extends JsonValidator {
+  ItemRequestBodyValidator._();
+
+  static final instance = ItemRequestBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _itemRequestBodySchema;
+}
+
+extension ItemRequestBodyValidation on ItemRequestBody {
+  List<ValidationError>? validate() {
+    final result = ItemRequestBodyValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

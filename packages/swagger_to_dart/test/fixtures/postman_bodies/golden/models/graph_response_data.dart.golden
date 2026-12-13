@@ -1,22 +1,3 @@
-/// GraphResponseData
-///
-/// ```json
-/// {
-///     "properties": {
-///         "me": {
-///             "type": "object",
-///             "properties": {
-///                 "id": {
-///                     "type": "string"
-///                 }
-///             }
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'graph_response_data.freezed.dart';
 part 'graph_response_data.g.dart';
@@ -36,4 +17,36 @@ class GraphResponseData with _$GraphResponseData {
   static const String meKey_ = 'me';
 
   Map<String, dynamic> toJson() => _$GraphResponseDataToJson(this);
+}
+
+const _graphResponseDataSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'GraphResponseData',
+  'type': 'object',
+  'properties': {
+    'me': {
+      'type': ['object', 'null'],
+      'properties': {
+        'id': {
+          'type': ['string', 'null'],
+        },
+      },
+    },
+  },
+};
+
+final class GraphResponseDataValidator extends JsonValidator {
+  GraphResponseDataValidator._();
+
+  static final instance = GraphResponseDataValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _graphResponseDataSchema;
+}
+
+extension GraphResponseDataValidation on GraphResponseData {
+  List<ValidationError>? validate() {
+    final result = GraphResponseDataValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

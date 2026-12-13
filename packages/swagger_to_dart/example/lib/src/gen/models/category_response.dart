@@ -1,27 +1,3 @@
-/// CategoryResponse
-///
-/// ```json
-/// {
-///     "properties": {
-///         "id": {
-///             "type": "integer",
-///             "title": "Id"
-///         },
-///         "name": {
-///             "type": "string",
-///             "title": "Name"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "id",
-///         "name"
-///     ],
-///     "title": "CategoryResponse"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'category_response.freezed.dart';
 part 'category_response.g.dart';
@@ -47,4 +23,31 @@ class CategoryResponse with _$CategoryResponse {
   static const String nameKey_ = 'name';
 
   Map<String, dynamic> toJson() => _$CategoryResponseToJson(this);
+}
+
+const _categoryResponseSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'CategoryResponse',
+  'properties': {
+    'id': {'type': 'integer'},
+    'name': {'type': 'string'},
+  },
+  'type': 'object',
+  'required': ['id', 'name'],
+};
+
+final class CategoryResponseValidator extends JsonValidator {
+  CategoryResponseValidator._();
+
+  static final instance = CategoryResponseValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _categoryResponseSchema;
+}
+
+extension CategoryResponseValidation on CategoryResponse {
+  List<ValidationError>? validate() {
+    final result = CategoryResponseValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

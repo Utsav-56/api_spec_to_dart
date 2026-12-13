@@ -1,66 +1,3 @@
-/// Body_security-login
-///
-/// ```json
-/// {
-///     "properties": {
-///         "grant_type": {
-///             "anyOf": [
-///                 {
-///                     "type": "string",
-///                     "pattern": "^password$"
-///                 },
-///                 {
-///                     "type": "null"
-///                 }
-///             ],
-///             "title": "Grant Type"
-///         },
-///         "username": {
-///             "type": "string",
-///             "title": "Username"
-///         },
-///         "password": {
-///             "type": "string",
-///             "title": "Password"
-///         },
-///         "scope": {
-///             "type": "string",
-///             "default": "",
-///             "title": "Scope"
-///         },
-///         "client_id": {
-///             "anyOf": [
-///                 {
-///                     "type": "string"
-///                 },
-///                 {
-///                     "type": "null"
-///                 }
-///             ],
-///             "title": "Client Id"
-///         },
-///         "client_secret": {
-///             "anyOf": [
-///                 {
-///                     "type": "string"
-///                 },
-///                 {
-///                     "type": "null"
-///                 }
-///             ],
-///             "title": "Client Secret"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "username",
-///         "password"
-///     ],
-///     "title": "Body_security-login"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'body_security_login.freezed.dart';
 part 'body_security_login.g.dart';
@@ -117,4 +54,53 @@ class BodySecurityLogin with _$BodySecurityLogin {
   static const String clientSecretKey_ = 'client_secret';
 
   Map<String, dynamic> toJson() => _$BodySecurityLoginToJson(this);
+}
+
+const _bodySecurityLoginSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'BodySecurityLogin',
+  'properties': {
+    'grant_type': {
+      'anyOf': [
+        {'type': 'string', 'pattern': '^password\$'},
+        {'type': 'null'},
+      ],
+    },
+    'username': {'type': 'string'},
+    'password': {'type': 'string'},
+    'scope': {
+      'type': ['string', 'null'],
+      'default': '',
+    },
+    'client_id': {
+      'anyOf': [
+        {'type': 'string'},
+        {'type': 'null'},
+      ],
+    },
+    'client_secret': {
+      'anyOf': [
+        {'type': 'string'},
+        {'type': 'null'},
+      ],
+    },
+  },
+  'type': 'object',
+  'required': ['username', 'password'],
+};
+
+final class BodySecurityLoginValidator extends JsonValidator {
+  BodySecurityLoginValidator._();
+
+  static final instance = BodySecurityLoginValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _bodySecurityLoginSchema;
+}
+
+extension BodySecurityLoginValidation on BodySecurityLogin {
+  List<ValidationError>? validate() {
+    final result = BodySecurityLoginValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

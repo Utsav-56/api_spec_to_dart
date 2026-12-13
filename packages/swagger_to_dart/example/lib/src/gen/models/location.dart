@@ -1,41 +1,3 @@
-/// Location
-///
-/// ```json
-/// {
-///     "properties": {
-///         "lat": {
-///             "type": "number",
-///             "description": "Latitude coordinate between -90 and 90 degrees",
-///             "title": "Latitude"
-///         },
-///         "lng": {
-///             "type": "number",
-///             "description": "Longitude coordinate between -180 and 180 degrees",
-///             "title": "Longitude"
-///         },
-///         "name": {
-///             "anyOf": [
-///                 {
-///                     "type": "string"
-///                 },
-///                 {
-///                     "type": "null"
-///                 }
-///             ],
-///             "description": "Optional location name",
-///             "title": "Name"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "lat",
-///         "lng"
-///     ],
-///     "title": "Location"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'location.freezed.dart';
 part 'location.g.dart';
@@ -67,4 +29,37 @@ class Location with _$Location {
   static const String nameKey_ = 'name';
 
   Map<String, dynamic> toJson() => _$LocationToJson(this);
+}
+
+const _locationSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'Location',
+  'properties': {
+    'lat': {'type': 'number', 'maximum': 90.0, 'minimum': -90.0},
+    'lng': {'type': 'number', 'maximum': 180.0, 'minimum': -180.0},
+    'name': {
+      'anyOf': [
+        {'type': 'string'},
+        {'type': 'null'},
+      ],
+    },
+  },
+  'type': 'object',
+  'required': ['lat', 'lng'],
+};
+
+final class LocationValidator extends JsonValidator {
+  LocationValidator._();
+
+  static final instance = LocationValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _locationSchema;
+}
+
+extension LocationValidation on Location {
+  List<ValidationError>? validate() {
+    final result = LocationValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

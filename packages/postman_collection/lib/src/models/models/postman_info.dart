@@ -1,38 +1,3 @@
-/// info
-///
-/// ```json
-/// {
-///     "properties": {
-///         "name": {
-///             "type": "string",
-///             "description": "A collection's friendly name is defined by this field. You would want to set this field to a value that would allow you to easily identify this collection among a bunch of other collections, as such outlining its usage or content.",
-///             "title": "Name of the collection"
-///         },
-///         "_postman_id": {
-///             "type": "string",
-///             "description": "Every collection is identified by the unique value of this field. The value of this field is usually easiest to generate using a UID generator function. If you already have a collection, it is recommended that you maintain the same id since changing the id usually implies that is a different collection than it was originally.\n *Note: This field exists for compatibility reasons with Collection Format V1.*"
-///         },
-///         "description": {
-///             "$ref": "#/components/schemas/description"
-///         },
-///         "version": {
-///             "$ref": "#/components/schemas/version"
-///         },
-///         "schema": {
-///             "type": "string",
-///             "description": "This should ideally hold a link to the Postman schema that is used to validate this collection. E.g: https://schema.getpostman.com/collection/v1"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "name",
-///         "schema"
-///     ],
-///     "description": "Detailed description of the info block"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'postman_info.freezed.dart';
 part 'postman_info.g.dart';
@@ -82,4 +47,76 @@ class PostmanInfo with _$PostmanInfo {
   static const String schemaKey_ = 'schema';
 
   Map<String, dynamic> toJson() => _$PostmanInfoToJson(this);
+}
+
+const _postmanInfoSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PostmanInfo',
+  'type': 'object',
+  'properties': {
+    'name': {'type': 'string'},
+    '_postman_id': {
+      'type': ['string', 'null'],
+    },
+    'description': {
+      'oneOf': [
+        {
+          'type': 'object',
+          'properties': {
+            'content': {
+              'type': ['string', 'null'],
+            },
+            'type': {
+              'type': ['string', 'null'],
+            },
+            'version': <String, dynamic>{},
+          },
+        },
+        {'type': 'string'},
+        {'type': 'null'},
+      ],
+    },
+    'version': {
+      'anyOf': [
+        {
+          'oneOf': [
+            {
+              'type': 'object',
+              'properties': {
+                'major': {'minimum': 0, 'type': 'integer'},
+                'minor': {'minimum': 0, 'type': 'integer'},
+                'patch': {'minimum': 0, 'type': 'integer'},
+                'identifier': {
+                  'type': ['string', 'null'],
+                  'maxLength': 10,
+                },
+                'meta': <String, dynamic>{},
+              },
+              'required': ['major', 'minor', 'patch'],
+            },
+            {'type': 'string'},
+          ],
+        },
+        {'type': 'null'},
+      ],
+    },
+    'schema': {'type': 'string'},
+  },
+  'required': ['name', 'schema'],
+};
+
+final class PostmanInfoValidator extends JsonValidator {
+  PostmanInfoValidator._();
+
+  static final instance = PostmanInfoValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _postmanInfoSchema;
+}
+
+extension PostmanInfoValidation on PostmanInfo {
+  List<ValidationError>? validate() {
+    final result = PostmanInfoValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

@@ -1,83 +1,3 @@
-/// User
-///
-/// ```json
-/// {
-///     "properties": {
-///         "username": {
-///             "type": "string",
-///             "maxLength": 50,
-///             "minLength": 3,
-///             "description": "Username between 3-50 characters, alphanumeric with _ and -",
-///             "pattern": "^[a-zA-Z0-9_-]+$",
-///             "title": "Username"
-///         },
-///         "email": {
-///             "type": "string",
-///             "format": "email",
-///             "description": "Valid email address",
-///             "title": "Email"
-///         },
-///         "full_name": {
-///             "anyOf": [
-///                 {
-///                     "type": "string"
-///                 },
-///                 {
-///                     "type": "null"
-///                 }
-///             ],
-///             "description": "User's full name",
-///             "title": "Full Name"
-///         },
-///         "id": {
-///             "type": "integer",
-///             "description": "Unique user identifier",
-///             "title": "Id"
-///         },
-///         "is_active": {
-///             "type": "boolean",
-///             "description": "User account status",
-///             "default": true,
-///             "title": "Is Active"
-///         },
-///         "created_at": {
-///             "type": "string",
-///             "format": "date-time",
-///             "description": "Account creation timestamp",
-///             "title": "Created At"
-///         },
-///         "location": {
-///             "anyOf": [
-///                 {
-///                     "$ref": "#/components/schemas/Location"
-///                 },
-///                 {
-///                     "type": "null"
-///                 }
-///             ],
-///             "description": "User's location information"
-///         },
-///         "tags": {
-///             "type": "array",
-///             "items": {
-///                 "type": "string"
-///             },
-///             "description": "list of tags associated with the user",
-///             "default": [],
-///             "title": "Tags"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "username",
-///         "email",
-///         "id"
-///     ],
-///     "title": "User"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'user.freezed.dart';
 part 'user.g.dart';
@@ -147,4 +67,75 @@ class User with _$User {
   static const String tagsKey_ = 'tags';
 
   Map<String, dynamic> toJson() => _$UserToJson(this);
+}
+
+const _userSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'User',
+  'properties': {
+    'username': {
+      'type': 'string',
+      'maxLength': 50,
+      'minLength': 3,
+      'pattern': '^[a-zA-Z0-9_-]+\$',
+    },
+    'email': {'type': 'string', 'format': 'email'},
+    'full_name': {
+      'anyOf': [
+        {'type': 'string'},
+        {'type': 'null'},
+      ],
+    },
+    'id': {'type': 'integer', 'exclusiveMinimum': 0.0},
+    'is_active': {
+      'type': ['boolean', 'null'],
+      'default': true,
+    },
+    'created_at': {
+      'type': ['string', 'null'],
+      'format': 'date-time',
+    },
+    'location': {
+      'anyOf': [
+        {
+          'properties': {
+            'lat': {'type': 'number', 'maximum': 90.0, 'minimum': -90.0},
+            'lng': {'type': 'number', 'maximum': 180.0, 'minimum': -180.0},
+            'name': {
+              'anyOf': [
+                {'type': 'string'},
+                {'type': 'null'},
+              ],
+            },
+          },
+          'type': 'object',
+          'required': ['lat', 'lng'],
+        },
+        {'type': 'null'},
+      ],
+    },
+    'tags': {
+      'items': {'type': 'string'},
+      'type': ['array', 'null'],
+      'default': [],
+    },
+  },
+  'type': 'object',
+  'required': ['username', 'email', 'id'],
+};
+
+final class UserValidator extends JsonValidator {
+  UserValidator._();
+
+  static final instance = UserValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _userSchema;
+}
+
+extension UserValidation on User {
+  List<ValidationError>? validate() {
+    final result = UserValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

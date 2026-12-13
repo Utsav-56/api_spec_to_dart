@@ -1,38 +1,3 @@
-/// PostmanFormParameterTextValue
-///
-/// ```json
-/// {
-///     "properties": {
-///         "key": {
-///             "type": "string"
-///         },
-///         "value": {
-///             "type": "string"
-///         },
-///         "disabled": {
-///             "type": "boolean",
-///             "description": "When set to true, prevents this form data entity from being sent.",
-///             "default": false
-///         },
-///         "type": {
-///             "type": "string",
-///             "const": "text"
-///         },
-///         "contentType": {
-///             "type": "string",
-///             "description": "Override Content-Type header of this form data entity."
-///         },
-///         "description": {
-///             "$ref": "#/components/schemas/description"
-///         }
-///     },
-///     "required": [
-///         "key"
-///     ]
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'postman_form_parameter_text_value.freezed.dart';
 part 'postman_form_parameter_text_value.g.dart';
@@ -89,4 +54,64 @@ class PostmanFormParameterTextValue with _$PostmanFormParameterTextValue {
   static const String descriptionKey_ = 'description';
 
   Map<String, dynamic> toJson() => _$PostmanFormParameterTextValueToJson(this);
+}
+
+const _postmanFormParameterTextValueSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PostmanFormParameterTextValue',
+  'properties': {
+    'key': {'type': 'string'},
+    'value': {
+      'type': ['string', 'null'],
+    },
+    'disabled': {
+      'type': ['boolean', 'null'],
+      'default': false,
+    },
+    'type': {
+      'type': ['string', 'null'],
+      'enum': ['text', null],
+    },
+    'contentType': {
+      'type': ['string', 'null'],
+    },
+    'description': {
+      'oneOf': [
+        {
+          'type': 'object',
+          'properties': {
+            'content': {
+              'type': ['string', 'null'],
+            },
+            'type': {
+              'type': ['string', 'null'],
+            },
+            'version': <String, dynamic>{},
+          },
+        },
+        {'type': 'string'},
+        {'type': 'null'},
+      ],
+    },
+  },
+  'required': ['key'],
+};
+
+final class PostmanFormParameterTextValueValidator extends JsonValidator {
+  PostmanFormParameterTextValueValidator._();
+
+  static final instance = PostmanFormParameterTextValueValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _postmanFormParameterTextValueSchema;
+}
+
+extension PostmanFormParameterTextValueValidation
+    on PostmanFormParameterTextValue {
+  List<ValidationError>? validate() {
+    final result = PostmanFormParameterTextValueValidator.instance.validate(
+      toJson(),
+    );
+    return result.isEmpty ? null : result;
+  }
 }

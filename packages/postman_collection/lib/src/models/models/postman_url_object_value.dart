@@ -1,108 +1,3 @@
-/// PostmanUrlObjectValue
-///
-/// ```json
-/// {
-///     "properties": {
-///         "raw": {
-///             "type": "string",
-///             "description": "The string representation of the request URL, including the protocol, host, path, hash, query parameter(s) and path variable(s)."
-///         },
-///         "protocol": {
-///             "type": "string",
-///             "description": "The protocol associated with the request, E.g: 'http'"
-///         },
-///         "host": {
-///             "oneOf": [
-///                 {
-///                     "type": "string"
-///                 },
-///                 {
-///                     "type": "array",
-///                     "items": {
-///                         "type": "string"
-///                     },
-///                     "description": "The host, split into subdomain strings."
-///                 }
-///             ],
-///             "description": "The host for the URL, E.g: api.yourdomain.com. Can be stored as a string or as an array of strings.",
-///             "title": "Host"
-///         },
-///         "path": {
-///             "oneOf": [
-///                 {
-///                     "type": "string"
-///                 },
-///                 {
-///                     "type": "array",
-///                     "items": {
-///                         "oneOf": [
-///                             {
-///                                 "type": "string"
-///                             },
-///                             {
-///                                 "type": "object",
-///                                 "properties": {
-///                                     "type": {
-///                                         "type": "string"
-///                                     },
-///                                     "value": {
-///                                         "type": "string"
-///                                     }
-///                                 }
-///                             }
-///                         ]
-///                     },
-///                     "description": "The complete path of the current url, broken down into segments. A segment could be a string, or a path variable."
-///                 }
-///             ]
-///         },
-///         "port": {
-///             "type": "string",
-///             "description": "The port number present in this URL. An empty value implies 80/443 depending on whether the protocol field contains http/https."
-///         },
-///         "query": {
-///             "type": "array",
-///             "items": {
-///                 "type": "object",
-///                 "properties": {
-///                     "key": {
-///                         "type": "string",
-///                         "nullable": true
-///                     },
-///                     "value": {
-///                         "type": "string",
-///                         "nullable": true
-///                     },
-///                     "disabled": {
-///                         "type": "boolean",
-///                         "description": "If set to true, the current query parameter will not be sent with the request.",
-///                         "default": false
-///                     },
-///                     "description": {
-///                         "$ref": "#/components/schemas/description"
-///                     }
-///                 },
-///                 "title": "QueryParam"
-///             },
-///             "description": "An array of QueryParams, which is basically the query string part of the URL, parsed into separate variables"
-///         },
-///         "hash": {
-///             "type": "string",
-///             "description": "Contains the URL fragment (if any). Usually this is not transmitted over the network, but it could be useful to store this in some cases."
-///         },
-///         "variable": {
-///             "type": "array",
-///             "items": {
-///                 "$ref": "#/components/schemas/variable"
-///             },
-///             "description": "Postman supports path variables with the syntax `/path/:variableName/to/somewhere`. These variables are stored in this field."
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'postman_url_object_value.freezed.dart';
 part 'postman_url_object_value.g.dart';
@@ -173,4 +68,178 @@ class PostmanUrlObjectValue with _$PostmanUrlObjectValue {
   static const String variableKey_ = 'variable';
 
   Map<String, dynamic> toJson() => _$PostmanUrlObjectValueToJson(this);
+}
+
+const _postmanUrlObjectValueSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PostmanUrlObjectValue',
+  'type': 'object',
+  'properties': {
+    'raw': {
+      'type': ['string', 'null'],
+    },
+    'protocol': {
+      'type': ['string', 'null'],
+    },
+    'host': {
+      'anyOf': [
+        {
+          'oneOf': [
+            {'type': 'string'},
+            {
+              'type': 'array',
+              'items': {'type': 'string'},
+            },
+          ],
+        },
+        {'type': 'null'},
+      ],
+    },
+    'path': {
+      'anyOf': [
+        {
+          'oneOf': [
+            {'type': 'string'},
+            {
+              'type': 'array',
+              'items': {
+                'oneOf': [
+                  {'type': 'string'},
+                  {
+                    'type': 'object',
+                    'properties': {
+                      'type': {
+                        'type': ['string', 'null'],
+                      },
+                      'value': {
+                        'type': ['string', 'null'],
+                      },
+                    },
+                  },
+                ],
+              },
+            },
+          ],
+        },
+        {'type': 'null'},
+      ],
+    },
+    'port': {
+      'type': ['string', 'null'],
+    },
+    'query': {
+      'type': ['array', 'null'],
+      'items': {
+        'type': 'object',
+        'properties': {
+          'key': {
+            'type': ['string', 'null'],
+          },
+          'value': {
+            'type': ['string', 'null'],
+          },
+          'disabled': {
+            'type': ['boolean', 'null'],
+            'default': false,
+          },
+          'description': {
+            'oneOf': [
+              {
+                'type': 'object',
+                'properties': {
+                  'content': {
+                    'type': ['string', 'null'],
+                  },
+                  'type': {
+                    'type': ['string', 'null'],
+                  },
+                  'version': <String, dynamic>{},
+                },
+              },
+              {'type': 'string'},
+              {'type': 'null'},
+            ],
+          },
+        },
+      },
+    },
+    'hash': {
+      'type': ['string', 'null'],
+    },
+    'variable': {
+      'type': ['array', 'null'],
+      'items': {
+        'type': 'object',
+        'properties': {
+          'id': {
+            'type': ['string', 'null'],
+          },
+          'key': {
+            'type': ['string', 'null'],
+          },
+          'value': <String, dynamic>{},
+          'type': {
+            'type': ['string', 'null'],
+            'enum': ['string', 'boolean', 'any', 'number', null],
+          },
+          'name': {
+            'type': ['string', 'null'],
+          },
+          'description': {
+            'oneOf': [
+              {
+                'type': 'object',
+                'properties': {
+                  'content': {
+                    'type': ['string', 'null'],
+                  },
+                  'type': {
+                    'type': ['string', 'null'],
+                  },
+                  'version': <String, dynamic>{},
+                },
+              },
+              {'type': 'string'},
+              {'type': 'null'},
+            ],
+          },
+          'system': {
+            'type': ['boolean', 'null'],
+            'default': false,
+          },
+          'disabled': {
+            'type': ['boolean', 'null'],
+            'default': false,
+          },
+        },
+        'anyOf': [
+          {
+            'required': ['id'],
+          },
+          {
+            'required': ['key'],
+          },
+          {
+            'required': ['id', 'key'],
+          },
+        ],
+      },
+    },
+  },
+};
+
+final class PostmanUrlObjectValueValidator extends JsonValidator {
+  PostmanUrlObjectValueValidator._();
+
+  static final instance = PostmanUrlObjectValueValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _postmanUrlObjectValueSchema;
+}
+
+extension PostmanUrlObjectValueValidation on PostmanUrlObjectValue {
+  List<ValidationError>? validate() {
+    final result = PostmanUrlObjectValueValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

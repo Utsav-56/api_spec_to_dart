@@ -1,41 +1,3 @@
-/// UpdateAccountNoMandatoryFieldsBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "account_name": {
-///             "type": "string"
-///         },
-///         "phone": {
-///             "type": "string"
-///         },
-///         "email": {
-///             "type": "string"
-///         },
-///         "push_limits": {
-///             "type": "integer"
-///         },
-///         "sms_limits": {
-///             "type": "integer"
-///         },
-///         "expire_at": {
-///             "type": "string"
-///         },
-///         "cities": {
-///             "type": "array",
-///             "items": {
-///                 "type": "integer"
-///             }
-///         },
-///         "enable": {
-///             "type": "integer"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'update_account_no_mandatory_fields_body.freezed.dart';
 part 'update_account_no_mandatory_fields_body.g.dart';
@@ -109,4 +71,56 @@ class UpdateAccountNoMandatoryFieldsBody
 
   Map<String, dynamic> toJson() =>
       _$UpdateAccountNoMandatoryFieldsBodyToJson(this);
+}
+
+const _updateAccountNoMandatoryFieldsBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'UpdateAccountNoMandatoryFieldsBody',
+  'type': 'object',
+  'properties': {
+    'account_name': {
+      'type': ['string', 'null'],
+    },
+    'phone': {
+      'type': ['string', 'null'],
+    },
+    'email': {
+      'type': ['string', 'null'],
+    },
+    'push_limits': {
+      'type': ['integer', 'null'],
+    },
+    'sms_limits': {
+      'type': ['integer', 'null'],
+    },
+    'expire_at': {
+      'type': ['string', 'null'],
+    },
+    'cities': {
+      'type': ['array', 'null'],
+      'items': {'type': 'integer'},
+    },
+    'enable': {
+      'type': ['integer', 'null'],
+    },
+  },
+};
+
+final class UpdateAccountNoMandatoryFieldsBodyValidator extends JsonValidator {
+  UpdateAccountNoMandatoryFieldsBodyValidator._();
+
+  static final instance = UpdateAccountNoMandatoryFieldsBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema =>
+      _updateAccountNoMandatoryFieldsBodySchema;
+}
+
+extension UpdateAccountNoMandatoryFieldsBodyValidation
+    on UpdateAccountNoMandatoryFieldsBody {
+  List<ValidationError>? validate() {
+    final result = UpdateAccountNoMandatoryFieldsBodyValidator.instance
+        .validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

@@ -1,23 +1,3 @@
-/// S3PathModel
-///
-/// ```json
-/// {
-///     "properties": {
-///         "s3_path": {
-///             "type": "string",
-///             "pattern": "^s3://([^/]+)/(.*?([^/]+)/?)$",
-///             "title": "S3 Path"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "s3_path"
-///     ],
-///     "title": "S3PathModel"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 's3_path_model.freezed.dart';
 part 's3_path_model.g.dart';
@@ -37,4 +17,30 @@ class S3PathModel with _$S3PathModel {
   static const String s3PathKey_ = 's3_path';
 
   Map<String, dynamic> toJson() => _$S3PathModelToJson(this);
+}
+
+const _s3PathModelSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'S3PathModel',
+  'properties': {
+    's3_path': {'type': 'string', 'pattern': '^s3://([^/]+)/(.*?([^/]+)/?)\$'},
+  },
+  'type': 'object',
+  'required': ['s3_path'],
+};
+
+final class S3PathModelValidator extends JsonValidator {
+  S3PathModelValidator._();
+
+  static final instance = S3PathModelValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _s3PathModelSchema;
+}
+
+extension S3PathModelValidation on S3PathModel {
+  List<ValidationError>? validate() {
+    final result = S3PathModelValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

@@ -1,25 +1,3 @@
-/// GenericGetNestedBaseAndPaginationQueryParameters
-///
-/// ```json
-/// {
-///     "properties": {
-///         "page": {
-///             "type": "integer",
-///             "default": 1,
-///             "title": "Page"
-///         },
-///         "per_page": {
-///             "type": "integer",
-///             "default": 10,
-///             "title": "Per Page"
-///         }
-///     },
-///     "type": "object",
-///     "required": []
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'generic_get_nested_base_and_pagination_query_parameters.freezed.dart';
 part 'generic_get_nested_base_and_pagination_query_parameters.g.dart';
@@ -51,4 +29,46 @@ class GenericGetNestedBaseAndPaginationQueryParameters
 
   Map<String, dynamic> toJson() =>
       _$GenericGetNestedBaseAndPaginationQueryParametersToJson(this);
+}
+
+const _genericGetNestedBaseAndPaginationQueryParametersSchema =
+    <String, dynamic>{
+      '\$schema': 'http://json-schema.org/draft-07/schema#',
+      '\$id': 'GenericGetNestedBaseAndPaginationQueryParameters',
+      'type': 'object',
+      'properties': {
+        'page': {
+          'type': ['integer', 'null'],
+          'minimum': 1,
+          'default': 1,
+        },
+        'per_page': {
+          'type': ['integer', 'null'],
+          'maximum': 100,
+          'minimum': 1,
+          'default': 10,
+        },
+      },
+    };
+
+final class GenericGetNestedBaseAndPaginationQueryParametersValidator
+    extends JsonValidator {
+  GenericGetNestedBaseAndPaginationQueryParametersValidator._();
+
+  static final instance =
+      GenericGetNestedBaseAndPaginationQueryParametersValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema =>
+      _genericGetNestedBaseAndPaginationQueryParametersSchema;
+}
+
+extension GenericGetNestedBaseAndPaginationQueryParametersValidation
+    on GenericGetNestedBaseAndPaginationQueryParameters {
+  List<ValidationError>? validate() {
+    final result = GenericGetNestedBaseAndPaginationQueryParametersValidator
+        .instance
+        .validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

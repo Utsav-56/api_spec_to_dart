@@ -1,18 +1,3 @@
-/// GetStatusResponse
-///
-/// ```json
-/// {
-///     "properties": {
-///         "ok": {
-///             "type": "boolean"
-///         }
-///     },
-///     "type": "object",
-///     "title": "Response"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'get_status_response.freezed.dart';
 part 'get_status_response.g.dart';
@@ -32,4 +17,31 @@ class GetStatusResponse with _$GetStatusResponse {
   static const String okKey_ = 'ok';
 
   Map<String, dynamic> toJson() => _$GetStatusResponseToJson(this);
+}
+
+const _getStatusResponseSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'GetStatusResponse',
+  'type': 'object',
+  'properties': {
+    'ok': {
+      'type': ['boolean', 'null'],
+    },
+  },
+};
+
+final class GetStatusResponseValidator extends JsonValidator {
+  GetStatusResponseValidator._();
+
+  static final instance = GetStatusResponseValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _getStatusResponseSchema;
+}
+
+extension GetStatusResponseValidation on GetStatusResponse {
+  List<ValidationError>? validate() {
+    final result = GetStatusResponseValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

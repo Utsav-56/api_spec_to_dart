@@ -1,18 +1,3 @@
-/// PostmanCertificateCert
-///
-/// ```json
-/// {
-///     "properties": {
-///         "src": {
-///             "description": "The path to file containing key for certificate, on the file system"
-///         }
-///     },
-///     "type": "object",
-///     "description": "An object containing path to file certificate, on the file system"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'postman_certificate_cert.freezed.dart';
 part 'postman_certificate_cert.g.dart';
@@ -32,4 +17,27 @@ class PostmanCertificateCert with _$PostmanCertificateCert {
   static const String srcKey_ = 'src';
 
   Map<String, dynamic> toJson() => _$PostmanCertificateCertToJson(this);
+}
+
+const _postmanCertificateCertSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PostmanCertificateCert',
+  'type': 'object',
+  'properties': {'src': <String, dynamic>{}},
+};
+
+final class PostmanCertificateCertValidator extends JsonValidator {
+  PostmanCertificateCertValidator._();
+
+  static final instance = PostmanCertificateCertValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _postmanCertificateCertSchema;
+}
+
+extension PostmanCertificateCertValidation on PostmanCertificateCert {
+  List<ValidationError>? validate() {
+    final result = PostmanCertificateCertValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

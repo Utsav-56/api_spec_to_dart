@@ -1,27 +1,3 @@
-/// GetItemResponseOwner
-///
-/// ```json
-/// {
-///     "properties": {
-///         "id": {
-///             "type": "integer"
-///         },
-///         "email": {
-///             "type": "string",
-///             "nullable": true
-///         },
-///         "roles": {
-///             "type": "array",
-///             "items": {
-///                 "type": "string"
-///             }
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'get_item_response_owner.freezed.dart';
 part 'get_item_response_owner.g.dart';
@@ -53,4 +29,38 @@ class GetItemResponseOwner with _$GetItemResponseOwner {
   static const String rolesKey_ = 'roles';
 
   Map<String, dynamic> toJson() => _$GetItemResponseOwnerToJson(this);
+}
+
+const _getItemResponseOwnerSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'GetItemResponseOwner',
+  'type': ['object', 'null'],
+  'properties': {
+    'id': {
+      'type': ['integer', 'null'],
+    },
+    'email': {
+      'type': ['string', 'null'],
+    },
+    'roles': {
+      'type': ['array', 'null'],
+      'items': {'type': 'string'},
+    },
+  },
+};
+
+final class GetItemResponseOwnerValidator extends JsonValidator {
+  GetItemResponseOwnerValidator._();
+
+  static final instance = GetItemResponseOwnerValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _getItemResponseOwnerSchema;
+}
+
+extension GetItemResponseOwnerValidation on GetItemResponseOwner {
+  List<ValidationError>? validate() {
+    final result = GetItemResponseOwnerValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

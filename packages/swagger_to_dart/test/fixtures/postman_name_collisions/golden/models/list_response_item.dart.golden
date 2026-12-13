@@ -1,28 +1,3 @@
-/// ListResponseItem
-///
-/// ```json
-/// {
-///     "properties": {
-///         "map": {
-///             "type": "object",
-///             "properties": {
-///                 "string": {
-///                     "type": "string"
-///                 }
-///             }
-///         },
-///         "list": {
-///             "type": "array",
-///             "items": {
-///                 "type": "integer"
-///             }
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'list_response_item.freezed.dart';
 part 'list_response_item.g.dart';
@@ -48,4 +23,40 @@ class ListResponseItem with _$ListResponseItem {
   static const String listKey_ = 'list';
 
   Map<String, dynamic> toJson() => _$ListResponseItemToJson(this);
+}
+
+const _listResponseItemSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'ListResponseItem',
+  'type': 'object',
+  'properties': {
+    'map': {
+      'type': ['object', 'null'],
+      'properties': {
+        'string': {
+          'type': ['string', 'null'],
+        },
+      },
+    },
+    'list': {
+      'type': ['array', 'null'],
+      'items': {'type': 'integer'},
+    },
+  },
+};
+
+final class ListResponseItemValidator extends JsonValidator {
+  ListResponseItemValidator._();
+
+  static final instance = ListResponseItemValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _listResponseItemSchema;
+}
+
+extension ListResponseItemValidation on ListResponseItem {
+  List<ValidationError>? validate() {
+    final result = ListResponseItemValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

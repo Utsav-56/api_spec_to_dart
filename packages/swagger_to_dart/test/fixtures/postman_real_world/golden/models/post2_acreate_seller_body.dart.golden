@@ -1,53 +1,3 @@
-/// Post2AcreateSellerBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "id": {
-///             "type": "integer"
-///         },
-///         "full_name": {
-///             "type": "string"
-///         },
-///         "business_name": {
-///             "type": "string"
-///         },
-///         "password": {
-///             "type": "string"
-///         },
-///         "city_id": {
-///             "type": "integer"
-///         },
-///         "address": {
-///             "type": "string"
-///         },
-///         "nearest_point": {
-///             "type": "string"
-///         },
-///         "phone": {
-///             "type": "string"
-///         },
-///         "email": {
-///             "type": "string"
-///         },
-///         "device_token": {
-///             "type": "string"
-///         },
-///         "firebase_jwt": {
-///             "type": "string"
-///         },
-///         "firebase_uid": {
-///             "type": "integer"
-///         },
-///         "lang": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'post2_acreate_seller_body.freezed.dart';
 part 'post2_acreate_seller_body.g.dart';
@@ -153,4 +103,67 @@ class Post2AcreateSellerBody with _$Post2AcreateSellerBody {
   static const String langKey_ = 'lang';
 
   Map<String, dynamic> toJson() => _$Post2AcreateSellerBodyToJson(this);
+}
+
+const _post2AcreateSellerBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'Post2AcreateSellerBody',
+  'type': 'object',
+  'properties': {
+    'id': {
+      'type': ['integer', 'null'],
+    },
+    'full_name': {
+      'type': ['string', 'null'],
+    },
+    'business_name': {
+      'type': ['string', 'null'],
+    },
+    'password': {
+      'type': ['string', 'null'],
+    },
+    'city_id': {
+      'type': ['integer', 'null'],
+    },
+    'address': {
+      'type': ['string', 'null'],
+    },
+    'nearest_point': {
+      'type': ['string', 'null'],
+    },
+    'phone': {
+      'type': ['string', 'null'],
+    },
+    'email': {
+      'type': ['string', 'null'],
+    },
+    'device_token': {
+      'type': ['string', 'null'],
+    },
+    'firebase_jwt': {
+      'type': ['string', 'null'],
+    },
+    'firebase_uid': {
+      'type': ['integer', 'null'],
+    },
+    'lang': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class Post2AcreateSellerBodyValidator extends JsonValidator {
+  Post2AcreateSellerBodyValidator._();
+
+  static final instance = Post2AcreateSellerBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _post2AcreateSellerBodySchema;
+}
+
+extension Post2AcreateSellerBodyValidation on Post2AcreateSellerBody {
+  List<ValidationError>? validate() {
+    final result = Post2AcreateSellerBodyValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

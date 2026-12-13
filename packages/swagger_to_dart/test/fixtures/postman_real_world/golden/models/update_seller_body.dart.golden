@@ -1,32 +1,3 @@
-/// UpdateSellerBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "full_name": {
-///             "type": "string"
-///         },
-///         "business_name": {
-///             "type": "string"
-///         },
-///         "address": {
-///             "type": "string"
-///         },
-///         "nearest_point": {
-///             "type": "string"
-///         },
-///         "enable": {
-///             "type": "boolean"
-///         },
-///         "approve": {
-///             "type": "boolean"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'update_seller_body.freezed.dart';
 part 'update_seller_body.g.dart';
@@ -83,4 +54,46 @@ class UpdateSellerBody with _$UpdateSellerBody {
   static const String approveKey_ = 'approve';
 
   Map<String, dynamic> toJson() => _$UpdateSellerBodyToJson(this);
+}
+
+const _updateSellerBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'UpdateSellerBody',
+  'type': 'object',
+  'properties': {
+    'full_name': {
+      'type': ['string', 'null'],
+    },
+    'business_name': {
+      'type': ['string', 'null'],
+    },
+    'address': {
+      'type': ['string', 'null'],
+    },
+    'nearest_point': {
+      'type': ['string', 'null'],
+    },
+    'enable': {
+      'type': ['boolean', 'null'],
+    },
+    'approve': {
+      'type': ['boolean', 'null'],
+    },
+  },
+};
+
+final class UpdateSellerBodyValidator extends JsonValidator {
+  UpdateSellerBodyValidator._();
+
+  static final instance = UpdateSellerBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _updateSellerBodySchema;
+}
+
+extension UpdateSellerBodyValidation on UpdateSellerBody {
+  List<ValidationError>? validate() {
+    final result = UpdateSellerBodyValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

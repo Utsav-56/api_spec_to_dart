@@ -1,17 +1,3 @@
-/// WrapValue
-///
-/// ```json
-/// {
-///     "properties": {
-///         "a": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'wrap_value.freezed.dart';
 part 'wrap_value.g.dart';
@@ -31,4 +17,31 @@ class WrapValue with _$WrapValue {
   static const String aKey_ = 'a';
 
   Map<String, dynamic> toJson() => _$WrapValueToJson(this);
+}
+
+const _wrapValueSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'WrapValue',
+  'type': 'object',
+  'properties': {
+    'a': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class WrapValueValidator extends JsonValidator {
+  WrapValueValidator._();
+
+  static final instance = WrapValueValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _wrapValueSchema;
+}
+
+extension WrapValueValidation on WrapValue {
+  List<ValidationError>? validate() {
+    final result = WrapValueValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

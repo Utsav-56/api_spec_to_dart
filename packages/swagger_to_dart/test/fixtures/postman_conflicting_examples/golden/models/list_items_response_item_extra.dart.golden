@@ -1,17 +1,3 @@
-/// ListItemsResponseItemExtra
-///
-/// ```json
-/// {
-///     "properties": {
-///         "x": {
-///             "type": "integer"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'list_items_response_item_extra.freezed.dart';
 part 'list_items_response_item_extra.g.dart';
@@ -31,4 +17,33 @@ class ListItemsResponseItemExtra with _$ListItemsResponseItemExtra {
   static const String xKey_ = 'x';
 
   Map<String, dynamic> toJson() => _$ListItemsResponseItemExtraToJson(this);
+}
+
+const _listItemsResponseItemExtraSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'ListItemsResponseItemExtra',
+  'type': 'object',
+  'properties': {
+    'x': {
+      'type': ['integer', 'null'],
+    },
+  },
+};
+
+final class ListItemsResponseItemExtraValidator extends JsonValidator {
+  ListItemsResponseItemExtraValidator._();
+
+  static final instance = ListItemsResponseItemExtraValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _listItemsResponseItemExtraSchema;
+}
+
+extension ListItemsResponseItemExtraValidation on ListItemsResponseItemExtra {
+  List<ValidationError>? validate() {
+    final result = ListItemsResponseItemExtraValidator.instance.validate(
+      toJson(),
+    );
+    return result.isEmpty ? null : result;
+  }
 }

@@ -1,21 +1,3 @@
-/// ModelsResponseMultipleQueryParameters
-///
-/// ```json
-/// {
-///     "properties": {
-///         "is_user": {
-///             "type": "boolean",
-///             "description": "Whether to return a user or location",
-///             "default": true,
-///             "title": "Is User"
-///         }
-///     },
-///     "type": "object",
-///     "required": []
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'models_response_multiple_query_parameters.freezed.dart';
 part 'models_response_multiple_query_parameters.g.dart';
@@ -38,4 +20,36 @@ class ModelsResponseMultipleQueryParameters
 
   Map<String, dynamic> toJson() =>
       _$ModelsResponseMultipleQueryParametersToJson(this);
+}
+
+const _modelsResponseMultipleQueryParametersSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'ModelsResponseMultipleQueryParameters',
+  'type': 'object',
+  'properties': {
+    'is_user': {
+      'type': ['boolean', 'null'],
+      'default': true,
+    },
+  },
+};
+
+final class ModelsResponseMultipleQueryParametersValidator
+    extends JsonValidator {
+  ModelsResponseMultipleQueryParametersValidator._();
+
+  static final instance = ModelsResponseMultipleQueryParametersValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema =>
+      _modelsResponseMultipleQueryParametersSchema;
+}
+
+extension ModelsResponseMultipleQueryParametersValidation
+    on ModelsResponseMultipleQueryParameters {
+  List<ValidationError>? validate() {
+    final result = ModelsResponseMultipleQueryParametersValidator.instance
+        .validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

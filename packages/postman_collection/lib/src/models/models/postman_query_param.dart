@@ -1,31 +1,3 @@
-/// PostmanQueryParam
-///
-/// ```json
-/// {
-///     "properties": {
-///         "key": {
-///             "type": "string",
-///             "nullable": true
-///         },
-///         "value": {
-///             "type": "string",
-///             "nullable": true
-///         },
-///         "disabled": {
-///             "type": "boolean",
-///             "description": "If set to true, the current query parameter will not be sent with the request.",
-///             "default": false
-///         },
-///         "description": {
-///             "$ref": "#/components/schemas/description"
-///         }
-///     },
-///     "type": "object",
-///     "title": "QueryParam"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'postman_query_param.freezed.dart';
 part 'postman_query_param.g.dart';
@@ -68,4 +40,56 @@ class PostmanQueryParam with _$PostmanQueryParam {
   static const String descriptionKey_ = 'description';
 
   Map<String, dynamic> toJson() => _$PostmanQueryParamToJson(this);
+}
+
+const _postmanQueryParamSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PostmanQueryParam',
+  'type': 'object',
+  'properties': {
+    'key': {
+      'type': ['string', 'null'],
+    },
+    'value': {
+      'type': ['string', 'null'],
+    },
+    'disabled': {
+      'type': ['boolean', 'null'],
+      'default': false,
+    },
+    'description': {
+      'oneOf': [
+        {
+          'type': 'object',
+          'properties': {
+            'content': {
+              'type': ['string', 'null'],
+            },
+            'type': {
+              'type': ['string', 'null'],
+            },
+            'version': <String, dynamic>{},
+          },
+        },
+        {'type': 'string'},
+        {'type': 'null'},
+      ],
+    },
+  },
+};
+
+final class PostmanQueryParamValidator extends JsonValidator {
+  PostmanQueryParamValidator._();
+
+  static final instance = PostmanQueryParamValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _postmanQueryParamSchema;
+}
+
+extension PostmanQueryParamValidation on PostmanQueryParam {
+  List<ValidationError>? validate() {
+    final result = PostmanQueryParamValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

@@ -1,36 +1,3 @@
-/// Body_files-file_upload
-///
-/// ```json
-/// {
-///     "properties": {
-///         "file": {
-///             "type": "string",
-///             "format": "binary",
-///             "description": "File to upload",
-///             "title": "File"
-///         },
-///         "description": {
-///             "anyOf": [
-///                 {
-///                     "type": "string"
-///                 },
-///                 {
-///                     "type": "null"
-///                 }
-///             ],
-///             "description": "File description",
-///             "title": "Description"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "file"
-///     ],
-///     "title": "Body_files-file_upload"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'body_files_file_upload.freezed.dart';
 part 'body_files_file_upload.g.dart';
@@ -56,4 +23,39 @@ class BodyFilesFileUpload with _$BodyFilesFileUpload {
   static const String descriptionKey_ = 'description';
 
   Map<String, dynamic> toJson() => _$BodyFilesFileUploadToJson(this);
+}
+
+const _bodyFilesFileUploadSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'BodyFilesFileUpload',
+  'properties': {
+    'file': {'type': 'boolean'},
+    'description': {
+      'anyOf': [
+        {'type': 'string'},
+        {'type': 'null'},
+      ],
+    },
+  },
+  'type': 'object',
+  'required': ['file'],
+};
+
+final class BodyFilesFileUploadValidator extends JsonValidator {
+  BodyFilesFileUploadValidator._();
+
+  static final instance = BodyFilesFileUploadValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _bodyFilesFileUploadSchema;
+
+  @override
+  Set<String> get fileFields => const {'file'};
+}
+
+extension BodyFilesFileUploadValidation on BodyFilesFileUpload {
+  List<ValidationError>? validate() {
+    final result = BodyFilesFileUploadValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

@@ -1,32 +1,3 @@
-/// Body_files-files_multiple
-///
-/// ```json
-/// {
-///     "properties": {
-///         "files": {
-///             "type": "array",
-///             "items": {
-///                 "type": "string",
-///                 "format": "binary"
-///             },
-///             "description": "list of files to upload",
-///             "title": "Files"
-///         },
-///         "notes": {
-///             "type": "string",
-///             "description": "Notes about the uploads",
-///             "title": "Notes"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "files"
-///     ],
-///     "title": "Body_files-files_multiple"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'body_files_files_multiple.freezed.dart';
 part 'body_files_files_multiple.g.dart';
@@ -52,4 +23,36 @@ class BodyFilesFilesMultiple with _$BodyFilesFilesMultiple {
   static const String notesKey_ = 'notes';
 
   Map<String, dynamic> toJson() => _$BodyFilesFilesMultipleToJson(this);
+}
+
+const _bodyFilesFilesMultipleSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'BodyFilesFilesMultiple',
+  'properties': {
+    'files': {'type': 'boolean'},
+    'notes': {
+      'type': ['string', 'null'],
+    },
+  },
+  'type': 'object',
+  'required': ['files'],
+};
+
+final class BodyFilesFilesMultipleValidator extends JsonValidator {
+  BodyFilesFilesMultipleValidator._();
+
+  static final instance = BodyFilesFilesMultipleValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _bodyFilesFilesMultipleSchema;
+
+  @override
+  Set<String> get fileFields => const {'files'};
+}
+
+extension BodyFilesFilesMultipleValidation on BodyFilesFilesMultiple {
+  List<ValidationError>? validate() {
+    final result = BodyFilesFilesMultipleValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

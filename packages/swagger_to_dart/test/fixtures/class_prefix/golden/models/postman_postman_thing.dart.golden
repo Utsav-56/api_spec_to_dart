@@ -1,18 +1,3 @@
-/// PostmanThing
-///
-/// ```json
-/// {
-///     "properties": {
-///         "v": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object",
-///     "description": "A name that starts with the prefix still gets it, once."
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'postman_postman_thing.freezed.dart';
 part 'postman_postman_thing.g.dart';
@@ -32,4 +17,31 @@ class PostmanPostmanThing with _$PostmanPostmanThing {
   static const String vKey_ = 'v';
 
   Map<String, dynamic> toJson() => _$PostmanPostmanThingToJson(this);
+}
+
+const _postmanPostmanThingSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PostmanPostmanThing',
+  'type': 'object',
+  'properties': {
+    'v': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class PostmanPostmanThingValidator extends JsonValidator {
+  PostmanPostmanThingValidator._();
+
+  static final instance = PostmanPostmanThingValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _postmanPostmanThingSchema;
+}
+
+extension PostmanPostmanThingValidation on PostmanPostmanThing {
+  List<ValidationError>? validate() {
+    final result = PostmanPostmanThingValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

@@ -1,18 +1,3 @@
-/// Thing
-///
-/// ```json
-/// {
-///     "properties": {
-///         "a": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object",
-///     "title": "Thing"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'thing.freezed.dart';
 part 'thing.g.dart';
@@ -31,4 +16,31 @@ class Thing with _$Thing {
   static const String aKey_ = 'a';
 
   Map<String, dynamic> toJson() => _$ThingToJson(this);
+}
+
+const _thingSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'Thing',
+  'type': 'object',
+  'properties': {
+    'a': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class ThingValidator extends JsonValidator {
+  ThingValidator._();
+
+  static final instance = ThingValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _thingSchema;
+}
+
+extension ThingValidation on Thing {
+  List<ValidationError>? validate() {
+    final result = ThingValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

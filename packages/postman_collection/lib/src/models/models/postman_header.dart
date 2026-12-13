@@ -1,35 +1,3 @@
-/// header
-///
-/// ```json
-/// {
-///     "properties": {
-///         "key": {
-///             "type": "string",
-///             "description": "This holds the LHS of the HTTP Header, e.g ``Content-Type`` or ``X-Custom-Header``"
-///         },
-///         "value": {
-///             "type": "string",
-///             "description": "The value (or the RHS) of the Header is stored in this field."
-///         },
-///         "disabled": {
-///             "type": "boolean",
-///             "description": "If set to true, the current header will not be sent with requests.",
-///             "default": false
-///         },
-///         "description": {
-///             "$ref": "#/components/schemas/description"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "key",
-///         "value"
-///     ],
-///     "description": "Represents a single HTTP Header"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'postman_header.freezed.dart';
 part 'postman_header.g.dart';
@@ -72,4 +40,53 @@ class PostmanHeader with _$PostmanHeader {
   static const String descriptionKey_ = 'description';
 
   Map<String, dynamic> toJson() => _$PostmanHeaderToJson(this);
+}
+
+const _postmanHeaderSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PostmanHeader',
+  'type': 'object',
+  'properties': {
+    'key': {'type': 'string'},
+    'value': {'type': 'string'},
+    'disabled': {
+      'type': ['boolean', 'null'],
+      'default': false,
+    },
+    'description': {
+      'oneOf': [
+        {
+          'type': 'object',
+          'properties': {
+            'content': {
+              'type': ['string', 'null'],
+            },
+            'type': {
+              'type': ['string', 'null'],
+            },
+            'version': <String, dynamic>{},
+          },
+        },
+        {'type': 'string'},
+        {'type': 'null'},
+      ],
+    },
+  },
+  'required': ['key', 'value'],
+};
+
+final class PostmanHeaderValidator extends JsonValidator {
+  PostmanHeaderValidator._();
+
+  static final instance = PostmanHeaderValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _postmanHeaderSchema;
+}
+
+extension PostmanHeaderValidation on PostmanHeader {
+  List<ValidationError>? validate() {
+    final result = PostmanHeaderValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

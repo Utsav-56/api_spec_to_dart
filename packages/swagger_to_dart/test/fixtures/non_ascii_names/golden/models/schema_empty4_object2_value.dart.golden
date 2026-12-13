@@ -1,20 +1,3 @@
-/// SchemaEmpty4Object2Value
-///
-/// ```json
-/// {
-///     "properties": {
-///         "iban": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "iban"
-///     ]
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'schema_empty4_object2_value.freezed.dart';
 part 'schema_empty4_object2_value.g.dart';
@@ -34,4 +17,32 @@ class SchemaEmpty4Object2Value with _$SchemaEmpty4Object2Value {
   static const String ibanKey_ = 'iban';
 
   Map<String, dynamic> toJson() => _$SchemaEmpty4Object2ValueToJson(this);
+}
+
+const _schemaEmpty4Object2ValueSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'SchemaEmpty4Object2Value',
+  'type': 'object',
+  'properties': {
+    'iban': {'type': 'string'},
+  },
+  'required': ['iban'],
+};
+
+final class SchemaEmpty4Object2ValueValidator extends JsonValidator {
+  SchemaEmpty4Object2ValueValidator._();
+
+  static final instance = SchemaEmpty4Object2ValueValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _schemaEmpty4Object2ValueSchema;
+}
+
+extension SchemaEmpty4Object2ValueValidation on SchemaEmpty4Object2Value {
+  List<ValidationError>? validate() {
+    final result = SchemaEmpty4Object2ValueValidator.instance.validate(
+      toJson(),
+    );
+    return result.isEmpty ? null : result;
+  }
 }

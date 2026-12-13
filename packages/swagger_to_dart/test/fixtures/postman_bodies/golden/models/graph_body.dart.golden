@@ -1,25 +1,3 @@
-/// GraphBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "query": {
-///             "type": "string"
-///         },
-///         "variables": {
-///             "type": "object",
-///             "properties": {
-///                 "first": {
-///                     "type": "integer"
-///                 }
-///             }
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'graph_body.freezed.dart';
 part 'graph_body.g.dart';
@@ -45,4 +23,39 @@ class GraphBody with _$GraphBody {
   static const String variablesKey_ = 'variables';
 
   Map<String, dynamic> toJson() => _$GraphBodyToJson(this);
+}
+
+const _graphBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'GraphBody',
+  'type': 'object',
+  'properties': {
+    'query': {
+      'type': ['string', 'null'],
+    },
+    'variables': {
+      'type': ['object', 'null'],
+      'properties': {
+        'first': {
+          'type': ['integer', 'null'],
+        },
+      },
+    },
+  },
+};
+
+final class GraphBodyValidator extends JsonValidator {
+  GraphBodyValidator._();
+
+  static final instance = GraphBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _graphBodySchema;
+}
+
+extension GraphBodyValidation on GraphBody {
+  List<ValidationError>? validate() {
+    final result = GraphBodyValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

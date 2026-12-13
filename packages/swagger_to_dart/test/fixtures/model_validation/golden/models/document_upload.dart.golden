@@ -1,0 +1,69 @@
+import 'exports.dart';
+part 'document_upload.freezed.dart';
+part 'document_upload.g.dart';
+
+@freezed
+@jsonSerializable
+class DocumentUpload with _$DocumentUpload {
+  const DocumentUpload({
+    required this.file,
+    this.thumbnail,
+    required this.title,
+  });
+
+  factory DocumentUpload.fromJson(Map<String, dynamic> json) =>
+      _$DocumentUploadFromJson(json);
+
+  /// file
+  @JsonKey(name: DocumentUpload.fileKey_)
+  final MultipartFile file;
+
+  /// thumbnail
+  @JsonKey(name: DocumentUpload.thumbnailKey_)
+  final MultipartFile? thumbnail;
+
+  /// title
+  @JsonKey(name: DocumentUpload.titleKey_)
+  final String title;
+
+  static const String fileKey_ = 'file';
+
+  static const String thumbnailKey_ = 'thumbnail';
+
+  static const String titleKey_ = 'title';
+
+  Map<String, dynamic> toJson() => _$DocumentUploadToJson(this);
+}
+
+const _documentUploadSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'DocumentUpload',
+  'type': 'object',
+  'required': ['file', 'title'],
+  'properties': {
+    'file': {'type': 'boolean'},
+    'thumbnail': {
+      'type': ['boolean', 'null'],
+    },
+    'title': {'type': 'string', 'minLength': 3},
+  },
+};
+
+final class DocumentUploadValidator extends JsonValidator {
+  DocumentUploadValidator._();
+
+  static final instance = DocumentUploadValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _documentUploadSchema;
+
+  @override
+  Set<String> get fileFields => const {'file', 'thumbnail'};
+}
+
+extension DocumentUploadValidation on DocumentUpload {
+  List<ValidationError>? validate() {
+    final result = DocumentUploadValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
+}

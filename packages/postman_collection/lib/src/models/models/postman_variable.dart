@@ -1,70 +1,3 @@
-/// variable
-///
-/// ```json
-/// {
-///     "properties": {
-///         "id": {
-///             "type": "string",
-///             "description": "A variable ID is a unique user-defined value that identifies the variable within a collection. In traditional terms, this would be a variable name."
-///         },
-///         "key": {
-///             "type": "string",
-///             "description": "A variable key is a human friendly value that identifies the variable within a collection. In traditional terms, this would be a variable name."
-///         },
-///         "value": {
-///             "description": "The value that a variable holds in this collection. Ultimately, the variables will be replaced by this value, when say running a set of requests from a collection"
-///         },
-///         "type": {
-///             "enum": [
-///                 "string",
-///                 "boolean",
-///                 "any",
-///                 "number"
-///             ],
-///             "type": "string",
-///             "description": "A variable may have multiple types. This field specifies the type of the variable."
-///         },
-///         "name": {
-///             "type": "string",
-///             "description": "Variable name"
-///         },
-///         "description": {
-///             "$ref": "#/components/schemas/description"
-///         },
-///         "system": {
-///             "type": "boolean",
-///             "description": "When set to true, indicates that this variable has been set by Postman",
-///             "default": false
-///         },
-///         "disabled": {
-///             "type": "boolean",
-///             "default": false
-///         }
-///     },
-///     "type": "object",
-///     "description": "Using variables in your Postman requests eliminates the need to duplicate requests, which can save a lot of time. Variables can be defined, and referenced to from any part of a request.",
-///     "anyOf": [
-///         {
-///             "required": [
-///                 "id"
-///             ]
-///         },
-///         {
-///             "required": [
-///                 "key"
-///             ]
-///         },
-///         {
-///             "required": [
-///                 "id",
-///                 "key"
-///             ]
-///         }
-///     ]
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'postman_variable.freezed.dart';
 part 'postman_variable.g.dart';
@@ -135,4 +68,79 @@ class PostmanVariable with _$PostmanVariable {
   static const String disabledKey_ = 'disabled';
 
   Map<String, dynamic> toJson() => _$PostmanVariableToJson(this);
+}
+
+const _postmanVariableSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PostmanVariable',
+  'type': 'object',
+  'properties': {
+    'id': {
+      'type': ['string', 'null'],
+    },
+    'key': {
+      'type': ['string', 'null'],
+    },
+    'value': <String, dynamic>{},
+    'type': {
+      'type': ['string', 'null'],
+      'enum': ['string', 'boolean', 'any', 'number', null],
+    },
+    'name': {
+      'type': ['string', 'null'],
+    },
+    'description': {
+      'oneOf': [
+        {
+          'type': 'object',
+          'properties': {
+            'content': {
+              'type': ['string', 'null'],
+            },
+            'type': {
+              'type': ['string', 'null'],
+            },
+            'version': <String, dynamic>{},
+          },
+        },
+        {'type': 'string'},
+        {'type': 'null'},
+      ],
+    },
+    'system': {
+      'type': ['boolean', 'null'],
+      'default': false,
+    },
+    'disabled': {
+      'type': ['boolean', 'null'],
+      'default': false,
+    },
+  },
+  'anyOf': [
+    {
+      'required': ['id'],
+    },
+    {
+      'required': ['key'],
+    },
+    {
+      'required': ['id', 'key'],
+    },
+  ],
+};
+
+final class PostmanVariableValidator extends JsonValidator {
+  PostmanVariableValidator._();
+
+  static final instance = PostmanVariableValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _postmanVariableSchema;
+}
+
+extension PostmanVariableValidation on PostmanVariable {
+  List<ValidationError>? validate() {
+    final result = PostmanVariableValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

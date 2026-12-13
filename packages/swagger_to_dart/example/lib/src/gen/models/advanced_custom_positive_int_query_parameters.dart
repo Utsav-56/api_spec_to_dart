@@ -1,26 +1,3 @@
-/// AdvancedCustomPositiveIntQueryParameters
-///
-/// ```json
-/// {
-///     "properties": {
-///         "value": {
-///             "type": "integer",
-///             "title": "Value"
-///         },
-///         "value2": {
-///             "type": "integer",
-///             "title": "Value2"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "value",
-///         "value2"
-///     ]
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'advanced_custom_positive_int_query_parameters.freezed.dart';
 part 'advanced_custom_positive_int_query_parameters.g.dart';
@@ -52,4 +29,35 @@ class AdvancedCustomPositiveIntQueryParameters
 
   Map<String, dynamic> toJson() =>
       _$AdvancedCustomPositiveIntQueryParametersToJson(this);
+}
+
+const _advancedCustomPositiveIntQueryParametersSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'AdvancedCustomPositiveIntQueryParameters',
+  'type': 'object',
+  'required': ['value', 'value2'],
+  'properties': {
+    'value': {'type': 'integer', 'exclusiveMinimum': 0},
+    'value2': {'type': 'integer', 'exclusiveMaximum': 0},
+  },
+};
+
+final class AdvancedCustomPositiveIntQueryParametersValidator
+    extends JsonValidator {
+  AdvancedCustomPositiveIntQueryParametersValidator._();
+
+  static final instance = AdvancedCustomPositiveIntQueryParametersValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema =>
+      _advancedCustomPositiveIntQueryParametersSchema;
+}
+
+extension AdvancedCustomPositiveIntQueryParametersValidation
+    on AdvancedCustomPositiveIntQueryParameters {
+  List<ValidationError>? validate() {
+    final result = AdvancedCustomPositiveIntQueryParametersValidator.instance
+        .validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

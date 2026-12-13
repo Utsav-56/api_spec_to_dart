@@ -1,20 +1,3 @@
-/// MobileUserLoginByPhoneBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "phone": {
-///             "type": "string"
-///         },
-///         "password": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'mobile_user_login_by_phone_body.freezed.dart';
 part 'mobile_user_login_by_phone_body.g.dart';
@@ -40,4 +23,36 @@ class MobileUserLoginByPhoneBody with _$MobileUserLoginByPhoneBody {
   static const String passwordKey_ = 'password';
 
   Map<String, dynamic> toJson() => _$MobileUserLoginByPhoneBodyToJson(this);
+}
+
+const _mobileUserLoginByPhoneBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'MobileUserLoginByPhoneBody',
+  'type': 'object',
+  'properties': {
+    'phone': {
+      'type': ['string', 'null'],
+    },
+    'password': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class MobileUserLoginByPhoneBodyValidator extends JsonValidator {
+  MobileUserLoginByPhoneBodyValidator._();
+
+  static final instance = MobileUserLoginByPhoneBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _mobileUserLoginByPhoneBodySchema;
+}
+
+extension MobileUserLoginByPhoneBodyValidation on MobileUserLoginByPhoneBody {
+  List<ValidationError>? validate() {
+    final result = MobileUserLoginByPhoneBodyValidator.instance.validate(
+      toJson(),
+    );
+    return result.isEmpty ? null : result;
+  }
 }

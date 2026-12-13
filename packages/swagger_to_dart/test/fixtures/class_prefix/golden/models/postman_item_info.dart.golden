@@ -1,17 +1,3 @@
-/// PostmanItemInfo
-///
-/// ```json
-/// {
-///     "properties": {
-///         "version": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'postman_item_info.freezed.dart';
 part 'postman_item_info.g.dart';
@@ -31,4 +17,31 @@ class PostmanItemInfo with _$PostmanItemInfo {
   static const String versionKey_ = 'version';
 
   Map<String, dynamic> toJson() => _$PostmanItemInfoToJson(this);
+}
+
+const _postmanItemInfoSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PostmanItemInfo',
+  'type': 'object',
+  'properties': {
+    'version': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class PostmanItemInfoValidator extends JsonValidator {
+  PostmanItemInfoValidator._();
+
+  static final instance = PostmanItemInfoValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _postmanItemInfoSchema;
+}
+
+extension PostmanItemInfoValidation on PostmanItemInfo {
+  List<ValidationError>? validate() {
+    final result = PostmanItemInfoValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

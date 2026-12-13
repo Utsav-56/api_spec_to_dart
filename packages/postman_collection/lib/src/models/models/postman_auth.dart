@@ -1,115 +1,3 @@
-/// auth
-///
-/// ```json
-/// {
-///     "properties": {
-///         "type": {
-///             "enum": [
-///                 "apikey",
-///                 "awsv4",
-///                 "basic",
-///                 "bearer",
-///                 "digest",
-///                 "edgegrid",
-///                 "hawk",
-///                 "noauth",
-///                 "oauth1",
-///                 "oauth2",
-///                 "ntlm"
-///             ],
-///             "type": "string"
-///         },
-///         "noauth": {},
-///         "apikey": {
-///             "type": "array",
-///             "items": {
-///                 "$ref": "#/components/schemas/auth-attribute"
-///             },
-///             "description": "The attributes for API Key Authentication.",
-///             "title": "API Key Authentication"
-///         },
-///         "awsv4": {
-///             "type": "array",
-///             "items": {
-///                 "$ref": "#/components/schemas/auth-attribute"
-///             },
-///             "description": "The attributes for [AWS Auth](http://docs.aws.amazon.com/AmazonS3/latest/dev/RESTAuthentication.html).",
-///             "title": "AWS Signature v4"
-///         },
-///         "basic": {
-///             "type": "array",
-///             "items": {
-///                 "$ref": "#/components/schemas/auth-attribute"
-///             },
-///             "description": "The attributes for [Basic Authentication](https://en.wikipedia.org/wiki/Basic_access_authentication).",
-///             "title": "Basic Authentication"
-///         },
-///         "bearer": {
-///             "type": "array",
-///             "items": {
-///                 "$ref": "#/components/schemas/auth-attribute"
-///             },
-///             "description": "The helper attributes for [Bearer Token Authentication](https://tools.ietf.org/html/rfc6750)",
-///             "title": "Bearer Token Authentication"
-///         },
-///         "digest": {
-///             "type": "array",
-///             "items": {
-///                 "$ref": "#/components/schemas/auth-attribute"
-///             },
-///             "description": "The attributes for [Digest Authentication](https://en.wikipedia.org/wiki/Digest_access_authentication).",
-///             "title": "Digest Authentication"
-///         },
-///         "edgegrid": {
-///             "type": "array",
-///             "items": {
-///                 "$ref": "#/components/schemas/auth-attribute"
-///             },
-///             "description": "The attributes for [Akamai EdgeGrid Authentication](https://developer.akamai.com/legacy/introduction/Client_Auth.html).",
-///             "title": "EdgeGrid Authentication"
-///         },
-///         "hawk": {
-///             "type": "array",
-///             "items": {
-///                 "$ref": "#/components/schemas/auth-attribute"
-///             },
-///             "description": "The attributes for [Hawk Authentication](https://github.com/hueniverse/hawk)",
-///             "title": "Hawk Authentication"
-///         },
-///         "ntlm": {
-///             "type": "array",
-///             "items": {
-///                 "$ref": "#/components/schemas/auth-attribute"
-///             },
-///             "description": "The attributes for [NTLM Authentication](https://msdn.microsoft.com/en-us/library/cc237488.aspx)",
-///             "title": "NTLM Authentication"
-///         },
-///         "oauth1": {
-///             "type": "array",
-///             "items": {
-///                 "$ref": "#/components/schemas/auth-attribute"
-///             },
-///             "description": "The attributes for [OAuth2](https://oauth.net/1/)",
-///             "title": "OAuth1"
-///         },
-///         "oauth2": {
-///             "type": "array",
-///             "items": {
-///                 "$ref": "#/components/schemas/auth-attribute"
-///             },
-///             "description": "Helper attributes for [OAuth2](https://oauth.net/2/)",
-///             "title": "OAuth2"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "type"
-///     ],
-///     "description": "Represents authentication helpers provided by Postman"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'postman_auth.freezed.dart';
 part 'postman_auth.g.dart';
@@ -208,4 +96,186 @@ class PostmanAuth with _$PostmanAuth {
   static const String oauth2Key_ = 'oauth2';
 
   Map<String, dynamic> toJson() => _$PostmanAuthToJson(this);
+}
+
+const _postmanAuthSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PostmanAuth',
+  'type': 'object',
+  'properties': {
+    'type': {
+      'type': 'string',
+      'enum': [
+        'apikey',
+        'awsv4',
+        'basic',
+        'bearer',
+        'digest',
+        'edgegrid',
+        'hawk',
+        'noauth',
+        'oauth1',
+        'oauth2',
+        'ntlm',
+      ],
+    },
+    'noauth': <String, dynamic>{},
+    'apikey': {
+      'type': ['array', 'null'],
+      'items': {
+        'type': 'object',
+        'properties': {
+          'key': {'type': 'string'},
+          'value': <String, dynamic>{},
+          'type': {
+            'type': ['string', 'null'],
+          },
+        },
+        'required': ['key'],
+      },
+    },
+    'awsv4': {
+      'type': ['array', 'null'],
+      'items': {
+        'type': 'object',
+        'properties': {
+          'key': {'type': 'string'},
+          'value': <String, dynamic>{},
+          'type': {
+            'type': ['string', 'null'],
+          },
+        },
+        'required': ['key'],
+      },
+    },
+    'basic': {
+      'type': ['array', 'null'],
+      'items': {
+        'type': 'object',
+        'properties': {
+          'key': {'type': 'string'},
+          'value': <String, dynamic>{},
+          'type': {
+            'type': ['string', 'null'],
+          },
+        },
+        'required': ['key'],
+      },
+    },
+    'bearer': {
+      'type': ['array', 'null'],
+      'items': {
+        'type': 'object',
+        'properties': {
+          'key': {'type': 'string'},
+          'value': <String, dynamic>{},
+          'type': {
+            'type': ['string', 'null'],
+          },
+        },
+        'required': ['key'],
+      },
+    },
+    'digest': {
+      'type': ['array', 'null'],
+      'items': {
+        'type': 'object',
+        'properties': {
+          'key': {'type': 'string'},
+          'value': <String, dynamic>{},
+          'type': {
+            'type': ['string', 'null'],
+          },
+        },
+        'required': ['key'],
+      },
+    },
+    'edgegrid': {
+      'type': ['array', 'null'],
+      'items': {
+        'type': 'object',
+        'properties': {
+          'key': {'type': 'string'},
+          'value': <String, dynamic>{},
+          'type': {
+            'type': ['string', 'null'],
+          },
+        },
+        'required': ['key'],
+      },
+    },
+    'hawk': {
+      'type': ['array', 'null'],
+      'items': {
+        'type': 'object',
+        'properties': {
+          'key': {'type': 'string'},
+          'value': <String, dynamic>{},
+          'type': {
+            'type': ['string', 'null'],
+          },
+        },
+        'required': ['key'],
+      },
+    },
+    'ntlm': {
+      'type': ['array', 'null'],
+      'items': {
+        'type': 'object',
+        'properties': {
+          'key': {'type': 'string'},
+          'value': <String, dynamic>{},
+          'type': {
+            'type': ['string', 'null'],
+          },
+        },
+        'required': ['key'],
+      },
+    },
+    'oauth1': {
+      'type': ['array', 'null'],
+      'items': {
+        'type': 'object',
+        'properties': {
+          'key': {'type': 'string'},
+          'value': <String, dynamic>{},
+          'type': {
+            'type': ['string', 'null'],
+          },
+        },
+        'required': ['key'],
+      },
+    },
+    'oauth2': {
+      'type': ['array', 'null'],
+      'items': {
+        'type': 'object',
+        'properties': {
+          'key': {'type': 'string'},
+          'value': <String, dynamic>{},
+          'type': {
+            'type': ['string', 'null'],
+          },
+        },
+        'required': ['key'],
+      },
+    },
+  },
+  'required': ['type'],
+};
+
+final class PostmanAuthValidator extends JsonValidator {
+  PostmanAuthValidator._();
+
+  static final instance = PostmanAuthValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _postmanAuthSchema;
+}
+
+extension PostmanAuthValidation on PostmanAuth {
+  List<ValidationError>? validate() {
+    final result = PostmanAuthValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

@@ -1,42 +1,3 @@
-/// ValidationParamQueryQueryParameters
-///
-/// ```json
-/// {
-///     "properties": {
-///         "q": {
-///             "anyOf": [
-///                 {
-///                     "type": "string",
-///                     "maxLength": 50,
-///                     "minLength": 3,
-///                     "pattern": "^[a-zA-Z0-9_-]+$"
-///                 },
-///                 {
-///                     "type": "null"
-///                 }
-///             ],
-///             "description": "Search query string (alphanumeric with hyphens and underscores)",
-///             "title": "Q"
-///         },
-///         "skip": {
-///             "type": "integer",
-///             "description": "Number of items to skip",
-///             "default": 0,
-///             "title": "Skip"
-///         },
-///         "limit": {
-///             "type": "integer",
-///             "description": "Maximum number of items to return (1-100)",
-///             "default": 10,
-///             "title": "Limit"
-///         }
-///     },
-///     "type": "object",
-///     "required": []
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'validation_param_query_query_parameters.freezed.dart';
 part 'validation_param_query_query_parameters.g.dart';
@@ -75,4 +36,53 @@ class ValidationParamQueryQueryParameters
 
   Map<String, dynamic> toJson() =>
       _$ValidationParamQueryQueryParametersToJson(this);
+}
+
+const _validationParamQueryQueryParametersSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'ValidationParamQueryQueryParameters',
+  'type': 'object',
+  'properties': {
+    'q': {
+      'anyOf': [
+        {
+          'type': 'string',
+          'minLength': 3,
+          'maxLength': 50,
+          'pattern': '^[a-zA-Z0-9_-]+\$',
+        },
+        {'type': 'null'},
+      ],
+    },
+    'skip': {
+      'type': ['integer', 'null'],
+      'minimum': 0,
+      'default': 0,
+    },
+    'limit': {
+      'type': ['integer', 'null'],
+      'maximum': 100,
+      'minimum': 1,
+      'default': 10,
+    },
+  },
+};
+
+final class ValidationParamQueryQueryParametersValidator extends JsonValidator {
+  ValidationParamQueryQueryParametersValidator._();
+
+  static final instance = ValidationParamQueryQueryParametersValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema =>
+      _validationParamQueryQueryParametersSchema;
+}
+
+extension ValidationParamQueryQueryParametersValidation
+    on ValidationParamQueryQueryParameters {
+  List<ValidationError>? validate() {
+    final result = ValidationParamQueryQueryParametersValidator.instance
+        .validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

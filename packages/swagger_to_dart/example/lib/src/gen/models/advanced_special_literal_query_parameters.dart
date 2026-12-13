@@ -1,25 +1,3 @@
-/// AdvancedSpecialLiteralQueryParameters
-///
-/// ```json
-/// {
-///     "properties": {
-///         "mode": {
-///             "enum": [
-///                 "light",
-///                 "dark",
-///                 "system"
-///             ],
-///             "type": "string",
-///             "default": "system",
-///             "title": "Mode"
-///         }
-///     },
-///     "type": "object",
-///     "required": []
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'advanced_special_literal_query_parameters.freezed.dart';
 part 'advanced_special_literal_query_parameters.g.dart';
@@ -42,4 +20,37 @@ class AdvancedSpecialLiteralQueryParameters
 
   Map<String, dynamic> toJson() =>
       _$AdvancedSpecialLiteralQueryParametersToJson(this);
+}
+
+const _advancedSpecialLiteralQueryParametersSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'AdvancedSpecialLiteralQueryParameters',
+  'type': 'object',
+  'properties': {
+    'mode': {
+      'enum': ['light', 'dark', 'system', null],
+      'type': ['string', 'null'],
+      'default': 'system',
+    },
+  },
+};
+
+final class AdvancedSpecialLiteralQueryParametersValidator
+    extends JsonValidator {
+  AdvancedSpecialLiteralQueryParametersValidator._();
+
+  static final instance = AdvancedSpecialLiteralQueryParametersValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema =>
+      _advancedSpecialLiteralQueryParametersSchema;
+}
+
+extension AdvancedSpecialLiteralQueryParametersValidation
+    on AdvancedSpecialLiteralQueryParameters {
+  List<ValidationError>? validate() {
+    final result = AdvancedSpecialLiteralQueryParametersValidator.instance
+        .validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

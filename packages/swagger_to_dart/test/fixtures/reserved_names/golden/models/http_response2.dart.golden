@@ -1,17 +1,3 @@
-/// HttpResponse2
-///
-/// ```json
-/// {
-///     "properties": {
-///         "ok": {
-///             "type": "boolean"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'http_response2.freezed.dart';
 part 'http_response2.g.dart';
@@ -31,4 +17,31 @@ class HttpResponse2 with _$HttpResponse2 {
   static const String okKey_ = 'ok';
 
   Map<String, dynamic> toJson() => _$HttpResponse2ToJson(this);
+}
+
+const _httpResponse2Schema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'HttpResponse2',
+  'type': 'object',
+  'properties': {
+    'ok': {
+      'type': ['boolean', 'null'],
+    },
+  },
+};
+
+final class HttpResponse2Validator extends JsonValidator {
+  HttpResponse2Validator._();
+
+  static final instance = HttpResponse2Validator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _httpResponse2Schema;
+}
+
+extension HttpResponse2Validation on HttpResponse2 {
+  List<ValidationError>? validate() {
+    final result = HttpResponse2Validator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

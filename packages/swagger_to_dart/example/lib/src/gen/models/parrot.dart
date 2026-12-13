@@ -1,38 +1,3 @@
-/// Parrot
-///
-/// ```json
-/// {
-///     "properties": {
-///         "name": {
-///             "type": "string",
-///             "description": "The animal's name",
-///             "title": "Name"
-///         },
-///         "type": {
-///             "type": "string",
-///             "const": "parrot",
-///             "default": "parrot",
-///             "title": "Type"
-///         },
-///         "phrases": {
-///             "type": "array",
-///             "items": {
-///                 "type": "string"
-///             },
-///             "description": "Phrases the parrot can say",
-///             "title": "Phrases"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "name",
-///         "phrases"
-///     ],
-///     "title": "Parrot"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'parrot.freezed.dart';
 part 'parrot.g.dart';
@@ -67,4 +32,39 @@ class Parrot with _$Parrot {
   static const String phrasesKey_ = 'phrases';
 
   Map<String, dynamic> toJson() => _$ParrotToJson(this);
+}
+
+const _parrotSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'Parrot',
+  'properties': {
+    'name': {'type': 'string'},
+    'type': {
+      'type': ['string', 'null'],
+      'default': 'parrot',
+      'enum': ['parrot', null],
+    },
+    'phrases': {
+      'items': {'type': 'string'},
+      'type': 'array',
+    },
+  },
+  'type': 'object',
+  'required': ['name', 'phrases'],
+};
+
+final class ParrotValidator extends JsonValidator {
+  ParrotValidator._();
+
+  static final instance = ParrotValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _parrotSchema;
+}
+
+extension ParrotValidation on Parrot {
+  List<ValidationError>? validate() {
+    final result = ParrotValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

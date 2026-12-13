@@ -1,20 +1,3 @@
-/// List
-///
-/// ```json
-/// {
-///     "properties": {
-///         "items": {
-///             "type": "array",
-///             "items": {
-///                 "type": "string"
-///             }
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'list2.freezed.dart';
 part 'list2.g.dart';
@@ -33,4 +16,32 @@ class List2 with _$List2 {
   static const String itemsKey_ = 'items';
 
   Map<String, dynamic> toJson() => _$List2ToJson(this);
+}
+
+const _list2Schema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'List2',
+  'type': 'object',
+  'properties': {
+    'items': {
+      'type': ['array', 'null'],
+      'items': {'type': 'string'},
+    },
+  },
+};
+
+final class List2Validator extends JsonValidator {
+  List2Validator._();
+
+  static final instance = List2Validator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _list2Schema;
+}
+
+extension List2Validation on List2 {
+  List<ValidationError>? validate() {
+    final result = List2Validator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

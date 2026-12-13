@@ -1,18 +1,3 @@
-/// Function
-///
-/// ```json
-/// {
-///     "properties": {
-///         "script": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object",
-///     "description": "A name Dart reserves; prefixed, it needs no escape."
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'postman_function.freezed.dart';
 part 'postman_function.g.dart';
@@ -32,4 +17,31 @@ class PostmanFunction with _$PostmanFunction {
   static const String scriptKey_ = 'script';
 
   Map<String, dynamic> toJson() => _$PostmanFunctionToJson(this);
+}
+
+const _postmanFunctionSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PostmanFunction',
+  'type': 'object',
+  'properties': {
+    'script': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class PostmanFunctionValidator extends JsonValidator {
+  PostmanFunctionValidator._();
+
+  static final instance = PostmanFunctionValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _postmanFunctionSchema;
+}
+
+extension PostmanFunctionValidation on PostmanFunction {
+  List<ValidationError>? validate() {
+    final result = PostmanFunctionValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

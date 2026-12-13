@@ -1,63 +1,3 @@
-/// cookie
-///
-/// ```json
-/// {
-///     "properties": {
-///         "domain": {
-///             "type": "string",
-///             "description": "The domain for which this cookie is valid."
-///         },
-///         "expires": {
-///             "type": "string",
-///             "description": "When the cookie expires.",
-///             "nullable": true
-///         },
-///         "maxAge": {
-///             "type": "string"
-///         },
-///         "hostOnly": {
-///             "type": "boolean",
-///             "description": "True if the cookie is a host-only cookie. (i.e. a request's URL domain must exactly match the domain of the cookie)."
-///         },
-///         "httpOnly": {
-///             "type": "boolean",
-///             "description": "Indicates if this cookie is HTTP Only. (if True, the cookie is inaccessible to client-side scripts)"
-///         },
-///         "name": {
-///             "type": "string",
-///             "description": "This is the name of the Cookie."
-///         },
-///         "path": {
-///             "type": "string",
-///             "description": "The path associated with the Cookie."
-///         },
-///         "secure": {
-///             "type": "boolean",
-///             "description": "Indicates if the 'secure' flag is set on the Cookie, meaning that it is transmitted over secure connections only. (typically HTTPS)"
-///         },
-///         "session": {
-///             "type": "boolean",
-///             "description": "True if the cookie is a session cookie."
-///         },
-///         "value": {
-///             "type": "string",
-///             "description": "The value of the Cookie."
-///         },
-///         "extensions": {
-///             "type": "array",
-///             "description": "Custom attributes for a cookie go here, such as the [Priority Field](https://code.google.com/p/chromium/issues/detail?id=232693)"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "domain",
-///         "path"
-///     ],
-///     "description": "A Cookie, that follows the [Google Chrome format](https://developer.chrome.com/extensions/cookies)"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'postman_cookie.freezed.dart';
 part 'postman_cookie.g.dart';
@@ -149,4 +89,58 @@ class PostmanCookie with _$PostmanCookie {
   static const String extensionsKey_ = 'extensions';
 
   Map<String, dynamic> toJson() => _$PostmanCookieToJson(this);
+}
+
+const _postmanCookieSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PostmanCookie',
+  'type': 'object',
+  'properties': {
+    'domain': {'type': 'string'},
+    'expires': {
+      'type': ['string', 'null'],
+    },
+    'maxAge': {
+      'type': ['string', 'null'],
+    },
+    'hostOnly': {
+      'type': ['boolean', 'null'],
+    },
+    'httpOnly': {
+      'type': ['boolean', 'null'],
+    },
+    'name': {
+      'type': ['string', 'null'],
+    },
+    'path': {'type': 'string'},
+    'secure': {
+      'type': ['boolean', 'null'],
+    },
+    'session': {
+      'type': ['boolean', 'null'],
+    },
+    'value': {
+      'type': ['string', 'null'],
+    },
+    'extensions': {
+      'type': ['array', 'null'],
+    },
+  },
+  'required': ['domain', 'path'],
+};
+
+final class PostmanCookieValidator extends JsonValidator {
+  PostmanCookieValidator._();
+
+  static final instance = PostmanCookieValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _postmanCookieSchema;
+}
+
+extension PostmanCookieValidation on PostmanCookie {
+  List<ValidationError>? validate() {
+    final result = PostmanCookieValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

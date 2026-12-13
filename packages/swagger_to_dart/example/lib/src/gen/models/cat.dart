@@ -1,35 +1,3 @@
-/// Cat
-///
-/// ```json
-/// {
-///     "properties": {
-///         "name": {
-///             "type": "string",
-///             "description": "The animal's name",
-///             "title": "Name"
-///         },
-///         "type": {
-///             "type": "string",
-///             "const": "cat",
-///             "default": "cat",
-///             "title": "Type"
-///         },
-///         "meow_cuteness": {
-///             "type": "integer",
-///             "description": "How cute the cat's meow is (0-10)",
-///             "title": "Meow Cuteness Level"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "name",
-///         "meow_cuteness"
-///     ],
-///     "title": "Cat"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'cat.freezed.dart';
 part 'cat.g.dart';
@@ -64,4 +32,36 @@ class Cat with _$Cat {
   static const String meowCutenessKey_ = 'meow_cuteness';
 
   Map<String, dynamic> toJson() => _$CatToJson(this);
+}
+
+const _catSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'Cat',
+  'properties': {
+    'name': {'type': 'string'},
+    'type': {
+      'type': ['string', 'null'],
+      'default': 'cat',
+      'enum': ['cat', null],
+    },
+    'meow_cuteness': {'type': 'integer', 'maximum': 10.0, 'minimum': 0.0},
+  },
+  'type': 'object',
+  'required': ['name', 'meow_cuteness'],
+};
+
+final class CatValidator extends JsonValidator {
+  CatValidator._();
+
+  static final instance = CatValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _catSchema;
+}
+
+extension CatValidation on Cat {
+  List<ValidationError>? validate() {
+    final result = CatValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

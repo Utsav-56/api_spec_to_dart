@@ -1,17 +1,3 @@
-/// ErrorResponseObject
-///
-/// ```json
-/// {
-///     "properties": {
-///         "hashCode": {
-///             "type": "integer"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'error_response_object.freezed.dart';
 part 'error_response_object.g.dart';
@@ -31,4 +17,31 @@ class ErrorResponseObject with _$ErrorResponseObject {
   static const String hashCode2Key_ = 'hashCode';
 
   Map<String, dynamic> toJson() => _$ErrorResponseObjectToJson(this);
+}
+
+const _errorResponseObjectSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'ErrorResponseObject',
+  'type': 'object',
+  'properties': {
+    'hashCode': {
+      'type': ['integer', 'null'],
+    },
+  },
+};
+
+final class ErrorResponseObjectValidator extends JsonValidator {
+  ErrorResponseObjectValidator._();
+
+  static final instance = ErrorResponseObjectValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _errorResponseObjectSchema;
+}
+
+extension ErrorResponseObjectValidation on ErrorResponseObject {
+  List<ValidationError>? validate() {
+    final result = ErrorResponseObjectValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

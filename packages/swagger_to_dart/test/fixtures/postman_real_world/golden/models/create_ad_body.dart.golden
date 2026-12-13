@@ -1,54 +1,3 @@
-/// CreateAdBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "title": {
-///             "type": "string"
-///         },
-///         "description": {
-///             "type": "string"
-///         },
-///         "category_id": {
-///             "type": "integer"
-///         },
-///         "type": {
-///             "type": "string"
-///         },
-///         "discount_percent": {
-///             "type": "integer"
-///         },
-///         "new_price": {
-///             "type": "integer"
-///         },
-///         "currency": {
-///             "type": "string"
-///         },
-///         "start_date": {
-///             "type": "string"
-///         },
-///         "activation_period": {
-///             "type": "integer"
-///         },
-///         "start_time": {
-///             "type": "string"
-///         },
-///         "end_time": {
-///             "type": "string"
-///         },
-///         "images": {
-///             "type": "array",
-///             "items": {
-///                 "type": "string",
-///                 "format": "binary"
-///             }
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'create_ad_body.freezed.dart';
 part 'create_ad_body.g.dart';
@@ -147,4 +96,67 @@ class CreateAdBody with _$CreateAdBody {
   static const String imagesKey_ = 'images';
 
   Map<String, dynamic> toJson() => _$CreateAdBodyToJson(this);
+}
+
+const _createAdBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'CreateAdBody',
+  'type': 'object',
+  'properties': {
+    'title': {
+      'type': ['string', 'null'],
+    },
+    'description': {
+      'type': ['string', 'null'],
+    },
+    'category_id': {
+      'type': ['integer', 'null'],
+    },
+    'type': {
+      'type': ['string', 'null'],
+    },
+    'discount_percent': {
+      'type': ['integer', 'null'],
+    },
+    'new_price': {
+      'type': ['integer', 'null'],
+    },
+    'currency': {
+      'type': ['string', 'null'],
+    },
+    'start_date': {
+      'type': ['string', 'null'],
+    },
+    'activation_period': {
+      'type': ['integer', 'null'],
+    },
+    'start_time': {
+      'type': ['string', 'null'],
+    },
+    'end_time': {
+      'type': ['string', 'null'],
+    },
+    'images': {
+      'type': ['boolean', 'null'],
+    },
+  },
+};
+
+final class CreateAdBodyValidator extends JsonValidator {
+  CreateAdBodyValidator._();
+
+  static final instance = CreateAdBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _createAdBodySchema;
+
+  @override
+  Set<String> get fileFields => const {'images'};
+}
+
+extension CreateAdBodyValidation on CreateAdBody {
+  List<ValidationError>? validate() {
+    final result = CreateAdBodyValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

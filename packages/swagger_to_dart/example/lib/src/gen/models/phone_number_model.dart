@@ -1,29 +1,3 @@
-/// PhoneNumberModel
-///
-/// ```json
-/// {
-///     "properties": {
-///         "phone": {
-///             "type": "string",
-///             "format": "phone",
-///             "title": "Phone"
-///         },
-///         "phone2": {
-///             "type": "string",
-///             "format": "phone",
-///             "title": "Phone2"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "phone",
-///         "phone2"
-///     ],
-///     "title": "PhoneNumberModel"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'phone_number_model.freezed.dart';
 part 'phone_number_model.g.dart';
@@ -49,4 +23,31 @@ class PhoneNumberModel with _$PhoneNumberModel {
   static const String phone2Key_ = 'phone2';
 
   Map<String, dynamic> toJson() => _$PhoneNumberModelToJson(this);
+}
+
+const _phoneNumberModelSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PhoneNumberModel',
+  'properties': {
+    'phone': {'type': 'string', 'format': 'phone'},
+    'phone2': {'type': 'string', 'format': 'phone'},
+  },
+  'type': 'object',
+  'required': ['phone', 'phone2'],
+};
+
+final class PhoneNumberModelValidator extends JsonValidator {
+  PhoneNumberModelValidator._();
+
+  static final instance = PhoneNumberModelValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _phoneNumberModelSchema;
+}
+
+extension PhoneNumberModelValidation on PhoneNumberModel {
+  List<ValidationError>? validate() {
+    final result = PhoneNumberModelValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

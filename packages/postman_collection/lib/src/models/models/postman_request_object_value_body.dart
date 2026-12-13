@@ -1,159 +1,3 @@
-/// PostmanRequestObjectValueBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "mode": {
-///             "enum": [
-///                 "raw",
-///                 "urlencoded",
-///                 "formdata",
-///                 "file",
-///                 "graphql"
-///             ],
-///             "description": "Postman stores the type of data associated with this request in this field."
-///         },
-///         "raw": {
-///             "type": "string"
-///         },
-///         "graphql": {
-///             "type": "object"
-///         },
-///         "urlencoded": {
-///             "type": "array",
-///             "items": {
-///                 "type": "object",
-///                 "properties": {
-///                     "key": {
-///                         "type": "string"
-///                     },
-///                     "value": {
-///                         "type": "string"
-///                     },
-///                     "disabled": {
-///                         "type": "boolean",
-///                         "default": false
-///                     },
-///                     "description": {
-///                         "$ref": "#/components/schemas/description"
-///                     }
-///                 },
-///                 "required": [
-///                     "key"
-///                 ],
-///                 "title": "UrlEncodedParameter"
-///             }
-///         },
-///         "formdata": {
-///             "type": "array",
-///             "items": {
-///                 "anyOf": [
-///                     {
-///                         "properties": {
-///                             "key": {
-///                                 "type": "string"
-///                             },
-///                             "value": {
-///                                 "type": "string"
-///                             },
-///                             "disabled": {
-///                                 "type": "boolean",
-///                                 "description": "When set to true, prevents this form data entity from being sent.",
-///                                 "default": false
-///                             },
-///                             "type": {
-///                                 "type": "string",
-///                                 "const": "text"
-///                             },
-///                             "contentType": {
-///                                 "type": "string",
-///                                 "description": "Override Content-Type header of this form data entity."
-///                             },
-///                             "description": {
-///                                 "$ref": "#/components/schemas/description"
-///                             }
-///                         },
-///                         "required": [
-///                             "key"
-///                         ]
-///                     },
-///                     {
-///                         "properties": {
-///                             "key": {
-///                                 "type": "string"
-///                             },
-///                             "src": {
-///                                 "oneOf": [
-///                                     {
-///                                         "type": "array"
-///                                     },
-///                                     {
-///                                         "type": "string"
-///                                     }
-///                                 ],
-///                                 "nullable": true
-///                             },
-///                             "disabled": {
-///                                 "type": "boolean",
-///                                 "description": "When set to true, prevents this form data entity from being sent.",
-///                                 "default": false
-///                             },
-///                             "type": {
-///                                 "type": "string",
-///                                 "const": "file"
-///                             },
-///                             "contentType": {
-///                                 "type": "string",
-///                                 "description": "Override Content-Type header of this form data entity."
-///                             },
-///                             "description": {
-///                                 "$ref": "#/components/schemas/description"
-///                             }
-///                         },
-///                         "required": [
-///                             "key"
-///                         ]
-///                     }
-///                 ],
-///                 "title": "FormParameter"
-///             }
-///         },
-///         "file": {
-///             "type": "object",
-///             "properties": {
-///                 "src": {
-///                     "oneOf": [
-///                         {
-///                             "type": "string",
-///                             "description": "Contains the name of the file to upload. _Not the path_."
-///                         },
-///                         {
-///                             "type": "null",
-///                             "description": "A null src indicates that no file has been selected as a part of the request body"
-///                         }
-///                     ]
-///                 },
-///                 "content": {
-///                     "type": "string"
-///                 }
-///             }
-///         },
-///         "options": {
-///             "type": "object",
-///             "description": "Additional configurations and options set for various body modes."
-///         },
-///         "disabled": {
-///             "type": "boolean",
-///             "description": "When set to true, prevents request body from being sent.",
-///             "default": false
-///         }
-///     },
-///     "type": "object",
-///     "description": "This field contains the data usually contained in the request body."
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'postman_request_object_value_body.freezed.dart';
 part 'postman_request_object_value_body.g.dart';
@@ -224,4 +68,180 @@ class PostmanRequestObjectValueBody with _$PostmanRequestObjectValueBody {
   static const String disabledKey_ = 'disabled';
 
   Map<String, dynamic> toJson() => _$PostmanRequestObjectValueBodyToJson(this);
+}
+
+const _postmanRequestObjectValueBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PostmanRequestObjectValueBody',
+  'type': 'object',
+  'properties': {
+    'mode': {
+      'enum': ['raw', 'urlencoded', 'formdata', 'file', 'graphql', null],
+    },
+    'raw': {
+      'type': ['string', 'null'],
+    },
+    'graphql': {
+      'type': ['object', 'null'],
+    },
+    'urlencoded': {
+      'type': ['array', 'null'],
+      'items': {
+        'type': 'object',
+        'properties': {
+          'key': {'type': 'string'},
+          'value': {
+            'type': ['string', 'null'],
+          },
+          'disabled': {
+            'type': ['boolean', 'null'],
+            'default': false,
+          },
+          'description': {
+            'oneOf': [
+              {
+                'type': 'object',
+                'properties': {
+                  'content': {
+                    'type': ['string', 'null'],
+                  },
+                  'type': {
+                    'type': ['string', 'null'],
+                  },
+                  'version': <String, dynamic>{},
+                },
+              },
+              {'type': 'string'},
+              {'type': 'null'},
+            ],
+          },
+        },
+        'required': ['key'],
+      },
+    },
+    'formdata': {
+      'type': ['array', 'null'],
+      'items': {
+        'type': 'object',
+        'anyOf': [
+          {
+            'properties': {
+              'key': {'type': 'string'},
+              'value': {
+                'type': ['string', 'null'],
+              },
+              'disabled': {
+                'type': ['boolean', 'null'],
+                'default': false,
+              },
+              'type': {
+                'type': ['string', 'null'],
+                'enum': ['text', null],
+              },
+              'contentType': {
+                'type': ['string', 'null'],
+              },
+              'description': {
+                'oneOf': [
+                  {
+                    'type': 'object',
+                    'properties': {
+                      'content': {
+                        'type': ['string', 'null'],
+                      },
+                      'type': {
+                        'type': ['string', 'null'],
+                      },
+                      'version': <String, dynamic>{},
+                    },
+                  },
+                  {'type': 'string'},
+                  {'type': 'null'},
+                ],
+              },
+            },
+            'required': ['key'],
+          },
+          {
+            'properties': {
+              'key': {'type': 'string'},
+              'src': {
+                'type': ['array', 'string', 'null'],
+              },
+              'disabled': {
+                'type': ['boolean', 'null'],
+                'default': false,
+              },
+              'type': {
+                'type': ['string', 'null'],
+                'enum': ['file', null],
+              },
+              'contentType': {
+                'type': ['string', 'null'],
+              },
+              'description': {
+                'oneOf': [
+                  {
+                    'type': 'object',
+                    'properties': {
+                      'content': {
+                        'type': ['string', 'null'],
+                      },
+                      'type': {
+                        'type': ['string', 'null'],
+                      },
+                      'version': <String, dynamic>{},
+                    },
+                  },
+                  {'type': 'string'},
+                  {'type': 'null'},
+                ],
+              },
+            },
+            'required': ['key'],
+          },
+        ],
+      },
+    },
+    'file': {
+      'type': ['object', 'null'],
+      'properties': {
+        'src': {
+          'oneOf': [
+            {'type': 'string'},
+            {'type': 'null'},
+          ],
+        },
+        'content': {
+          'type': ['string', 'null'],
+        },
+      },
+    },
+    'options': {
+      'type': ['object', 'null'],
+    },
+    'disabled': {
+      'type': ['boolean', 'null'],
+      'default': false,
+    },
+  },
+};
+
+final class PostmanRequestObjectValueBodyValidator extends JsonValidator {
+  PostmanRequestObjectValueBodyValidator._();
+
+  static final instance = PostmanRequestObjectValueBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _postmanRequestObjectValueBodySchema;
+}
+
+extension PostmanRequestObjectValueBodyValidation
+    on PostmanRequestObjectValueBody {
+  List<ValidationError>? validate() {
+    final result = PostmanRequestObjectValueBodyValidator.instance.validate(
+      toJson(),
+    );
+    return result.isEmpty ? null : result;
+  }
 }

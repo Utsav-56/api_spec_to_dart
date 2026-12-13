@@ -1,26 +1,3 @@
-/// AdvancedUnionOptionalQueryParameters
-///
-/// ```json
-/// {
-///     "properties": {
-///         "value": {
-///             "anyOf": [
-///                 {
-///                     "type": "string"
-///                 },
-///                 {
-///                     "type": "null"
-///                 }
-///             ],
-///             "title": "Value"
-///         }
-///     },
-///     "type": "object",
-///     "required": []
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'advanced_union_optional_query_parameters.freezed.dart';
 part 'advanced_union_optional_query_parameters.g.dart';
@@ -43,4 +20,38 @@ class AdvancedUnionOptionalQueryParameters
 
   Map<String, dynamic> toJson() =>
       _$AdvancedUnionOptionalQueryParametersToJson(this);
+}
+
+const _advancedUnionOptionalQueryParametersSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'AdvancedUnionOptionalQueryParameters',
+  'type': 'object',
+  'properties': {
+    'value': {
+      'anyOf': [
+        {'type': 'string'},
+        {'type': 'null'},
+      ],
+    },
+  },
+};
+
+final class AdvancedUnionOptionalQueryParametersValidator
+    extends JsonValidator {
+  AdvancedUnionOptionalQueryParametersValidator._();
+
+  static final instance = AdvancedUnionOptionalQueryParametersValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema =>
+      _advancedUnionOptionalQueryParametersSchema;
+}
+
+extension AdvancedUnionOptionalQueryParametersValidation
+    on AdvancedUnionOptionalQueryParameters {
+  List<ValidationError>? validate() {
+    final result = AdvancedUnionOptionalQueryParametersValidator.instance
+        .validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

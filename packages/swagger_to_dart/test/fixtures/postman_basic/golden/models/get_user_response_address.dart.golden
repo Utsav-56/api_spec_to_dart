@@ -1,17 +1,3 @@
-/// GetUserResponseAddress
-///
-/// ```json
-/// {
-///     "properties": {
-///         "city": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'get_user_response_address.freezed.dart';
 part 'get_user_response_address.g.dart';
@@ -31,4 +17,31 @@ class GetUserResponseAddress with _$GetUserResponseAddress {
   static const String cityKey_ = 'city';
 
   Map<String, dynamic> toJson() => _$GetUserResponseAddressToJson(this);
+}
+
+const _getUserResponseAddressSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'GetUserResponseAddress',
+  'type': 'object',
+  'properties': {
+    'city': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class GetUserResponseAddressValidator extends JsonValidator {
+  GetUserResponseAddressValidator._();
+
+  static final instance = GetUserResponseAddressValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _getUserResponseAddressSchema;
+}
+
+extension GetUserResponseAddressValidation on GetUserResponseAddress {
+  List<ValidationError>? validate() {
+    final result = GetUserResponseAddressValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

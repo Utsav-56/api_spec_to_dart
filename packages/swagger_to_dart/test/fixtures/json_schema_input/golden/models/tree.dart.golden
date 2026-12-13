@@ -1,34 +1,3 @@
-/// Tree
-///
-/// ```json
-/// {
-///     "properties": {
-///         "id": {
-///             "type": "string"
-///         },
-///         "root": {
-///             "$ref": "#/components/schemas/node"
-///         },
-///         "owner": {
-///             "$ref": "#/components/schemas/person"
-///         },
-///         "subtrees": {
-///             "type": "array",
-///             "items": {
-///                 "$ref": "#/components/schemas/Tree"
-///             }
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "id",
-///         "root"
-///     ],
-///     "description": "A tree of labelled nodes."
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'tree.freezed.dart';
 part 'tree.g.dart';
@@ -65,4 +34,69 @@ class Tree with _$Tree {
   static const String subtreesKey_ = 'subtrees';
 
   Map<String, dynamic> toJson() => _$TreeToJson(this);
+}
+
+const _treeSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'Tree',
+  'type': 'object',
+  'required': ['id', 'root'],
+  'properties': {
+    'id': {'type': 'string'},
+    'root': {
+      'type': 'object',
+      'required': ['label'],
+      'properties': {
+        'label': {'type': 'string'},
+        'children': {
+          'type': ['array', 'null'],
+          'items': {'\$ref': '#/definitions/node'},
+        },
+      },
+    },
+    'owner': {
+      'type': ['object', 'null'],
+      'properties': {
+        'id': {
+          'type': ['integer', 'null'],
+        },
+        'name': {
+          'type': ['string', 'null'],
+        },
+      },
+    },
+    'subtrees': {
+      'type': ['array', 'null'],
+      'items': {'\$ref': '#'},
+    },
+  },
+  'definitions': {
+    'node': {
+      'type': 'object',
+      'required': ['label'],
+      'properties': {
+        'label': {'type': 'string'},
+        'children': {
+          'type': ['array', 'null'],
+          'items': {'\$ref': '#/definitions/node'},
+        },
+      },
+    },
+  },
+};
+
+final class TreeValidator extends JsonValidator {
+  TreeValidator._();
+
+  static final instance = TreeValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _treeSchema;
+}
+
+extension TreeValidation on Tree {
+  List<ValidationError>? validate() {
+    final result = TreeValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

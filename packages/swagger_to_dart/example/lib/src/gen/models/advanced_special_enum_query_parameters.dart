@@ -1,19 +1,3 @@
-/// AdvancedSpecialEnumQueryParameters
-///
-/// ```json
-/// {
-///     "properties": {
-///         "level": {
-///             "$ref": "#/components/schemas/UserLevel",
-///             "default": "basic"
-///         }
-///     },
-///     "type": "object",
-///     "required": []
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'advanced_special_enum_query_parameters.freezed.dart';
 part 'advanced_special_enum_query_parameters.g.dart';
@@ -36,4 +20,36 @@ class AdvancedSpecialEnumQueryParameters
 
   Map<String, dynamic> toJson() =>
       _$AdvancedSpecialEnumQueryParametersToJson(this);
+}
+
+const _advancedSpecialEnumQueryParametersSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'AdvancedSpecialEnumQueryParameters',
+  'type': 'object',
+  'properties': {
+    'level': {
+      'type': ['string', 'null'],
+      'enum': ['basic', 'premium', 'admin', null],
+      'default': 'basic',
+    },
+  },
+};
+
+final class AdvancedSpecialEnumQueryParametersValidator extends JsonValidator {
+  AdvancedSpecialEnumQueryParametersValidator._();
+
+  static final instance = AdvancedSpecialEnumQueryParametersValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema =>
+      _advancedSpecialEnumQueryParametersSchema;
+}
+
+extension AdvancedSpecialEnumQueryParametersValidation
+    on AdvancedSpecialEnumQueryParameters {
+  List<ValidationError>? validate() {
+    final result = AdvancedSpecialEnumQueryParametersValidator.instance
+        .validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

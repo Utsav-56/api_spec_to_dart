@@ -1,34 +1,3 @@
-/// PaymentCardModel
-///
-/// ```json
-/// {
-///     "properties": {
-///         "card_number": {
-///             "type": "string",
-///             "maxLength": 19,
-///             "minLength": 12,
-///             "title": "Card Number"
-///         },
-///         "card_brand": {
-///             "anyOf": [
-///                 {
-///                     "$ref": "#/components/schemas/PaymentCardBrand"
-///                 },
-///                 {
-///                     "type": "null"
-///                 }
-///             ]
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "card_number"
-///     ],
-///     "title": "PaymentCardModel"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'payment_card_model.freezed.dart';
 part 'payment_card_model.g.dart';
@@ -54,4 +23,52 @@ class PaymentCardModel with _$PaymentCardModel {
   static const String cardBrandKey_ = 'card_brand';
 
   Map<String, dynamic> toJson() => _$PaymentCardModelToJson(this);
+}
+
+const _paymentCardModelSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PaymentCardModel',
+  'properties': {
+    'card_number': {'type': 'string', 'maxLength': 19, 'minLength': 12},
+    'card_brand': {
+      'anyOf': [
+        {
+          'type': 'string',
+          'enum': [
+            'American Express',
+            'Mastercard',
+            'Visa',
+            'Mir',
+            'Maestro',
+            'Discover',
+            'Verve',
+            'Dankort',
+            'Troy',
+            'UnionPay',
+            'JCB',
+            'other',
+          ],
+        },
+        {'type': 'null'},
+      ],
+    },
+  },
+  'type': 'object',
+  'required': ['card_number'],
+};
+
+final class PaymentCardModelValidator extends JsonValidator {
+  PaymentCardModelValidator._();
+
+  static final instance = PaymentCardModelValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _paymentCardModelSchema;
+}
+
+extension PaymentCardModelValidation on PaymentCardModel {
+  List<ValidationError>? validate() {
+    final result = PaymentCardModelValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

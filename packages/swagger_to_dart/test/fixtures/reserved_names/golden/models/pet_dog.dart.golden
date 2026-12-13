@@ -1,17 +1,3 @@
-/// PetDog
-///
-/// ```json
-/// {
-///     "properties": {
-///         "x": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'pet_dog.freezed.dart';
 part 'pet_dog.g.dart';
@@ -30,4 +16,31 @@ class PetDog with _$PetDog {
   static const String xKey_ = 'x';
 
   Map<String, dynamic> toJson() => _$PetDogToJson(this);
+}
+
+const _petDogSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PetDog',
+  'type': 'object',
+  'properties': {
+    'x': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class PetDogValidator extends JsonValidator {
+  PetDogValidator._();
+
+  static final instance = PetDogValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _petDogSchema;
+}
+
+extension PetDogValidation on PetDog {
+  List<ValidationError>? validate() {
+    final result = PetDogValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

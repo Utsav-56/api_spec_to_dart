@@ -3,6 +3,8 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'open_api_schema.freezed.dart';
 part 'open_api_schema.g.dart';
 
+final _rawSchemaJson = Expando<Map<String, dynamic>>('rawSchemaJson');
+
 @Freezed(fromJson: true, toJson: true)
 sealed class OpenApiSchema with _$OpenApiSchema {
   const OpenApiSchema._();
@@ -74,6 +76,9 @@ sealed class OpenApiSchema with _$OpenApiSchema {
   factory OpenApiSchema.fromJson(Map<String, dynamic> json) {
     return _$OpenApiSchemaFromJson(json);
   }
+
+  /// Original raw OpenAPI schema map, preserving all Draft 7 keywords.
+  Map<String, dynamic>? get rawJson => _rawSchemaJson[this];
 }
 
 @freezed
@@ -122,16 +127,20 @@ class OpenApiSchemaJsonConverter
 
   @override
   OpenApiSchema fromJson(Map<String, dynamic> json) {
-    json = normalizeSchemaJson(json);
-    if (json.containsKey('anyOf')) {
-      return OpenApiSchemaAnyOf.fromJson(json);
-    } else if (json.containsKey('oneOf')) {
-      return OpenApiSchemaOneOf.fromJson(json);
-    } else if (json.containsKey(r'$ref')) {
-      return OpenApiSchemaRef.fromJson(json);
+    final raw = json;
+    final normalized = normalizeSchemaJson(json);
+    final OpenApiSchema result;
+    if (normalized.containsKey('anyOf')) {
+      result = OpenApiSchemaAnyOf.fromJson(normalized);
+    } else if (normalized.containsKey('oneOf')) {
+      result = OpenApiSchemaOneOf.fromJson(normalized);
+    } else if (normalized.containsKey(r'$ref')) {
+      result = OpenApiSchemaRef.fromJson(normalized);
     } else {
-      return OpenApiSchemaType.fromJson(json);
+      result = OpenApiSchemaType.fromJson(normalized);
     }
+    _rawSchemaJson[result] = raw;
+    return result;
   }
 
   @override

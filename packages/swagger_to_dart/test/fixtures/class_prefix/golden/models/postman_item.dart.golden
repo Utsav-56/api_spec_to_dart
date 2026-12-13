@@ -1,60 +1,3 @@
-/// Item
-///
-/// ```json
-/// {
-///     "properties": {
-///         "name": {
-///             "type": "string"
-///         },
-///         "kind": {
-///             "enum": [
-///                 "request",
-///                 "folder"
-///             ],
-///             "type": "string"
-///         },
-///         "info": {
-///             "type": "object",
-///             "properties": {
-///                 "version": {
-///                     "type": "string"
-///                 }
-///             }
-///         },
-///         "url": {
-///             "oneOf": [
-///                 {
-///                     "type": "string"
-///                 },
-///                 {
-///                     "type": "array",
-///                     "items": {
-///                         "type": "string"
-///                     }
-///                 }
-///             ]
-///         },
-///         "auth": {
-///             "$ref": "#/components/schemas/Auth"
-///         },
-///         "run": {
-///             "$ref": "#/components/schemas/Function"
-///         },
-///         "children": {
-///             "$ref": "#/components/schemas/Items"
-///         },
-///         "thing": {
-///             "$ref": "#/components/schemas/PostmanThing"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "name"
-///     ]
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'postman_item.freezed.dart';
 part 'postman_item.g.dart';
@@ -125,4 +68,105 @@ class PostmanItem with _$PostmanItem {
   static const String thingKey_ = 'thing';
 
   Map<String, dynamic> toJson() => _$PostmanItemToJson(this);
+}
+
+const _postmanItemSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PostmanItem',
+  'type': 'object',
+  'required': ['name'],
+  'properties': {
+    'name': {'type': 'string'},
+    'kind': {
+      'type': ['string', 'null'],
+      'enum': ['request', 'folder', null],
+    },
+    'info': {
+      'type': ['object', 'null'],
+      'properties': {
+        'version': {
+          'type': ['string', 'null'],
+        },
+      },
+    },
+    'url': {
+      'anyOf': [
+        {
+          'oneOf': [
+            {'type': 'string'},
+            {
+              'type': 'array',
+              'items': {'type': 'string'},
+            },
+          ],
+        },
+        {'type': 'null'},
+      ],
+    },
+    'auth': {
+      'anyOf': [
+        {
+          'oneOf': [
+            {
+              'type': 'object',
+              'required': ['type'],
+              'properties': {
+                'type': {'type': 'string', 'const': 'basic'},
+                'username': {
+                  'type': ['string', 'null'],
+                },
+              },
+            },
+            {
+              'type': 'object',
+              'required': ['type'],
+              'properties': {
+                'type': {'type': 'string', 'const': 'bearer'},
+                'token': {
+                  'type': ['string', 'null'],
+                },
+              },
+            },
+          ],
+        },
+        {'type': 'null'},
+      ],
+    },
+    'run': {
+      'type': ['object', 'null'],
+      'properties': {
+        'script': {
+          'type': ['string', 'null'],
+        },
+      },
+    },
+    'children': {
+      'type': ['array', 'null'],
+      'items': {'\$ref': '#'},
+    },
+    'thing': {
+      'type': ['object', 'null'],
+      'properties': {
+        'v': {
+          'type': ['string', 'null'],
+        },
+      },
+    },
+  },
+};
+
+final class PostmanItemValidator extends JsonValidator {
+  PostmanItemValidator._();
+
+  static final instance = PostmanItemValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _postmanItemSchema;
+}
+
+extension PostmanItemValidation on PostmanItem {
+  List<ValidationError>? validate() {
+    final result = PostmanItemValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

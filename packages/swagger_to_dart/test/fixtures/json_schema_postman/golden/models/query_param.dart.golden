@@ -1,31 +1,3 @@
-/// QueryParam
-///
-/// ```json
-/// {
-///     "properties": {
-///         "key": {
-///             "type": "string",
-///             "nullable": true
-///         },
-///         "value": {
-///             "type": "string",
-///             "nullable": true
-///         },
-///         "disabled": {
-///             "type": "boolean",
-///             "description": "If set to true, the current query parameter will not be sent with the request.",
-///             "default": false
-///         },
-///         "description": {
-///             "$ref": "#/components/schemas/description"
-///         }
-///     },
-///     "type": "object",
-///     "title": "QueryParam"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'query_param.freezed.dart';
 part 'query_param.g.dart';
@@ -68,4 +40,56 @@ class QueryParam with _$QueryParam {
   static const String descriptionKey_ = 'description';
 
   Map<String, dynamic> toJson() => _$QueryParamToJson(this);
+}
+
+const _queryParamSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'QueryParam',
+  'type': 'object',
+  'properties': {
+    'key': {
+      'type': ['string', 'null'],
+    },
+    'value': {
+      'type': ['string', 'null'],
+    },
+    'disabled': {
+      'type': ['boolean', 'null'],
+      'default': false,
+    },
+    'description': {
+      'oneOf': [
+        {
+          'type': 'object',
+          'properties': {
+            'content': {
+              'type': ['string', 'null'],
+            },
+            'type': {
+              'type': ['string', 'null'],
+            },
+            'version': <String, dynamic>{},
+          },
+        },
+        {'type': 'string'},
+        {'type': 'null'},
+      ],
+    },
+  },
+};
+
+final class QueryParamValidator extends JsonValidator {
+  QueryParamValidator._();
+
+  static final instance = QueryParamValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _queryParamSchema;
+}
+
+extension QueryParamValidation on QueryParam {
+  List<ValidationError>? validate() {
+    final result = QueryParamValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

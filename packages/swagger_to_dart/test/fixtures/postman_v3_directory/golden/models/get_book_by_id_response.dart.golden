@@ -1,17 +1,3 @@
-/// GetBookByIdResponse
-///
-/// ```json
-/// {
-///     "properties": {
-///         "message": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'get_book_by_id_response.freezed.dart';
 part 'get_book_by_id_response.g.dart';
@@ -31,4 +17,31 @@ class GetBookByIdResponse with _$GetBookByIdResponse {
   static const String messageKey_ = 'message';
 
   Map<String, dynamic> toJson() => _$GetBookByIdResponseToJson(this);
+}
+
+const _getBookByIdResponseSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'GetBookByIdResponse',
+  'type': 'object',
+  'properties': {
+    'message': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class GetBookByIdResponseValidator extends JsonValidator {
+  GetBookByIdResponseValidator._();
+
+  static final instance = GetBookByIdResponseValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _getBookByIdResponseSchema;
+}
+
+extension GetBookByIdResponseValidation on GetBookByIdResponse {
+  List<ValidationError>? validate() {
+    final result = GetBookByIdResponseValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

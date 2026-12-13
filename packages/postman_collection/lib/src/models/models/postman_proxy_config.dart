@@ -1,39 +1,3 @@
-/// proxy-config
-///
-/// ```json
-/// {
-///     "properties": {
-///         "match": {
-///             "type": "string",
-///             "description": "The Url match for which the proxy config is defined",
-///             "default": "http+https://*/*"
-///         },
-///         "host": {
-///             "type": "string",
-///             "description": "The proxy server host"
-///         },
-///         "port": {
-///             "type": "integer",
-///             "description": "The proxy server port",
-///             "default": 8080
-///         },
-///         "tunnel": {
-///             "type": "boolean",
-///             "description": "The tunneling details for the proxy config",
-///             "default": false
-///         },
-///         "disabled": {
-///             "type": "boolean",
-///             "description": "When set to true, ignores this proxy configuration entity",
-///             "default": false
-///         }
-///     },
-///     "type": "object",
-///     "description": "Using the Proxy, you can configure your custom proxy into the postman for particular url match"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'postman_proxy_config.freezed.dart';
 part 'postman_proxy_config.g.dart';
@@ -83,4 +47,48 @@ class PostmanProxyConfig with _$PostmanProxyConfig {
   static const String disabledKey_ = 'disabled';
 
   Map<String, dynamic> toJson() => _$PostmanProxyConfigToJson(this);
+}
+
+const _postmanProxyConfigSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PostmanProxyConfig',
+  'type': 'object',
+  'properties': {
+    'match': {
+      'default': 'http+https://*/*',
+      'type': ['string', 'null'],
+    },
+    'host': {
+      'type': ['string', 'null'],
+    },
+    'port': {
+      'type': ['integer', 'null'],
+      'minimum': 0,
+      'default': 8080,
+    },
+    'tunnel': {
+      'default': false,
+      'type': ['boolean', 'null'],
+    },
+    'disabled': {
+      'type': ['boolean', 'null'],
+      'default': false,
+    },
+  },
+};
+
+final class PostmanProxyConfigValidator extends JsonValidator {
+  PostmanProxyConfigValidator._();
+
+  static final instance = PostmanProxyConfigValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _postmanProxyConfigSchema;
+}
+
+extension PostmanProxyConfigValidation on PostmanProxyConfig {
+  List<ValidationError>? validate() {
+    final result = PostmanProxyConfigValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

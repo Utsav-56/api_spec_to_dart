@@ -1,24 +1,3 @@
-/// UploadBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "file": {
-///             "type": "string",
-///             "format": "binary"
-///         },
-///         "note": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "file"
-///     ]
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'upload_body.freezed.dart';
 part 'upload_body.g.dart';
@@ -44,4 +23,36 @@ class UploadBody with _$UploadBody {
   static const String noteKey_ = 'note';
 
   Map<String, dynamic> toJson() => _$UploadBodyToJson(this);
+}
+
+const _uploadBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'UploadBody',
+  'type': 'object',
+  'required': ['file'],
+  'properties': {
+    'file': {'type': 'boolean'},
+    'note': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class UploadBodyValidator extends JsonValidator {
+  UploadBodyValidator._();
+
+  static final instance = UploadBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _uploadBodySchema;
+
+  @override
+  Set<String> get fileFields => const {'file'};
+}
+
+extension UploadBodyValidation on UploadBody {
+  List<ValidationError>? validate() {
+    final result = UploadBodyValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

@@ -1,47 +1,3 @@
-/// Settings
-///
-/// ```json
-/// {
-///     "properties": {
-///         "home": {
-///             "type": "string",
-///             "format": "uri",
-///             "default": "https://example.com"
-///         },
-///         "since": {
-///             "type": "string",
-///             "format": "date-time",
-///             "default": "2020-01-01T00:00:00Z"
-///         },
-///         "tags": {
-///             "type": "array",
-///             "items": {
-///                 "enum": [
-///                     "a",
-///                     "b"
-///                 ],
-///                 "type": "string"
-///             },
-///             "default": [
-///                 "a"
-///             ]
-///         },
-///         "owner": {
-///             "$ref": "#/components/schemas/Owner",
-///             "default": {
-///                 "name": "me"
-///             }
-///         },
-///         "name": {
-///             "type": "string",
-///             "default": "kept"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'settings.freezed.dart';
 part 'settings.g.dart';
@@ -91,4 +47,59 @@ class Settings with _$Settings {
   static const String nameKey_ = 'name';
 
   Map<String, dynamic> toJson() => _$SettingsToJson(this);
+}
+
+const _settingsSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'Settings',
+  'type': 'object',
+  'properties': {
+    'home': {
+      'type': ['string', 'null'],
+      'format': 'uri',
+      'default': 'https://example.com',
+    },
+    'since': {
+      'type': ['string', 'null'],
+      'format': 'date-time',
+      'default': '2020-01-01T00:00:00Z',
+    },
+    'tags': {
+      'type': ['array', 'null'],
+      'items': {
+        'type': 'string',
+        'enum': ['a', 'b'],
+      },
+      'default': ['a'],
+    },
+    'owner': {
+      'type': ['object', 'null'],
+      'properties': {
+        'name': {
+          'type': ['string', 'null'],
+        },
+      },
+      'default': {'name': 'me'},
+    },
+    'name': {
+      'type': ['string', 'null'],
+      'default': 'kept',
+    },
+  },
+};
+
+final class SettingsValidator extends JsonValidator {
+  SettingsValidator._();
+
+  static final instance = SettingsValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _settingsSchema;
+}
+
+extension SettingsValidation on Settings {
+  List<ValidationError>? validate() {
+    final result = SettingsValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

@@ -1,24 +1,3 @@
-/// NewNote
-///
-/// ```json
-/// {
-///     "properties": {
-///         "text": {
-///             "type": "string"
-///         },
-///         "pinned": {
-///             "type": "boolean",
-///             "default": false
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "text"
-///     ]
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'new_note.freezed.dart';
 part 'new_note.g.dart';
@@ -44,4 +23,34 @@ class NewNote with _$NewNote {
   static const String pinnedKey_ = 'pinned';
 
   Map<String, dynamic> toJson() => _$NewNoteToJson(this);
+}
+
+const _newNoteSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'NewNote',
+  'type': 'object',
+  'required': ['text'],
+  'properties': {
+    'text': {'type': 'string'},
+    'pinned': {
+      'type': ['boolean', 'null'],
+      'default': false,
+    },
+  },
+};
+
+final class NewNoteValidator extends JsonValidator {
+  NewNoteValidator._();
+
+  static final instance = NewNoteValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _newNoteSchema;
+}
+
+extension NewNoteValidation on NewNote {
+  List<ValidationError>? validate() {
+    final result = NewNoteValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

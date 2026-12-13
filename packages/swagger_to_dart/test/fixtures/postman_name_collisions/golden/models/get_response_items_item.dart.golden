@@ -1,17 +1,3 @@
-/// GetResponseItemsItem
-///
-/// ```json
-/// {
-///     "properties": {
-///         "id": {
-///             "type": "integer"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'get_response_items_item.freezed.dart';
 part 'get_response_items_item.g.dart';
@@ -31,4 +17,31 @@ class GetResponseItemsItem with _$GetResponseItemsItem {
   static const String idKey_ = 'id';
 
   Map<String, dynamic> toJson() => _$GetResponseItemsItemToJson(this);
+}
+
+const _getResponseItemsItemSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'GetResponseItemsItem',
+  'type': 'object',
+  'properties': {
+    'id': {
+      'type': ['integer', 'null'],
+    },
+  },
+};
+
+final class GetResponseItemsItemValidator extends JsonValidator {
+  GetResponseItemsItemValidator._();
+
+  static final instance = GetResponseItemsItemValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _getResponseItemsItemSchema;
+}
+
+extension GetResponseItemsItemValidation on GetResponseItemsItem {
+  List<ValidationError>? validate() {
+    final result = GetResponseItemsItemValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

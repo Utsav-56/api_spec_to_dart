@@ -1,17 +1,3 @@
-/// GetPeopleIdResponse
-///
-/// ```json
-/// {
-///     "properties": {
-///         "id": {
-///             "type": "integer"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'get_people_id_response.freezed.dart';
 part 'get_people_id_response.g.dart';
@@ -31,4 +17,31 @@ class GetPeopleIdResponse with _$GetPeopleIdResponse {
   static const String idKey_ = 'id';
 
   Map<String, dynamic> toJson() => _$GetPeopleIdResponseToJson(this);
+}
+
+const _getPeopleIdResponseSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'GetPeopleIdResponse',
+  'type': 'object',
+  'properties': {
+    'id': {
+      'type': ['integer', 'null'],
+    },
+  },
+};
+
+final class GetPeopleIdResponseValidator extends JsonValidator {
+  GetPeopleIdResponseValidator._();
+
+  static final instance = GetPeopleIdResponseValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _getPeopleIdResponseSchema;
+}
+
+extension GetPeopleIdResponseValidation on GetPeopleIdResponse {
+  List<ValidationError>? validate() {
+    final result = GetPeopleIdResponseValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

@@ -1,0 +1,88 @@
+import 'package:dio/dio.dart' show MultipartFile;
+import 'package:swagger_to_dart_e2e/gen/model_validation/models/models.dart';
+import 'package:test/test.dart';
+
+void main() {
+  const validUuid = '123e4567-e89b-12d3-a456-426614174000';
+
+  test('valid model returns null from validate()', () {
+    const meta = PaginationMeta(
+      id: validUuid,
+      totalItems: 42,
+      hasPreviousPage: false,
+      hasNextPage: true,
+    );
+
+    expect(meta.validate(), isNull);
+  });
+
+  test('constraint and custom uuid format violations return ValidationErrors', () {
+    const badUuid = PaginationMeta(
+      id: 'not-a-uuid',
+      totalItems: 10,
+      hasPreviousPage: false,
+      hasNextPage: false,
+    );
+    expect(badUuid.validate(), isNotNull);
+    expect(badUuid.validate()!.first.message, contains('Invalid UUID'));
+
+    const negativePage = PaginationMeta(
+      id: validUuid,
+      page: -1,
+      totalItems: 10,
+      hasPreviousPage: false,
+      hasNextPage: false,
+    );
+    expect(negativePage.validate(), isNotNull);
+
+    const badTag = PaginationMeta(
+      id: validUuid,
+      totalItems: 10,
+      hasPreviousPage: false,
+      hasNextPage: false,
+      tag: 'INVALID_123',
+    );
+    expect(badTag.validate(), isNotNull);
+
+    const validTag = PaginationMeta(
+      id: validUuid,
+      totalItems: 10,
+      hasPreviousPage: false,
+      hasNextPage: false,
+      tag: 'books',
+    );
+    expect(validTag.validate(), isNull);
+  });
+
+  test('binary file fields validate when present and fail when required file is missing', () {
+    final file = MultipartFile.fromString('pdf', filename: 'doc.pdf');
+    final upload = DocumentUpload(file: file, title: 'Report');
+
+    expect(upload.validate(), isNull);
+
+    final withThumb = DocumentUpload(
+      file: file,
+      thumbnail: MultipartFile.fromString('png', filename: 't.png'),
+      title: 'Report',
+    );
+    expect(withThumb.validate(), isNull);
+
+    final tooShortTitle = DocumentUpload(file: file, title: 'ab');
+    expect(tooShortTitle.validate(), isNotNull);
+
+    // Raw map missing required binary field fails validation.
+    expect(
+      DocumentUploadValidator.instance.validate(<String, dynamic>{
+        'title': 'Report',
+      }),
+      isNotEmpty,
+    );
+    expect(
+      DocumentUploadValidator.instance.validate(<String, dynamic>{
+        'file': null,
+        'title': 'Report',
+      }),
+      isNotEmpty,
+    );
+  });
+}

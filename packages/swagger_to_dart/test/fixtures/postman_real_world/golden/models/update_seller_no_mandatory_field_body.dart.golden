@@ -1,32 +1,3 @@
-/// UpdateSellerNoMandatoryFieldBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "full_name": {
-///             "type": "string"
-///         },
-///         "business_name": {
-///             "type": "string"
-///         },
-///         "address": {
-///             "type": "string"
-///         },
-///         "nearest_point": {
-///             "type": "string"
-///         },
-///         "enable": {
-///             "type": "boolean"
-///         },
-///         "approve": {
-///             "type": "boolean"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'update_seller_no_mandatory_field_body.freezed.dart';
 part 'update_seller_no_mandatory_field_body.g.dart';
@@ -85,4 +56,49 @@ class UpdateSellerNoMandatoryFieldBody with _$UpdateSellerNoMandatoryFieldBody {
 
   Map<String, dynamic> toJson() =>
       _$UpdateSellerNoMandatoryFieldBodyToJson(this);
+}
+
+const _updateSellerNoMandatoryFieldBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'UpdateSellerNoMandatoryFieldBody',
+  'type': 'object',
+  'properties': {
+    'full_name': {
+      'type': ['string', 'null'],
+    },
+    'business_name': {
+      'type': ['string', 'null'],
+    },
+    'address': {
+      'type': ['string', 'null'],
+    },
+    'nearest_point': {
+      'type': ['string', 'null'],
+    },
+    'enable': {
+      'type': ['boolean', 'null'],
+    },
+    'approve': {
+      'type': ['boolean', 'null'],
+    },
+  },
+};
+
+final class UpdateSellerNoMandatoryFieldBodyValidator extends JsonValidator {
+  UpdateSellerNoMandatoryFieldBodyValidator._();
+
+  static final instance = UpdateSellerNoMandatoryFieldBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _updateSellerNoMandatoryFieldBodySchema;
+}
+
+extension UpdateSellerNoMandatoryFieldBodyValidation
+    on UpdateSellerNoMandatoryFieldBody {
+  List<ValidationError>? validate() {
+    final result = UpdateSellerNoMandatoryFieldBodyValidator.instance.validate(
+      toJson(),
+    );
+    return result.isEmpty ? null : result;
+  }
 }

@@ -1,17 +1,3 @@
-/// GraphBodyVariables
-///
-/// ```json
-/// {
-///     "properties": {
-///         "first": {
-///             "type": "integer"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'graph_body_variables.freezed.dart';
 part 'graph_body_variables.g.dart';
@@ -31,4 +17,31 @@ class GraphBodyVariables with _$GraphBodyVariables {
   static const String firstKey_ = 'first';
 
   Map<String, dynamic> toJson() => _$GraphBodyVariablesToJson(this);
+}
+
+const _graphBodyVariablesSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'GraphBodyVariables',
+  'type': 'object',
+  'properties': {
+    'first': {
+      'type': ['integer', 'null'],
+    },
+  },
+};
+
+final class GraphBodyVariablesValidator extends JsonValidator {
+  GraphBodyVariablesValidator._();
+
+  static final instance = GraphBodyVariablesValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _graphBodyVariablesSchema;
+}
+
+extension GraphBodyVariablesValidation on GraphBodyVariables {
+  List<ValidationError>? validate() {
+    final result = GraphBodyVariablesValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

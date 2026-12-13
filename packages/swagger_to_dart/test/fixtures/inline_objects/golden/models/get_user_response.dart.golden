@@ -1,124 +1,3 @@
-/// GetUserResponse
-///
-/// ```json
-/// {
-///     "properties": {
-///         "name": {
-///             "type": "string"
-///         },
-///         "address": {
-///             "type": "object",
-///             "properties": {
-///                 "city": {
-///                     "type": "string"
-///                 },
-///                 "kind": {
-///                     "enum": [
-///                         "home",
-///                         "work"
-///                     ],
-///                     "type": "string",
-///                     "default": "home"
-///                 },
-///                 "geo": {
-///                     "type": "object",
-///                     "properties": {
-///                         "lat": {
-///                             "type": "number"
-///                         },
-///                         "lng": {
-///                             "type": "number"
-///                         }
-///                     },
-///                     "nullable": true
-///                 }
-///             },
-///             "required": [
-///                 "city"
-///             ]
-///         },
-///         "roles": {
-///             "type": "array",
-///             "items": {
-///                 "type": "object",
-///                 "properties": {
-///                     "id": {
-///                         "type": "integer"
-///                     },
-///                     "label": {
-///                         "type": "string",
-///                         "default": "member"
-///                     }
-///                 },
-///                 "required": [
-///                     "id"
-///                 ]
-///             }
-///         },
-///         "scores": {
-///             "type": "object",
-///             "additionalProperties": {
-///                 "type": "object",
-///                 "properties": {
-///                     "value": {
-///                         "type": "number"
-///                     }
-///                 }
-///             }
-///         },
-///         "meta": {
-///             "type": "object",
-///             "properties": {
-///                 "v": {
-///                     "type": "integer"
-///                 }
-///             },
-///             "default": {
-///                 "v": 1
-///             }
-///         },
-///         "extra": {
-///             "type": "object"
-///         },
-///         "badge": {
-///             "type": "object",
-///             "properties": {
-///                 "label": {
-///                     "type": "string"
-///                 }
-///             },
-///             "description": "Titled like dart:core's List: named by context instead.",
-///             "title": "List"
-///         },
-///         "primary": {
-///             "type": "object",
-///             "properties": {
-///                 "a": {
-///                     "type": "string"
-///                 }
-///             },
-///             "title": "Thing"
-///         },
-///         "secondary": {
-///             "type": "object",
-///             "properties": {
-///                 "b": {
-///                     "type": "integer"
-///                 }
-///             },
-///             "description": "Another model has the title: named by context instead.",
-///             "title": "Thing"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "name",
-///         "address"
-///     ]
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'get_user_response.freezed.dart';
 part 'get_user_response.g.dart';
@@ -196,4 +75,114 @@ class GetUserResponse with _$GetUserResponse {
   static const String secondaryKey_ = 'secondary';
 
   Map<String, dynamic> toJson() => _$GetUserResponseToJson(this);
+}
+
+const _getUserResponseSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'GetUserResponse',
+  'type': 'object',
+  'required': ['name', 'address'],
+  'properties': {
+    'name': {'type': 'string'},
+    'address': {
+      'type': 'object',
+      'required': ['city'],
+      'properties': {
+        'city': {'type': 'string'},
+        'kind': {
+          'type': ['string', 'null'],
+          'enum': ['home', 'work', null],
+          'default': 'home',
+        },
+        'geo': {
+          'type': ['object', 'null'],
+          'properties': {
+            'lat': {
+              'type': ['number', 'null'],
+            },
+            'lng': {
+              'type': ['number', 'null'],
+            },
+          },
+        },
+      },
+    },
+    'roles': {
+      'type': ['array', 'null'],
+      'items': {
+        'type': 'object',
+        'required': ['id'],
+        'properties': {
+          'id': {'type': 'integer'},
+          'label': {
+            'type': ['string', 'null'],
+            'default': 'member',
+          },
+        },
+      },
+    },
+    'scores': {
+      'type': ['object', 'null'],
+      'additionalProperties': {
+        'type': 'object',
+        'properties': {
+          'value': {
+            'type': ['number', 'null'],
+          },
+        },
+      },
+    },
+    'meta': {
+      'type': ['object', 'null'],
+      'properties': {
+        'v': {
+          'type': ['integer', 'null'],
+        },
+      },
+      'default': {'v': 1},
+    },
+    'extra': {
+      'type': ['object', 'null'],
+    },
+    'badge': {
+      'type': ['object', 'null'],
+      'properties': {
+        'label': {
+          'type': ['string', 'null'],
+        },
+      },
+    },
+    'primary': {
+      'type': ['object', 'null'],
+      'properties': {
+        'a': {
+          'type': ['string', 'null'],
+        },
+      },
+    },
+    'secondary': {
+      'type': ['object', 'null'],
+      'properties': {
+        'b': {
+          'type': ['integer', 'null'],
+        },
+      },
+    },
+  },
+};
+
+final class GetUserResponseValidator extends JsonValidator {
+  GetUserResponseValidator._();
+
+  static final instance = GetUserResponseValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _getUserResponseSchema;
+}
+
+extension GetUserResponseValidation on GetUserResponse {
+  List<ValidationError>? validate() {
+    final result = GetUserResponseValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

@@ -1,17 +1,3 @@
-/// GetUserResponseScoresValue
-///
-/// ```json
-/// {
-///     "properties": {
-///         "value": {
-///             "type": "number"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'get_user_response_scores_value.freezed.dart';
 part 'get_user_response_scores_value.g.dart';
@@ -31,4 +17,33 @@ class GetUserResponseScoresValue with _$GetUserResponseScoresValue {
   static const String valueKey_ = 'value';
 
   Map<String, dynamic> toJson() => _$GetUserResponseScoresValueToJson(this);
+}
+
+const _getUserResponseScoresValueSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'GetUserResponseScoresValue',
+  'type': 'object',
+  'properties': {
+    'value': {
+      'type': ['number', 'null'],
+    },
+  },
+};
+
+final class GetUserResponseScoresValueValidator extends JsonValidator {
+  GetUserResponseScoresValueValidator._();
+
+  static final instance = GetUserResponseScoresValueValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _getUserResponseScoresValueSchema;
+}
+
+extension GetUserResponseScoresValueValidation on GetUserResponseScoresValue {
+  List<ValidationError>? validate() {
+    final result = GetUserResponseScoresValueValidator.instance.validate(
+      toJson(),
+    );
+    return result.isEmpty ? null : result;
+  }
 }

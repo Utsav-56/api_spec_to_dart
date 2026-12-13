@@ -1,25 +1,3 @@
-/// SearchBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "query": {
-///             "type": "string"
-///         },
-///         "variables": {
-///             "type": "object",
-///             "properties": {
-///                 "q": {
-///                     "type": "string"
-///                 }
-///             }
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'search_body.freezed.dart';
 part 'search_body.g.dart';
@@ -45,4 +23,39 @@ class SearchBody with _$SearchBody {
   static const String variablesKey_ = 'variables';
 
   Map<String, dynamic> toJson() => _$SearchBodyToJson(this);
+}
+
+const _searchBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'SearchBody',
+  'type': 'object',
+  'properties': {
+    'query': {
+      'type': ['string', 'null'],
+    },
+    'variables': {
+      'type': ['object', 'null'],
+      'properties': {
+        'q': {
+          'type': ['string', 'null'],
+        },
+      },
+    },
+  },
+};
+
+final class SearchBodyValidator extends JsonValidator {
+  SearchBodyValidator._();
+
+  static final instance = SearchBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _searchBodySchema;
+}
+
+extension SearchBodyValidation on SearchBody {
+  List<ValidationError>? validate() {
+    final result = SearchBodyValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

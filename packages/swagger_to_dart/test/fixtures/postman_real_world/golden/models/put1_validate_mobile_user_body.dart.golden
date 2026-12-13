@@ -1,20 +1,3 @@
-/// Put1ValidateMobileUserBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "temp_id": {
-///             "type": "integer"
-///         },
-///         "code": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'put1_validate_mobile_user_body.freezed.dart';
 part 'put1_validate_mobile_user_body.g.dart';
@@ -40,4 +23,36 @@ class Put1ValidateMobileUserBody with _$Put1ValidateMobileUserBody {
   static const String codeKey_ = 'code';
 
   Map<String, dynamic> toJson() => _$Put1ValidateMobileUserBodyToJson(this);
+}
+
+const _put1ValidateMobileUserBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'Put1ValidateMobileUserBody',
+  'type': 'object',
+  'properties': {
+    'temp_id': {
+      'type': ['integer', 'null'],
+    },
+    'code': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class Put1ValidateMobileUserBodyValidator extends JsonValidator {
+  Put1ValidateMobileUserBodyValidator._();
+
+  static final instance = Put1ValidateMobileUserBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _put1ValidateMobileUserBodySchema;
+}
+
+extension Put1ValidateMobileUserBodyValidation on Put1ValidateMobileUserBody {
+  List<ValidationError>? validate() {
+    final result = Put1ValidateMobileUserBodyValidator.instance.validate(
+      toJson(),
+    );
+    return result.isEmpty ? null : result;
+  }
 }

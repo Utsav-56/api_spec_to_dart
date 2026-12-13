@@ -1,17 +1,3 @@
-/// DescribeResponseObjectValue
-///
-/// ```json
-/// {
-///     "properties": {
-///         "content": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'describe_response_object_value.freezed.dart';
 part 'describe_response_object_value.g.dart';
@@ -31,4 +17,33 @@ class DescribeResponseObjectValue with _$DescribeResponseObjectValue {
   static const String contentKey_ = 'content';
 
   Map<String, dynamic> toJson() => _$DescribeResponseObjectValueToJson(this);
+}
+
+const _describeResponseObjectValueSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'DescribeResponseObjectValue',
+  'type': 'object',
+  'properties': {
+    'content': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class DescribeResponseObjectValueValidator extends JsonValidator {
+  DescribeResponseObjectValueValidator._();
+
+  static final instance = DescribeResponseObjectValueValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _describeResponseObjectValueSchema;
+}
+
+extension DescribeResponseObjectValueValidation on DescribeResponseObjectValue {
+  List<ValidationError>? validate() {
+    final result = DescribeResponseObjectValueValidator.instance.validate(
+      toJson(),
+    );
+    return result.isEmpty ? null : result;
+  }
 }

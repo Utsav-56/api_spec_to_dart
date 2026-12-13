@@ -1,305 +1,3 @@
-/// Request
-///
-/// ```json
-/// {
-///     "properties": {
-///         "url": {
-///             "$ref": "#/components/schemas/Url",
-///             "description": "A required union."
-///         },
-///         "owner": {
-///             "oneOf": [
-///                 {
-///                     "$ref": "#/components/schemas/Pet"
-///                 },
-///                 {
-///                     "type": "string"
-///                 }
-///             ],
-///             "description": "ref | string"
-///         },
-///         "description": {
-///             "oneOf": [
-///                 {
-///                     "type": "object",
-///                     "properties": {
-///                         "content": {
-///                             "type": "string"
-///                         }
-///                     }
-///                 },
-///                 {
-///                     "type": "string"
-///                 },
-///                 {
-///                     "type": "null"
-///                 }
-///             ],
-///             "description": "A nullable union."
-///         },
-///         "formdata": {
-///             "type": "array",
-///             "items": {
-///                 "anyOf": [
-///                     {
-///                         "properties": {
-///                             "key": {
-///                                 "type": "string"
-///                             },
-///                             "value": {
-///                                 "type": "string"
-///                             },
-///                             "type": {
-///                                 "type": "string",
-///                                 "const": "text"
-///                             }
-///                         },
-///                         "required": [
-///                             "key"
-///                         ]
-///                     },
-///                     {
-///                         "properties": {
-///                             "key": {
-///                                 "type": "string"
-///                             },
-///                             "src": {
-///                                 "oneOf": [
-///                                     {
-///                                         "type": "array"
-///                                     },
-///                                     {
-///                                         "type": "string"
-///                                     }
-///                                 ],
-///                                 "nullable": true
-///                             },
-///                             "type": {
-///                                 "type": "string",
-///                                 "const": "file"
-///                             }
-///                         },
-///                         "required": [
-///                             "key"
-///                         ]
-///                     }
-///                 ],
-///                 "title": "FormParameter"
-///             },
-///             "description": "A const-discriminated anyOf inside a list; `type` is optional."
-///         },
-///         "segments": {
-///             "type": "array",
-///             "items": {
-///                 "oneOf": [
-///                     {
-///                         "type": "string"
-///                     },
-///                     {
-///                         "type": "object",
-///                         "properties": {
-///                             "value": {
-///                                 "type": "string"
-///                             }
-///                         }
-///                     }
-///                 ]
-///             },
-///             "description": "A mixed union inside a list."
-///         },
-///         "exec": {
-///             "oneOf": [
-///                 {
-///                     "type": "array",
-///                     "items": {
-///                         "type": "string"
-///                     }
-///                 },
-///                 {
-///                     "type": "string"
-///                 }
-///             ],
-///             "description": "A type array."
-///         },
-///         "objectOrString": {
-///             "oneOf": [
-///                 {
-///                     "type": "object",
-///                     "properties": {
-///                         "a": {
-///                             "type": "string"
-///                         }
-///                     }
-///                 },
-///                 {
-///                     "type": "string"
-///                 }
-///             ],
-///             "description": "A type array whose properties belong to the object only."
-///         },
-///         "objectOrArray": {
-///             "oneOf": [
-///                 {
-///                     "type": "object",
-///                     "properties": {
-///                         "a": {
-///                             "type": "string"
-///                         }
-///                     }
-///                 },
-///                 {
-///                     "type": "array",
-///                     "items": {
-///                         "type": "string"
-///                     }
-///                 }
-///             ],
-///             "description": "A type array: items for the array, properties for the object."
-///         },
-///         "amount": {
-///             "oneOf": [
-///                 {
-///                     "type": "integer"
-///                 },
-///                 {
-///                     "type": "number"
-///                 },
-///                 {
-///                     "type": "boolean"
-///                 },
-///                 {
-///                     "type": "array",
-///                     "items": {
-///                         "$ref": "#/components/schemas/Pet"
-///                     }
-///                 }
-///             ],
-///             "description": "integer merges into number; boolean; a list of models."
-///         },
-///         "when": {
-///             "oneOf": [
-///                 {
-///                     "type": "string",
-///                     "format": "date-time"
-///                 },
-///                 {
-///                     "type": "array",
-///                     "items": {
-///                         "type": "string",
-///                         "format": "date-time"
-///                     }
-///                 }
-///             ],
-///             "description": "Variants json_serializable converts: dates."
-///         },
-///         "level": {
-///             "anyOf": [
-///                 {
-///                     "enum": [
-///                         "low",
-///                         "high"
-///                     ],
-///                     "type": "string"
-///                 },
-///                 {
-///                     "type": "array",
-///                     "items": {
-///                         "type": "integer"
-///                     }
-///                 }
-///             ],
-///             "description": "An inline enum variant."
-///         },
-///         "companion": {
-///             "oneOf": [
-///                 {
-///                     "$ref": "#/components/schemas/Dog"
-///                 },
-///                 {
-///                     "$ref": "#/components/schemas/Cat"
-///                 },
-///                 {
-///                     "type": "string"
-///                 }
-///             ],
-///             "description": "Two objects told apart by keys, or a string."
-///         },
-///         "animal": {
-///             "oneOf": [
-///                 {
-///                     "$ref": "#/components/schemas/Dog"
-///                 },
-///                 {
-///                     "$ref": "#/components/schemas/Cat"
-///                 },
-///                 {
-///                     "type": "string"
-///                 }
-///             ],
-///             "description": "Two objects told apart by a discriminator, or a string.",
-///             "discriminator": {
-///                 "propertyName": "kind"
-///             }
-///         },
-///         "urls": {
-///             "type": "object",
-///             "description": "A map of a union.",
-///             "additionalProperties": {
-///                 "$ref": "#/components/schemas/Url"
-///             }
-///         },
-///         "link": {
-///             "oneOf": [
-///                 {
-///                     "$ref": "#/components/schemas/Url"
-///                 },
-///                 {
-///                     "type": "boolean"
-///                 }
-///             ],
-///             "description": "A reference to a mixed union takes its kinds' arms."
-///         },
-///         "herd": {
-///             "oneOf": [
-///                 {
-///                     "$ref": "#/components/schemas/Pets"
-///                 },
-///                 {
-///                     "$ref": "#/components/schemas/Animal"
-///                 },
-///                 {
-///                     "$ref": "#/components/schemas/Level"
-///                 }
-///             ],
-///             "description": "A typedef by its type, an alias by its target, an enum by its values."
-///         },
-///         "target": {
-///             "oneOf": [
-///                 {
-///                     "$ref": "#/components/schemas/Url"
-///                 },
-///                 {
-///                     "$ref": "#/components/schemas/Pet"
-///                 }
-///             ],
-///             "description": "A discriminated mixed union is not spread.",
-///             "discriminator": {
-///                 "propertyName": "kind",
-///                 "mapping": {
-///                     "url": "#/components/schemas/Url",
-///                     "pet": "#/components/schemas/Pet"
-///                 }
-///             }
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "url"
-///     ]
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'request.freezed.dart';
 part 'request.g.dart';
@@ -433,4 +131,397 @@ class Request with _$Request {
   static const String targetKey_ = 'target';
 
   Map<String, dynamic> toJson() => _$RequestToJson(this);
+}
+
+const _requestSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'Request',
+  'type': 'object',
+  'required': ['url'],
+  'properties': {
+    'url': {
+      'oneOf': [
+        {
+          'type': 'object',
+          'properties': {
+            'raw': {
+              'type': ['string', 'null'],
+            },
+            'host': {
+              'anyOf': [
+                {
+                  'oneOf': [
+                    {'type': 'string'},
+                    {
+                      'type': 'array',
+                      'items': {'type': 'string'},
+                    },
+                  ],
+                },
+                {'type': 'null'},
+              ],
+            },
+          },
+        },
+        {'type': 'string'},
+      ],
+    },
+    'owner': {
+      'anyOf': [
+        {
+          'oneOf': [
+            {
+              'type': 'object',
+              'required': ['name'],
+              'properties': {
+                'name': {'type': 'string'},
+              },
+            },
+            {'type': 'string'},
+          ],
+        },
+        {'type': 'null'},
+      ],
+    },
+    'description': {
+      'oneOf': [
+        {
+          'type': 'object',
+          'properties': {
+            'content': {
+              'type': ['string', 'null'],
+            },
+          },
+        },
+        {'type': 'string'},
+        {'type': 'null'},
+      ],
+    },
+    'formdata': {
+      'type': ['array', 'null'],
+      'items': {
+        'anyOf': [
+          {
+            'required': ['key'],
+            'properties': {
+              'key': {'type': 'string'},
+              'value': {
+                'type': ['string', 'null'],
+              },
+              'type': {
+                'type': ['string', 'null'],
+                'enum': ['text', null],
+              },
+            },
+          },
+          {
+            'required': ['key'],
+            'properties': {
+              'key': {'type': 'string'},
+              'src': {
+                'type': ['array', 'string', 'null'],
+              },
+              'type': {
+                'type': ['string', 'null'],
+                'enum': ['file', null],
+              },
+            },
+          },
+        ],
+      },
+    },
+    'segments': {
+      'type': ['array', 'null'],
+      'items': {
+        'oneOf': [
+          {'type': 'string'},
+          {
+            'type': 'object',
+            'properties': {
+              'value': {
+                'type': ['string', 'null'],
+              },
+            },
+          },
+        ],
+      },
+    },
+    'exec': {
+      'type': ['array', 'string', 'null'],
+      'items': {'type': 'string'},
+    },
+    'objectOrString': {
+      'type': ['object', 'string', 'null'],
+      'properties': {
+        'a': {
+          'type': ['string', 'null'],
+        },
+      },
+    },
+    'objectOrArray': {
+      'type': ['object', 'array', 'null'],
+      'items': {'type': 'string'},
+      'properties': {
+        'a': {
+          'type': ['string', 'null'],
+        },
+      },
+    },
+    'amount': {
+      'anyOf': [
+        {
+          'oneOf': [
+            {'type': 'integer'},
+            {'type': 'number'},
+            {'type': 'boolean'},
+            {
+              'type': 'array',
+              'items': {
+                'type': 'object',
+                'required': ['name'],
+                'properties': {
+                  'name': {'type': 'string'},
+                },
+              },
+            },
+          ],
+        },
+        {'type': 'null'},
+      ],
+    },
+    'when': {
+      'anyOf': [
+        {
+          'oneOf': [
+            {'type': 'string', 'format': 'date-time'},
+            {
+              'type': 'array',
+              'items': {'type': 'string', 'format': 'date-time'},
+            },
+          ],
+        },
+        {'type': 'null'},
+      ],
+    },
+    'level': {
+      'anyOf': [
+        {
+          'type': 'string',
+          'enum': ['low', 'high'],
+        },
+        {
+          'type': 'array',
+          'items': {'type': 'integer'},
+        },
+        {'type': 'null'},
+      ],
+    },
+    'companion': {
+      'anyOf': [
+        {
+          'oneOf': [
+            {
+              'type': 'object',
+              'required': ['kind', 'bark'],
+              'properties': {
+                'kind': {'type': 'string'},
+                'bark': {'type': 'boolean'},
+              },
+            },
+            {
+              'type': 'object',
+              'required': ['kind', 'lives'],
+              'properties': {
+                'kind': {'type': 'string'},
+                'lives': {'type': 'integer'},
+              },
+            },
+            {'type': 'string'},
+          ],
+        },
+        {'type': 'null'},
+      ],
+    },
+    'animal': {
+      'anyOf': [
+        {
+          'oneOf': [
+            {
+              'type': 'object',
+              'required': ['kind', 'bark'],
+              'properties': {
+                'kind': {'type': 'string', 'const': 'Dog'},
+                'bark': {'type': 'boolean'},
+              },
+            },
+            {
+              'type': 'object',
+              'required': ['kind', 'lives'],
+              'properties': {
+                'kind': {'type': 'string', 'const': 'Cat'},
+                'lives': {'type': 'integer'},
+              },
+            },
+            {'type': 'string'},
+          ],
+        },
+        {'type': 'null'},
+      ],
+    },
+    'urls': {
+      'type': ['object', 'null'],
+      'additionalProperties': {
+        'oneOf': [
+          {
+            'type': 'object',
+            'properties': {
+              'raw': {
+                'type': ['string', 'null'],
+              },
+              'host': {
+                'anyOf': [
+                  {
+                    'oneOf': [
+                      {'type': 'string'},
+                      {
+                        'type': 'array',
+                        'items': {'type': 'string'},
+                      },
+                    ],
+                  },
+                  {'type': 'null'},
+                ],
+              },
+            },
+          },
+          {'type': 'string'},
+        ],
+      },
+    },
+    'link': {
+      'anyOf': [
+        {
+          'oneOf': [
+            {
+              'oneOf': [
+                {
+                  'type': 'object',
+                  'properties': {
+                    'raw': {
+                      'type': ['string', 'null'],
+                    },
+                    'host': {
+                      'anyOf': [
+                        {
+                          'oneOf': [
+                            {'type': 'string'},
+                            {
+                              'type': 'array',
+                              'items': {'type': 'string'},
+                            },
+                          ],
+                        },
+                        {'type': 'null'},
+                      ],
+                    },
+                  },
+                },
+                {'type': 'string'},
+              ],
+            },
+            {'type': 'boolean'},
+          ],
+        },
+        {'type': 'null'},
+      ],
+    },
+    'herd': {
+      'anyOf': [
+        {
+          'oneOf': [
+            {
+              'type': 'array',
+              'items': {
+                'type': 'object',
+                'required': ['name'],
+                'properties': {
+                  'name': {'type': 'string'},
+                },
+              },
+            },
+            {
+              'type': 'object',
+              'required': ['name'],
+              'properties': {
+                'name': {'type': 'string'},
+              },
+            },
+            {
+              'enum': ['low', 'high'],
+            },
+          ],
+        },
+        {'type': 'null'},
+      ],
+    },
+    'target': {
+      'anyOf': [
+        {
+          'oneOf': [
+            {
+              'oneOf': [
+                {
+                  'type': 'object',
+                  'properties': {
+                    'raw': {
+                      'type': ['string', 'null'],
+                    },
+                    'host': {
+                      'anyOf': [
+                        {
+                          'oneOf': [
+                            {'type': 'string'},
+                            {
+                              'type': 'array',
+                              'items': {'type': 'string'},
+                            },
+                          ],
+                        },
+                        {'type': 'null'},
+                      ],
+                    },
+                  },
+                },
+                {'type': 'string'},
+              ],
+            },
+            {
+              'type': 'object',
+              'required': ['name'],
+              'properties': {
+                'name': {'type': 'string'},
+              },
+            },
+          ],
+        },
+        {'type': 'null'},
+      ],
+    },
+  },
+};
+
+final class RequestValidator extends JsonValidator {
+  RequestValidator._();
+
+  static final instance = RequestValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _requestSchema;
+}
+
+extension RequestValidation on Request {
+  List<ValidationError>? validate() {
+    final result = RequestValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

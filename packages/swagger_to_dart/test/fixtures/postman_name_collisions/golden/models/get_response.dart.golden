@@ -1,28 +1,3 @@
-/// GetResponse
-///
-/// ```json
-/// {
-///     "properties": {
-///         "total": {
-///             "type": "integer"
-///         },
-///         "items": {
-///             "type": "array",
-///             "items": {
-///                 "type": "object",
-///                 "properties": {
-///                     "id": {
-///                         "type": "integer"
-///                     }
-///                 }
-///             }
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'get_response.freezed.dart';
 part 'get_response.g.dart';
@@ -48,4 +23,42 @@ class GetResponse with _$GetResponse {
   static const String itemsKey_ = 'items';
 
   Map<String, dynamic> toJson() => _$GetResponseToJson(this);
+}
+
+const _getResponseSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'GetResponse',
+  'type': 'object',
+  'properties': {
+    'total': {
+      'type': ['integer', 'null'],
+    },
+    'items': {
+      'type': ['array', 'null'],
+      'items': {
+        'type': 'object',
+        'properties': {
+          'id': {
+            'type': ['integer', 'null'],
+          },
+        },
+      },
+    },
+  },
+};
+
+final class GetResponseValidator extends JsonValidator {
+  GetResponseValidator._();
+
+  static final instance = GetResponseValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _getResponseSchema;
+}
+
+extension GetResponseValidation on GetResponse {
+  List<ValidationError>? validate() {
+    final result = GetResponseValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

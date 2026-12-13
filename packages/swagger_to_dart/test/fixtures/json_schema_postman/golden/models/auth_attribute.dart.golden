@@ -1,25 +1,3 @@
-/// auth-attribute
-///
-/// ```json
-/// {
-///     "properties": {
-///         "key": {
-///             "type": "string"
-///         },
-///         "value": {},
-///         "type": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "key"
-///     ],
-///     "description": "Represents an attribute for any authorization method provided by Postman. For example `username` and `password` are set as auth attributes for Basic Authentication method."
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'auth_attribute.freezed.dart';
 part 'auth_attribute.g.dart';
@@ -51,4 +29,34 @@ class AuthAttribute with _$AuthAttribute {
   static const String typeKey_ = 'type';
 
   Map<String, dynamic> toJson() => _$AuthAttributeToJson(this);
+}
+
+const _authAttributeSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'AuthAttribute',
+  'type': 'object',
+  'properties': {
+    'key': {'type': 'string'},
+    'value': <String, dynamic>{},
+    'type': {
+      'type': ['string', 'null'],
+    },
+  },
+  'required': ['key'],
+};
+
+final class AuthAttributeValidator extends JsonValidator {
+  AuthAttributeValidator._();
+
+  static final instance = AuthAttributeValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _authAttributeSchema;
+}
+
+extension AuthAttributeValidation on AuthAttribute {
+  List<ValidationError>? validate() {
+    final result = AuthAttributeValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

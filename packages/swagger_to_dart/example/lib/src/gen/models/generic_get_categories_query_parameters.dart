@@ -1,25 +1,3 @@
-/// GenericGetCategoriesQueryParameters
-///
-/// ```json
-/// {
-///     "properties": {
-///         "page": {
-///             "type": "integer",
-///             "default": 1,
-///             "title": "Page"
-///         },
-///         "per_page": {
-///             "type": "integer",
-///             "default": 10,
-///             "title": "Per Page"
-///         }
-///     },
-///     "type": "object",
-///     "required": []
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'generic_get_categories_query_parameters.freezed.dart';
 part 'generic_get_categories_query_parameters.g.dart';
@@ -48,4 +26,42 @@ class GenericGetCategoriesQueryParameters
 
   Map<String, dynamic> toJson() =>
       _$GenericGetCategoriesQueryParametersToJson(this);
+}
+
+const _genericGetCategoriesQueryParametersSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'GenericGetCategoriesQueryParameters',
+  'type': 'object',
+  'properties': {
+    'page': {
+      'type': ['integer', 'null'],
+      'minimum': 1,
+      'default': 1,
+    },
+    'per_page': {
+      'type': ['integer', 'null'],
+      'maximum': 100,
+      'minimum': 1,
+      'default': 10,
+    },
+  },
+};
+
+final class GenericGetCategoriesQueryParametersValidator extends JsonValidator {
+  GenericGetCategoriesQueryParametersValidator._();
+
+  static final instance = GenericGetCategoriesQueryParametersValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema =>
+      _genericGetCategoriesQueryParametersSchema;
+}
+
+extension GenericGetCategoriesQueryParametersValidation
+    on GenericGetCategoriesQueryParameters {
+  List<ValidationError>? validate() {
+    final result = GenericGetCategoriesQueryParametersValidator.instance
+        .validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

@@ -1,46 +1,3 @@
-/// PostmanFormParameterFileValue
-///
-/// ```json
-/// {
-///     "properties": {
-///         "key": {
-///             "type": "string"
-///         },
-///         "src": {
-///             "oneOf": [
-///                 {
-///                     "type": "array"
-///                 },
-///                 {
-///                     "type": "string"
-///                 }
-///             ],
-///             "nullable": true
-///         },
-///         "disabled": {
-///             "type": "boolean",
-///             "description": "When set to true, prevents this form data entity from being sent.",
-///             "default": false
-///         },
-///         "type": {
-///             "type": "string",
-///             "const": "file"
-///         },
-///         "contentType": {
-///             "type": "string",
-///             "description": "Override Content-Type header of this form data entity."
-///         },
-///         "description": {
-///             "$ref": "#/components/schemas/description"
-///         }
-///     },
-///     "required": [
-///         "key"
-///     ]
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'postman_form_parameter_file_value.freezed.dart';
 part 'postman_form_parameter_file_value.g.dart';
@@ -97,4 +54,64 @@ class PostmanFormParameterFileValue with _$PostmanFormParameterFileValue {
   static const String descriptionKey_ = 'description';
 
   Map<String, dynamic> toJson() => _$PostmanFormParameterFileValueToJson(this);
+}
+
+const _postmanFormParameterFileValueSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PostmanFormParameterFileValue',
+  'properties': {
+    'key': {'type': 'string'},
+    'src': {
+      'type': ['array', 'string', 'null'],
+    },
+    'disabled': {
+      'type': ['boolean', 'null'],
+      'default': false,
+    },
+    'type': {
+      'type': ['string', 'null'],
+      'enum': ['file', null],
+    },
+    'contentType': {
+      'type': ['string', 'null'],
+    },
+    'description': {
+      'oneOf': [
+        {
+          'type': 'object',
+          'properties': {
+            'content': {
+              'type': ['string', 'null'],
+            },
+            'type': {
+              'type': ['string', 'null'],
+            },
+            'version': <String, dynamic>{},
+          },
+        },
+        {'type': 'string'},
+        {'type': 'null'},
+      ],
+    },
+  },
+  'required': ['key'],
+};
+
+final class PostmanFormParameterFileValueValidator extends JsonValidator {
+  PostmanFormParameterFileValueValidator._();
+
+  static final instance = PostmanFormParameterFileValueValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _postmanFormParameterFileValueSchema;
+}
+
+extension PostmanFormParameterFileValueValidation
+    on PostmanFormParameterFileValue {
+  List<ValidationError>? validate() {
+    final result = PostmanFormParameterFileValueValidator.instance.validate(
+      toJson(),
+    );
+    return result.isEmpty ? null : result;
+  }
 }

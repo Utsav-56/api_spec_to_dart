@@ -1,31 +1,3 @@
-/// UrlObjectValue
-///
-/// ```json
-/// {
-///     "properties": {
-///         "raw": {
-///             "type": "string"
-///         },
-///         "host": {
-///             "oneOf": [
-///                 {
-///                     "type": "string"
-///                 },
-///                 {
-///                     "type": "array",
-///                     "items": {
-///                         "type": "string"
-///                     }
-///                 }
-///             ],
-///             "description": "An inline union: string | array."
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'url_object_value.freezed.dart';
 part 'url_object_value.g.dart';
@@ -51,4 +23,45 @@ class UrlObjectValue with _$UrlObjectValue {
   static const String hostKey_ = 'host';
 
   Map<String, dynamic> toJson() => _$UrlObjectValueToJson(this);
+}
+
+const _urlObjectValueSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'UrlObjectValue',
+  'type': 'object',
+  'properties': {
+    'raw': {
+      'type': ['string', 'null'],
+    },
+    'host': {
+      'anyOf': [
+        {
+          'oneOf': [
+            {'type': 'string'},
+            {
+              'type': 'array',
+              'items': {'type': 'string'},
+            },
+          ],
+        },
+        {'type': 'null'},
+      ],
+    },
+  },
+};
+
+final class UrlObjectValueValidator extends JsonValidator {
+  UrlObjectValueValidator._();
+
+  static final instance = UrlObjectValueValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _urlObjectValueSchema;
+}
+
+extension UrlObjectValueValidation on UrlObjectValue {
+  List<ValidationError>? validate() {
+    final result = UrlObjectValueValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

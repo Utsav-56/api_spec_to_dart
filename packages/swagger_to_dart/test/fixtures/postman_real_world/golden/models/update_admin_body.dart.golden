@@ -1,26 +1,3 @@
-/// UpdateAdminBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "email": {
-///             "type": "string"
-///         },
-///         "enabled": {
-///             "type": "boolean"
-///         },
-///         "roles": {
-///             "type": "array",
-///             "items": {
-///                 "type": "integer"
-///             }
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'update_admin_body.freezed.dart';
 part 'update_admin_body.g.dart';
@@ -52,4 +29,38 @@ class UpdateAdminBody with _$UpdateAdminBody {
   static const String rolesKey_ = 'roles';
 
   Map<String, dynamic> toJson() => _$UpdateAdminBodyToJson(this);
+}
+
+const _updateAdminBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'UpdateAdminBody',
+  'type': 'object',
+  'properties': {
+    'email': {
+      'type': ['string', 'null'],
+    },
+    'enabled': {
+      'type': ['boolean', 'null'],
+    },
+    'roles': {
+      'type': ['array', 'null'],
+      'items': {'type': 'integer'},
+    },
+  },
+};
+
+final class UpdateAdminBodyValidator extends JsonValidator {
+  UpdateAdminBodyValidator._();
+
+  static final instance = UpdateAdminBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _updateAdminBodySchema;
+}
+
+extension UpdateAdminBodyValidation on UpdateAdminBody {
+  List<ValidationError>? validate() {
+    final result = UpdateAdminBodyValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

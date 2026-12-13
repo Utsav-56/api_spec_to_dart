@@ -1,22 +1,3 @@
-/// BasicDatetimeTimeQueryParameters
-///
-/// ```json
-/// {
-///     "properties": {
-///         "t": {
-///             "type": "string",
-///             "format": "time",
-///             "title": "T"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "t"
-///     ]
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'basic_datetime_time_query_parameters.freezed.dart';
 part 'basic_datetime_time_query_parameters.g.dart';
@@ -38,4 +19,33 @@ class BasicDatetimeTimeQueryParameters with _$BasicDatetimeTimeQueryParameters {
 
   Map<String, dynamic> toJson() =>
       _$BasicDatetimeTimeQueryParametersToJson(this);
+}
+
+const _basicDatetimeTimeQueryParametersSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'BasicDatetimeTimeQueryParameters',
+  'type': 'object',
+  'required': ['t'],
+  'properties': {
+    't': {'type': 'string', 'format': 'time'},
+  },
+};
+
+final class BasicDatetimeTimeQueryParametersValidator extends JsonValidator {
+  BasicDatetimeTimeQueryParametersValidator._();
+
+  static final instance = BasicDatetimeTimeQueryParametersValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _basicDatetimeTimeQueryParametersSchema;
+}
+
+extension BasicDatetimeTimeQueryParametersValidation
+    on BasicDatetimeTimeQueryParameters {
+  List<ValidationError>? validate() {
+    final result = BasicDatetimeTimeQueryParametersValidator.instance.validate(
+      toJson(),
+    );
+    return result.isEmpty ? null : result;
+  }
 }

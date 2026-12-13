@@ -1,74 +1,3 @@
-/// عمر
-///
-/// ```json
-/// {
-///     "properties": {
-///         "name": {
-///             "type": "string"
-///         },
-///         "color": {
-///             "enum": [
-///                 "أحمر",
-///                 "أزرق",
-///                 "red"
-///             ],
-///             "type": "string"
-///         },
-///         "العنوان": {
-///             "type": "object",
-///             "properties": {
-///                 "city": {
-///                     "type": "string"
-///                 }
-///             }
-///         },
-///         "😀": {
-///             "enum": [
-///                 "happy",
-///                 "sad"
-///             ],
-///             "type": "string"
-///         },
-///         "_": {
-///             "type": "object",
-///             "properties": {
-///                 "note": {
-///                     "type": "string"
-///                 }
-///             }
-///         },
-///         "$": {
-///             "oneOf": [
-///                 {
-///                     "type": "object",
-///                     "properties": {
-///                         "card": {
-///                             "type": "string"
-///                         }
-///                     },
-///                     "required": [
-///                         "card"
-///                     ]
-///                 },
-///                 {
-///                     "type": "object",
-///                     "properties": {
-///                         "iban": {
-///                             "type": "string"
-///                         }
-///                     },
-///                     "required": [
-///                         "iban"
-///                     ]
-///                 }
-///             ]
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'schema.freezed.dart';
 part 'schema.g.dart';
@@ -124,4 +53,78 @@ class Schema with _$Schema {
   static const String empty4Key_ = '\$';
 
   Map<String, dynamic> toJson() => _$SchemaToJson(this);
+}
+
+const _schemaSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'Schema',
+  'type': 'object',
+  'properties': {
+    'name': {
+      'type': ['string', 'null'],
+    },
+    'color': {
+      'type': ['string', 'null'],
+      'enum': ['أحمر', 'أزرق', 'red', null],
+    },
+    'العنوان': {
+      'type': ['object', 'null'],
+      'properties': {
+        'city': {
+          'type': ['string', 'null'],
+        },
+      },
+    },
+    '😀': {
+      'type': ['string', 'null'],
+      'enum': ['happy', 'sad', null],
+    },
+    '_': {
+      'type': ['object', 'null'],
+      'properties': {
+        'note': {
+          'type': ['string', 'null'],
+        },
+      },
+    },
+    '\$': {
+      'anyOf': [
+        {
+          'oneOf': [
+            {
+              'type': 'object',
+              'properties': {
+                'card': {'type': 'string'},
+              },
+              'required': ['card'],
+            },
+            {
+              'type': 'object',
+              'properties': {
+                'iban': {'type': 'string'},
+              },
+              'required': ['iban'],
+            },
+          ],
+        },
+        {'type': 'null'},
+      ],
+    },
+  },
+};
+
+final class SchemaValidator extends JsonValidator {
+  SchemaValidator._();
+
+  static final instance = SchemaValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _schemaSchema;
+}
+
+extension SchemaValidation on Schema {
+  List<ValidationError>? validate() {
+    final result = SchemaValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

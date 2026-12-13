@@ -1,20 +1,3 @@
-/// GetUserSubscriptionBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "subscription_id": {
-///             "type": "string"
-///         },
-///         "lang": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'get_user_subscription_body.freezed.dart';
 part 'get_user_subscription_body.g.dart';
@@ -40,4 +23,34 @@ class GetUserSubscriptionBody with _$GetUserSubscriptionBody {
   static const String langKey_ = 'lang';
 
   Map<String, dynamic> toJson() => _$GetUserSubscriptionBodyToJson(this);
+}
+
+const _getUserSubscriptionBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'GetUserSubscriptionBody',
+  'type': 'object',
+  'properties': {
+    'subscription_id': {
+      'type': ['string', 'null'],
+    },
+    'lang': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class GetUserSubscriptionBodyValidator extends JsonValidator {
+  GetUserSubscriptionBodyValidator._();
+
+  static final instance = GetUserSubscriptionBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _getUserSubscriptionBodySchema;
+}
+
+extension GetUserSubscriptionBodyValidation on GetUserSubscriptionBody {
+  List<ValidationError>? validate() {
+    final result = GetUserSubscriptionBodyValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

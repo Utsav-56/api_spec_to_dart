@@ -1,0 +1,82 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Model validation",
+    "version": "1.0.0"
+  },
+  "paths": {},
+  "components": {
+    "schemas": {
+      "PaginationMeta": {
+        "title": "PaginationMeta",
+        "description": "Pagination metadata",
+        "type": "object",
+        "required": [
+          "id",
+          "page",
+          "limit",
+          "totalPages",
+          "totalItems",
+          "hasPreviousPage",
+          "hasNextPage"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier"
+          },
+          "page": {
+            "default": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "limit": {
+            "default": 20,
+            "minimum": 1,
+            "maximum": 100,
+            "type": "number"
+          },
+          "totalPages": {
+            "default": 1,
+            "type": "number"
+          },
+          "totalItems": {
+            "type": "number"
+          },
+          "hasPreviousPage": {
+            "examples": [true, false],
+            "type": "boolean"
+          },
+          "hasNextPage": {
+            "examples": [true, false],
+            "type": "boolean"
+          },
+          "tag": {
+            "type": "string",
+            "minLength": 2,
+            "pattern": "^[a-z]+$"
+          }
+        }
+      },
+      "DocumentUpload": {
+        "type": "object",
+        "required": ["file", "title"],
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary"
+          },
+          "thumbnail": {
+            "type": "string",
+            "format": "binary"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 3
+          }
+        }
+      }
+    }
+  }
+}

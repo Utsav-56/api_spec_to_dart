@@ -1,59 +1,3 @@
-/// Weird
-///
-/// ```json
-/// {
-///     "properties": {
-///         "some-key": {
-///             "type": "string"
-///         },
-///         "some_key": {
-///             "type": "string"
-///         },
-///         "default": {
-///             "type": "string"
-///         },
-///         "class": {
-///             "type": "integer"
-///         },
-///         "new": {
-///             "type": "boolean"
-///         },
-///         "required": {
-///             "type": "string"
-///         },
-///         "get": {
-///             "type": "string"
-///         },
-///         "set": {
-///             "type": "string"
-///         },
-///         "external": {
-///             "type": "string"
-///         },
-///         "dynamic": {
-///             "type": "string"
-///         },
-///         "late": {
-///             "type": "string"
-///         },
-///         "2fa": {
-///             "type": "boolean"
-///         },
-///         "user's": {
-///             "type": "string"
-///         },
-///         "words": {
-///             "$ref": "#/components/schemas/Words"
-///         },
-///         "type": {
-///             "$ref": "#/components/schemas/Type"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'weird.freezed.dart';
 part 'weird.g.dart';
@@ -172,4 +116,91 @@ class Weird with _$Weird {
   static const String typeKey_ = 'type';
 
   Map<String, dynamic> toJson() => _$WeirdToJson(this);
+}
+
+const _weirdSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'Weird',
+  'type': 'object',
+  'properties': {
+    'some-key': {
+      'type': ['string', 'null'],
+    },
+    'some_key': {
+      'type': ['string', 'null'],
+    },
+    'default': {
+      'type': ['string', 'null'],
+    },
+    'class': {
+      'type': ['integer', 'null'],
+    },
+    'new': {
+      'type': ['boolean', 'null'],
+    },
+    'required': {
+      'type': ['string', 'null'],
+    },
+    'get': {
+      'type': ['string', 'null'],
+    },
+    'set': {
+      'type': ['string', 'null'],
+    },
+    'external': {
+      'type': ['string', 'null'],
+    },
+    'dynamic': {
+      'type': ['string', 'null'],
+    },
+    'late': {
+      'type': ['string', 'null'],
+    },
+    '2fa': {
+      'type': ['boolean', 'null'],
+    },
+    'user\'s': {
+      'type': ['string', 'null'],
+    },
+    'words': {
+      'type': ['string', 'null'],
+      'enum': [
+        'EXTERNAL',
+        'new',
+        'default',
+        '+',
+        '-',
+        'in-progress',
+        'a\'b',
+        '1st',
+        'get',
+        'required',
+        null,
+      ],
+    },
+    'type': {
+      'type': ['object', 'null'],
+      'properties': {
+        'name': {
+          'type': ['string', 'null'],
+        },
+      },
+    },
+  },
+};
+
+final class WeirdValidator extends JsonValidator {
+  WeirdValidator._();
+
+  static final instance = WeirdValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _weirdSchema;
+}
+
+extension WeirdValidation on Weird {
+  List<ValidationError>? validate() {
+    final result = WeirdValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

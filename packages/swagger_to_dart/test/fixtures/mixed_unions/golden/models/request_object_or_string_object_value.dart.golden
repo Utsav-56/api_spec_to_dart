@@ -1,17 +1,3 @@
-/// RequestObjectOrStringObjectValue
-///
-/// ```json
-/// {
-///     "properties": {
-///         "a": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'request_object_or_string_object_value.freezed.dart';
 part 'request_object_or_string_object_value.g.dart';
@@ -33,4 +19,34 @@ class RequestObjectOrStringObjectValue with _$RequestObjectOrStringObjectValue {
 
   Map<String, dynamic> toJson() =>
       _$RequestObjectOrStringObjectValueToJson(this);
+}
+
+const _requestObjectOrStringObjectValueSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'RequestObjectOrStringObjectValue',
+  'properties': {
+    'a': {
+      'type': ['string', 'null'],
+    },
+  },
+  'type': 'object',
+};
+
+final class RequestObjectOrStringObjectValueValidator extends JsonValidator {
+  RequestObjectOrStringObjectValueValidator._();
+
+  static final instance = RequestObjectOrStringObjectValueValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _requestObjectOrStringObjectValueSchema;
+}
+
+extension RequestObjectOrStringObjectValueValidation
+    on RequestObjectOrStringObjectValue {
+  List<ValidationError>? validate() {
+    final result = RequestObjectOrStringObjectValueValidator.instance.validate(
+      toJson(),
+    );
+    return result.isEmpty ? null : result;
+  }
 }

@@ -1,20 +1,3 @@
-/// SearchResponseHitsItem
-///
-/// ```json
-/// {
-///     "properties": {
-///         "id": {
-///             "type": "integer"
-///         },
-///         "score": {
-///             "type": "number"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'search_response_hits_item.freezed.dart';
 part 'search_response_hits_item.g.dart';
@@ -40,4 +23,34 @@ class SearchResponseHitsItem with _$SearchResponseHitsItem {
   static const String scoreKey_ = 'score';
 
   Map<String, dynamic> toJson() => _$SearchResponseHitsItemToJson(this);
+}
+
+const _searchResponseHitsItemSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'SearchResponseHitsItem',
+  'type': 'object',
+  'properties': {
+    'id': {
+      'type': ['integer', 'null'],
+    },
+    'score': {
+      'type': ['number', 'null'],
+    },
+  },
+};
+
+final class SearchResponseHitsItemValidator extends JsonValidator {
+  SearchResponseHitsItemValidator._();
+
+  static final instance = SearchResponseHitsItemValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _searchResponseHitsItemSchema;
+}
+
+extension SearchResponseHitsItemValidation on SearchResponseHitsItem {
+  List<ValidationError>? validate() {
+    final result = SearchResponseHitsItemValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

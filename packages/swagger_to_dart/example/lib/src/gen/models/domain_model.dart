@@ -1,22 +1,3 @@
-/// DomainModel
-///
-/// ```json
-/// {
-///     "properties": {
-///         "domain": {
-///             "type": "string",
-///             "title": "Domain"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "domain"
-///     ],
-///     "title": "DomainModel"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'domain_model.freezed.dart';
 part 'domain_model.g.dart';
@@ -36,4 +17,30 @@ class DomainModel with _$DomainModel {
   static const String domainKey_ = 'domain';
 
   Map<String, dynamic> toJson() => _$DomainModelToJson(this);
+}
+
+const _domainModelSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'DomainModel',
+  'properties': {
+    'domain': {'type': 'string'},
+  },
+  'type': 'object',
+  'required': ['domain'],
+};
+
+final class DomainModelValidator extends JsonValidator {
+  DomainModelValidator._();
+
+  static final instance = DomainModelValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _domainModelSchema;
+}
+
+extension DomainModelValidation on DomainModel {
+  List<ValidationError>? validate() {
+    final result = DomainModelValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

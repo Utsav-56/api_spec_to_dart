@@ -1,17 +1,3 @@
-/// Headers
-///
-/// ```json
-/// {
-///     "properties": {
-///         "accept": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'headers2.freezed.dart';
 part 'headers2.g.dart';
@@ -31,4 +17,31 @@ class Headers2 with _$Headers2 {
   static const String acceptKey_ = 'accept';
 
   Map<String, dynamic> toJson() => _$Headers2ToJson(this);
+}
+
+const _headers2Schema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'Headers2',
+  'type': 'object',
+  'properties': {
+    'accept': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class Headers2Validator extends JsonValidator {
+  Headers2Validator._();
+
+  static final instance = Headers2Validator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _headers2Schema;
+}
+
+extension Headers2Validation on Headers2 {
+  List<ValidationError>? validate() {
+    final result = Headers2Validator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

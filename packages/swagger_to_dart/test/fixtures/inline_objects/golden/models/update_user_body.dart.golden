@@ -1,20 +1,3 @@
-/// UpdateUserBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "name": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "name"
-///     ]
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'update_user_body.freezed.dart';
 part 'update_user_body.g.dart';
@@ -34,4 +17,30 @@ class UpdateUserBody with _$UpdateUserBody {
   static const String nameKey_ = 'name';
 
   Map<String, dynamic> toJson() => _$UpdateUserBodyToJson(this);
+}
+
+const _updateUserBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'UpdateUserBody',
+  'type': 'object',
+  'required': ['name'],
+  'properties': {
+    'name': {'type': 'string'},
+  },
+};
+
+final class UpdateUserBodyValidator extends JsonValidator {
+  UpdateUserBodyValidator._();
+
+  static final instance = UpdateUserBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _updateUserBodySchema;
+}
+
+extension UpdateUserBodyValidation on UpdateUserBody {
+  List<ValidationError>? validate() {
+    final result = UpdateUserBodyValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

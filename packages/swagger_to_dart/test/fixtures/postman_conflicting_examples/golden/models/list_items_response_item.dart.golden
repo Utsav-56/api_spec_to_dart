@@ -1,35 +1,3 @@
-/// ListItemsResponseItem
-///
-/// ```json
-/// {
-///     "properties": {
-///         "id": {
-///             "oneOf": [
-///                 {
-///                     "type": "integer"
-///                 },
-///                 {
-///                     "type": "string"
-///                 }
-///             ]
-///         },
-///         "score": {
-///             "type": "number"
-///         },
-///         "extra": {
-///             "type": "object",
-///             "properties": {
-///                 "x": {
-///                     "type": "integer"
-///                 }
-///             }
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'list_items_response_item.freezed.dart';
 part 'list_items_response_item.g.dart';
@@ -61,4 +29,50 @@ class ListItemsResponseItem with _$ListItemsResponseItem {
   static const String extraKey_ = 'extra';
 
   Map<String, dynamic> toJson() => _$ListItemsResponseItemToJson(this);
+}
+
+const _listItemsResponseItemSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'ListItemsResponseItem',
+  'type': 'object',
+  'properties': {
+    'id': {
+      'anyOf': [
+        {
+          'oneOf': [
+            {'type': 'integer'},
+            {'type': 'string'},
+          ],
+        },
+        {'type': 'null'},
+      ],
+    },
+    'score': {
+      'type': ['number', 'null'],
+    },
+    'extra': {
+      'type': ['object', 'null'],
+      'properties': {
+        'x': {
+          'type': ['integer', 'null'],
+        },
+      },
+    },
+  },
+};
+
+final class ListItemsResponseItemValidator extends JsonValidator {
+  ListItemsResponseItemValidator._();
+
+  static final instance = ListItemsResponseItemValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _listItemsResponseItemSchema;
+}
+
+extension ListItemsResponseItemValidation on ListItemsResponseItem {
+  List<ValidationError>? validate() {
+    final result = ListItemsResponseItemValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

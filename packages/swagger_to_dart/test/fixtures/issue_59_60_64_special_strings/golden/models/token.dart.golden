@@ -1,24 +1,3 @@
-/// Token
-///
-/// ```json
-/// {
-///     "properties": {
-///         "access_token": {
-///             "type": "string"
-///         },
-///         "note": {
-///             "type": "string",
-///             "default": "it's $free\nnewline"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "access_token"
-///     ]
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'token.freezed.dart';
 part 'token.g.dart';
@@ -43,4 +22,34 @@ class Token with _$Token {
   static const String noteKey_ = 'note';
 
   Map<String, dynamic> toJson() => _$TokenToJson(this);
+}
+
+const _tokenSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'Token',
+  'type': 'object',
+  'required': ['access_token'],
+  'properties': {
+    'access_token': {'type': 'string'},
+    'note': {
+      'type': ['string', 'null'],
+      'default': 'it\'s \$free\nnewline',
+    },
+  },
+};
+
+final class TokenValidator extends JsonValidator {
+  TokenValidator._();
+
+  static final instance = TokenValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _tokenSchema;
+}
+
+extension TokenValidation on Token {
+  List<ValidationError>? validate() {
+    final result = TokenValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

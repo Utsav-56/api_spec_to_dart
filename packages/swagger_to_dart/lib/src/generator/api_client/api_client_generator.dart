@@ -596,23 +596,34 @@ class ApiClientGenerator {
         context.withClassPrefix(
           Renaming.instance.renameClass('${methodName}QueryParameters'),
         ),
-        (name) => RegularModelGeneratorStrategy(context).build(
-          MapEntry(
-            name,
-            OpenApiSchemas(
-              type: 'object',
-              required_: [
-                for (final p in queryParameters)
-                  if (p.required_ == true) p.name,
-              ],
-              properties: {
-                for (final p in queryParameters) p.name: ?p.schema,
-              },
-            ),
-          ),
-          name: name,
-          inlineModels: false,
-        ),
+        (name) {
+          final required = [
+            for (final p in queryParameters)
+              if (p.required_ == true) p.name,
+          ];
+          final schema = OpenApiSchemas(
+            type: 'object',
+            required_: required,
+            properties: {
+              for (final p in queryParameters) p.name: ?p.schema,
+            },
+          );
+          schema.rawJson = <String, dynamic>{
+            'type': 'object',
+            if (required.isNotEmpty) 'required': required,
+            'properties': {
+              for (final p in queryParameters)
+                p.name:
+                    p.schema?.rawJson ??
+                    (p.schema != null
+                        ? const OpenApiSchemaJsonConverter().toJson(p.schema!)
+                        : <String, dynamic>{}),
+            },
+          };
+          return RegularModelGeneratorStrategy(
+            context,
+          ).build(MapEntry(name, schema), name: name, inlineModels: false);
+        },
       );
 
       result.add(

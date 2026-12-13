@@ -1,26 +1,3 @@
-/// DescriptionObjectValue
-///
-/// ```json
-/// {
-///     "properties": {
-///         "content": {
-///             "type": "string",
-///             "description": "The content of the description goes here, as a raw string."
-///         },
-///         "type": {
-///             "type": "string",
-///             "description": "Holds the mime type of the raw description content. E.g: 'text/markdown' or 'text/html'.\nThe type is used to correctly render the description when generating documentation, or in the Postman app."
-///         },
-///         "version": {
-///             "description": "Description can have versions associated with it, which should be put in this property."
-///         }
-///     },
-///     "type": "object",
-///     "title": "Description"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'description_object_value.freezed.dart';
 part 'description_object_value.g.dart';
@@ -52,4 +29,35 @@ class DescriptionObjectValue with _$DescriptionObjectValue {
   static const String versionKey_ = 'version';
 
   Map<String, dynamic> toJson() => _$DescriptionObjectValueToJson(this);
+}
+
+const _descriptionObjectValueSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'DescriptionObjectValue',
+  'type': 'object',
+  'properties': {
+    'content': {
+      'type': ['string', 'null'],
+    },
+    'type': {
+      'type': ['string', 'null'],
+    },
+    'version': <String, dynamic>{},
+  },
+};
+
+final class DescriptionObjectValueValidator extends JsonValidator {
+  DescriptionObjectValueValidator._();
+
+  static final instance = DescriptionObjectValueValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _descriptionObjectValueSchema;
+}
+
+extension DescriptionObjectValueValidation on DescriptionObjectValue {
+  List<ValidationError>? validate() {
+    final result = DescriptionObjectValueValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

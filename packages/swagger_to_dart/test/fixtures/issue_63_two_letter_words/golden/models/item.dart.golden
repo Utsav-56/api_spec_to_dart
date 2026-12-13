@@ -1,26 +1,3 @@
-/// Item
-///
-/// ```json
-/// {
-///     "properties": {
-///         "id": {
-///             "type": "integer"
-///         },
-///         "userID": {
-///             "type": "string"
-///         },
-///         "other_object_id": {
-///             "type": "integer"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "id"
-///     ]
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'item.freezed.dart';
 part 'item.g.dart';
@@ -51,4 +28,36 @@ class Item with _$Item {
   static const String otherObjectIdKey_ = 'other_object_id';
 
   Map<String, dynamic> toJson() => _$ItemToJson(this);
+}
+
+const _itemSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'Item',
+  'type': 'object',
+  'required': ['id'],
+  'properties': {
+    'id': {'type': 'integer'},
+    'userID': {
+      'type': ['string', 'null'],
+    },
+    'other_object_id': {
+      'type': ['integer', 'null'],
+    },
+  },
+};
+
+final class ItemValidator extends JsonValidator {
+  ItemValidator._();
+
+  static final instance = ItemValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _itemSchema;
+}
+
+extension ItemValidation on Item {
+  List<ValidationError>? validate() {
+    final result = ItemValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

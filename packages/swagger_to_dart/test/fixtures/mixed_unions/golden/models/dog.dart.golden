@@ -1,24 +1,3 @@
-/// Dog
-///
-/// ```json
-/// {
-///     "properties": {
-///         "kind": {
-///             "type": "string"
-///         },
-///         "bark": {
-///             "type": "boolean"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "kind",
-///         "bark"
-///     ]
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'dog.freezed.dart';
 part 'dog.g.dart';
@@ -43,4 +22,31 @@ class Dog with _$Dog {
   static const String barkKey_ = 'bark';
 
   Map<String, dynamic> toJson() => _$DogToJson(this);
+}
+
+const _dogSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'Dog',
+  'type': 'object',
+  'required': ['kind', 'bark'],
+  'properties': {
+    'kind': {'type': 'string'},
+    'bark': {'type': 'boolean'},
+  },
+};
+
+final class DogValidator extends JsonValidator {
+  DogValidator._();
+
+  static final instance = DogValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _dogSchema;
+}
+
+extension DogValidation on Dog {
+  List<ValidationError>? validate() {
+    final result = DogValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

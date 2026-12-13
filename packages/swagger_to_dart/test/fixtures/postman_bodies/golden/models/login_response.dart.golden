@@ -1,17 +1,3 @@
-/// LoginResponse
-///
-/// ```json
-/// {
-///     "properties": {
-///         "expiresIn": {
-///             "type": "integer"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'login_response.freezed.dart';
 part 'login_response.g.dart';
@@ -31,4 +17,31 @@ class LoginResponse with _$LoginResponse {
   static const String expiresInKey_ = 'expiresIn';
 
   Map<String, dynamic> toJson() => _$LoginResponseToJson(this);
+}
+
+const _loginResponseSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'LoginResponse',
+  'type': 'object',
+  'properties': {
+    'expiresIn': {
+      'type': ['integer', 'null'],
+    },
+  },
+};
+
+final class LoginResponseValidator extends JsonValidator {
+  LoginResponseValidator._();
+
+  static final instance = LoginResponseValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _loginResponseSchema;
+}
+
+extension LoginResponseValidation on LoginResponse {
+  List<ValidationError>? validate() {
+    final result = LoginResponseValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

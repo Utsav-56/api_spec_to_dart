@@ -1,32 +1,3 @@
-/// GetUserResponse
-///
-/// ```json
-/// {
-///     "properties": {
-///         "id": {
-///             "type": "integer"
-///         },
-///         "name": {
-///             "type": "string"
-///         },
-///         "createdAt": {
-///             "type": "string",
-///             "format": "date-time"
-///         },
-///         "address": {
-///             "type": "object",
-///             "properties": {
-///                 "city": {
-///                     "type": "string"
-///                 }
-///             }
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'get_user_response.freezed.dart';
 part 'get_user_response.g.dart';
@@ -64,4 +35,46 @@ class GetUserResponse with _$GetUserResponse {
   static const String addressKey_ = 'address';
 
   Map<String, dynamic> toJson() => _$GetUserResponseToJson(this);
+}
+
+const _getUserResponseSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'GetUserResponse',
+  'type': 'object',
+  'properties': {
+    'id': {
+      'type': ['integer', 'null'],
+    },
+    'name': {
+      'type': ['string', 'null'],
+    },
+    'createdAt': {
+      'type': ['string', 'null'],
+      'format': 'date-time',
+    },
+    'address': {
+      'type': ['object', 'null'],
+      'properties': {
+        'city': {
+          'type': ['string', 'null'],
+        },
+      },
+    },
+  },
+};
+
+final class GetUserResponseValidator extends JsonValidator {
+  GetUserResponseValidator._();
+
+  static final instance = GetUserResponseValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _getUserResponseSchema;
+}
+
+extension GetUserResponseValidation on GetUserResponse {
+  List<ValidationError>? validate() {
+    final result = GetUserResponseValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

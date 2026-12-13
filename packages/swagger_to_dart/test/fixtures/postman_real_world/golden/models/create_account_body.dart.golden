@@ -1,38 +1,3 @@
-/// CreateAccountBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "account_name": {
-///             "type": "string"
-///         },
-///         "phone": {
-///             "type": "string"
-///         },
-///         "email": {
-///             "type": "string"
-///         },
-///         "push_limits": {
-///             "type": "integer"
-///         },
-///         "sms_limits": {
-///             "type": "integer"
-///         },
-///         "expire_at": {
-///             "type": "string"
-///         },
-///         "cities": {
-///             "type": "array",
-///             "items": {
-///                 "type": "integer"
-///             }
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'create_account_body.freezed.dart';
 part 'create_account_body.g.dart';
@@ -96,4 +61,50 @@ class CreateAccountBody with _$CreateAccountBody {
   static const String citiesKey_ = 'cities';
 
   Map<String, dynamic> toJson() => _$CreateAccountBodyToJson(this);
+}
+
+const _createAccountBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'CreateAccountBody',
+  'type': 'object',
+  'properties': {
+    'account_name': {
+      'type': ['string', 'null'],
+    },
+    'phone': {
+      'type': ['string', 'null'],
+    },
+    'email': {
+      'type': ['string', 'null'],
+    },
+    'push_limits': {
+      'type': ['integer', 'null'],
+    },
+    'sms_limits': {
+      'type': ['integer', 'null'],
+    },
+    'expire_at': {
+      'type': ['string', 'null'],
+    },
+    'cities': {
+      'type': ['array', 'null'],
+      'items': {'type': 'integer'},
+    },
+  },
+};
+
+final class CreateAccountBodyValidator extends JsonValidator {
+  CreateAccountBodyValidator._();
+
+  static final instance = CreateAccountBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _createAccountBodySchema;
+}
+
+extension CreateAccountBodyValidation on CreateAccountBody {
+  List<ValidationError>? validate() {
+    final result = CreateAccountBodyValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

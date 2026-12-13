@@ -1,20 +1,3 @@
-/// GetUsersIdResponseEmpty4
-///
-/// ```json
-/// {
-///     "properties": {
-///         "المدينة": {
-///             "type": "string"
-///         },
-///         "city": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'get_users_id_response_empty4.freezed.dart';
 part 'get_users_id_response_empty4.g.dart';
@@ -40,4 +23,36 @@ class GetUsersIdResponseEmpty4 with _$GetUsersIdResponseEmpty4 {
   static const String cityKey_ = 'city';
 
   Map<String, dynamic> toJson() => _$GetUsersIdResponseEmpty4ToJson(this);
+}
+
+const _getUsersIdResponseEmpty4Schema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'GetUsersIdResponseEmpty4',
+  'type': 'object',
+  'properties': {
+    'المدينة': {
+      'type': ['string', 'null'],
+    },
+    'city': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class GetUsersIdResponseEmpty4Validator extends JsonValidator {
+  GetUsersIdResponseEmpty4Validator._();
+
+  static final instance = GetUsersIdResponseEmpty4Validator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _getUsersIdResponseEmpty4Schema;
+}
+
+extension GetUsersIdResponseEmpty4Validation on GetUsersIdResponseEmpty4 {
+  List<ValidationError>? validate() {
+    final result = GetUsersIdResponseEmpty4Validator.instance.validate(
+      toJson(),
+    );
+    return result.isEmpty ? null : result;
+  }
 }

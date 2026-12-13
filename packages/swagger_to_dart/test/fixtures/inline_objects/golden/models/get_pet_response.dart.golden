@@ -1,22 +1,3 @@
-/// GetPetResponse
-///
-/// ```json
-/// {
-///     "properties": {
-///         "pet": {
-///             "$ref": "#/components/schemas/Pet"
-///         },
-///         "seen": {
-///             "type": "string",
-///             "format": "date-time"
-///         }
-///     },
-///     "type": "object",
-///     "title": "Pet"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'get_pet_response.freezed.dart';
 part 'get_pet_response.g.dart';
@@ -42,4 +23,39 @@ class GetPetResponse with _$GetPetResponse {
   static const String seenKey_ = 'seen';
 
   Map<String, dynamic> toJson() => _$GetPetResponseToJson(this);
+}
+
+const _getPetResponseSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'GetPetResponse',
+  'type': 'object',
+  'properties': {
+    'pet': {
+      'type': ['object', 'null'],
+      'required': ['name'],
+      'properties': {
+        'name': {'type': 'string'},
+      },
+    },
+    'seen': {
+      'type': ['string', 'null'],
+      'format': 'date-time',
+    },
+  },
+};
+
+final class GetPetResponseValidator extends JsonValidator {
+  GetPetResponseValidator._();
+
+  static final instance = GetPetResponseValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _getPetResponseSchema;
+}
+
+extension GetPetResponseValidation on GetPetResponse {
+  List<ValidationError>? validate() {
+    final result = GetPetResponseValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

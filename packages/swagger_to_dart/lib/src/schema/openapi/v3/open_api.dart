@@ -10,6 +10,8 @@ part 'open_api.g.dart';
 typedef OpenApiPaths =
     Map<String, Map<OpenApiPathMethodEnum, OpenApiPathMethod>>;
 
+final _rawOpenApiJson = Expando<Map<String, dynamic>>('rawOpenApiJson');
+
 @freezed
 abstract class OpenApi with _$OpenApi {
   const OpenApi._();
@@ -31,8 +33,16 @@ abstract class OpenApi with _$OpenApi {
     Map<String, dynamic>? extraJson,
   }) = _OpenApi;
 
-  factory OpenApi.fromJson(Map<String, dynamic> json) =>
-      _$OpenApiFromJson(resolveOperations(json));
+  factory OpenApi.fromJson(Map<String, dynamic> json) {
+    final resolved = resolveOperations(json);
+    final api = _$OpenApiFromJson(resolved);
+    _rawOpenApiJson[api] = resolved;
+    return api;
+  }
+
+  /// Original resolved OpenAPI JSON map, preserving validation keywords
+  /// (`minimum`, `maximum`, `minItems`, etc.) that [OpenApiSchemas] omits.
+  Map<String, dynamic>? get rawJson => _rawOpenApiJson[this];
 }
 
 /// Rewrites `paths` into the shape [OpenApiPaths] parses, returning a new map

@@ -1,33 +1,3 @@
-/// Owner
-///
-/// ```json
-/// {
-///     "properties": {
-///         "nickname": {
-///             "type": "string",
-///             "nullable": true
-///         },
-///         "level": {
-///             "enum": [
-///                 "low",
-///                 "high",
-///                 null
-///             ],
-///             "type": "string",
-///             "nullable": true
-///         },
-///         "counts": {
-///             "type": "object",
-///             "additionalProperties": {
-///                 "type": "integer"
-///             }
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'owner.freezed.dart';
 part 'owner.g.dart';
@@ -58,4 +28,39 @@ class Owner with _$Owner {
   static const String countsKey_ = 'counts';
 
   Map<String, dynamic> toJson() => _$OwnerToJson(this);
+}
+
+const _ownerSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'Owner',
+  'type': ['object', 'null'],
+  'properties': {
+    'nickname': {
+      'type': ['string', 'null'],
+    },
+    'level': {
+      'type': ['string', 'null'],
+      'enum': ['low', 'high', null],
+    },
+    'counts': {
+      'type': ['object', 'null'],
+      'additionalProperties': {'type': 'integer'},
+    },
+  },
+};
+
+final class OwnerValidator extends JsonValidator {
+  OwnerValidator._();
+
+  static final instance = OwnerValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _ownerSchema;
+}
+
+extension OwnerValidation on Owner {
+  List<ValidationError>? validate() {
+    final result = OwnerValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

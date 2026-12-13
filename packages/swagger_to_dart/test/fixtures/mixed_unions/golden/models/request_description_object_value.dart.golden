@@ -1,17 +1,3 @@
-/// RequestDescriptionObjectValue
-///
-/// ```json
-/// {
-///     "properties": {
-///         "content": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'request_description_object_value.freezed.dart';
 part 'request_description_object_value.g.dart';
@@ -31,4 +17,34 @@ class RequestDescriptionObjectValue with _$RequestDescriptionObjectValue {
   static const String contentKey_ = 'content';
 
   Map<String, dynamic> toJson() => _$RequestDescriptionObjectValueToJson(this);
+}
+
+const _requestDescriptionObjectValueSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'RequestDescriptionObjectValue',
+  'type': 'object',
+  'properties': {
+    'content': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class RequestDescriptionObjectValueValidator extends JsonValidator {
+  RequestDescriptionObjectValueValidator._();
+
+  static final instance = RequestDescriptionObjectValueValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _requestDescriptionObjectValueSchema;
+}
+
+extension RequestDescriptionObjectValueValidation
+    on RequestDescriptionObjectValue {
+  List<ValidationError>? validate() {
+    final result = RequestDescriptionObjectValueValidator.instance.validate(
+      toJson(),
+    );
+    return result.isEmpty ? null : result;
+  }
 }

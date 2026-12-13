@@ -1,17 +1,3 @@
-/// مستخدم
-///
-/// ```json
-/// {
-///     "properties": {
-///         "id": {
-///             "type": "integer"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'schema2.freezed.dart';
 part 'schema2.g.dart';
@@ -31,4 +17,31 @@ class Schema2 with _$Schema2 {
   static const String idKey_ = 'id';
 
   Map<String, dynamic> toJson() => _$Schema2ToJson(this);
+}
+
+const _schema2Schema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'Schema2',
+  'type': 'object',
+  'properties': {
+    'id': {
+      'type': ['integer', 'null'],
+    },
+  },
+};
+
+final class Schema2Validator extends JsonValidator {
+  Schema2Validator._();
+
+  static final instance = Schema2Validator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _schema2Schema;
+}
+
+extension Schema2Validation on Schema2 {
+  List<ValidationError>? validate() {
+    final result = Schema2Validator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

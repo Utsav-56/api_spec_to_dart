@@ -1,25 +1,3 @@
-/// UploadPetPhotoBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "file": {
-///             "type": "string",
-///             "format": "binary",
-///             "description": "The photo"
-///         },
-///         "caption": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "file"
-///     ]
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'upload_pet_photo_body.freezed.dart';
 part 'upload_pet_photo_body.g.dart';
@@ -45,4 +23,36 @@ class UploadPetPhotoBody with _$UploadPetPhotoBody {
   static const String captionKey_ = 'caption';
 
   Map<String, dynamic> toJson() => _$UploadPetPhotoBodyToJson(this);
+}
+
+const _uploadPetPhotoBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'UploadPetPhotoBody',
+  'type': 'object',
+  'properties': {
+    'file': {'type': 'boolean'},
+    'caption': {
+      'type': ['string', 'null'],
+    },
+  },
+  'required': ['file'],
+};
+
+final class UploadPetPhotoBodyValidator extends JsonValidator {
+  UploadPetPhotoBodyValidator._();
+
+  static final instance = UploadPetPhotoBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _uploadPetPhotoBodySchema;
+
+  @override
+  Set<String> get fileFields => const {'file'};
+}
+
+extension UploadPetPhotoBodyValidation on UploadPetPhotoBody {
+  List<ValidationError>? validate() {
+    final result = UploadPetPhotoBodyValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

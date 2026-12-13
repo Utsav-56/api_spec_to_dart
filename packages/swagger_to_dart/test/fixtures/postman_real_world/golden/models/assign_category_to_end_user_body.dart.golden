@@ -1,20 +1,3 @@
-/// AssignCategoryToEndUserBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "categories": {
-///             "type": "array",
-///             "items": {
-///                 "type": "integer"
-///             }
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'assign_category_to_end_user_body.freezed.dart';
 part 'assign_category_to_end_user_body.g.dart';
@@ -34,4 +17,34 @@ class AssignCategoryToEndUserBody with _$AssignCategoryToEndUserBody {
   static const String categoriesKey_ = 'categories';
 
   Map<String, dynamic> toJson() => _$AssignCategoryToEndUserBodyToJson(this);
+}
+
+const _assignCategoryToEndUserBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'AssignCategoryToEndUserBody',
+  'type': 'object',
+  'properties': {
+    'categories': {
+      'type': ['array', 'null'],
+      'items': {'type': 'integer'},
+    },
+  },
+};
+
+final class AssignCategoryToEndUserBodyValidator extends JsonValidator {
+  AssignCategoryToEndUserBodyValidator._();
+
+  static final instance = AssignCategoryToEndUserBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _assignCategoryToEndUserBodySchema;
+}
+
+extension AssignCategoryToEndUserBodyValidation on AssignCategoryToEndUserBody {
+  List<ValidationError>? validate() {
+    final result = AssignCategoryToEndUserBodyValidator.instance.validate(
+      toJson(),
+    );
+    return result.isEmpty ? null : result;
+  }
 }

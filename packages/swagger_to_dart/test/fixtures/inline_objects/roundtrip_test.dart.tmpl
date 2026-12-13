@@ -85,9 +85,11 @@ void main() {
 
   test('an inline multipart body keeps its file for the form', () {
     final file = MultipartFile.fromString('avatar', filename: 'a.png');
-    final json = UploadAvatarBody(file: file, caption: 'me').toJson();
+    final body = UploadAvatarBody(file: file, caption: 'me');
+    final json = body.toJson();
 
     expect(json['file'], same(file));
     expect(json['caption'], 'me');
+    expect(body.validate(), isNull);
   });
 }

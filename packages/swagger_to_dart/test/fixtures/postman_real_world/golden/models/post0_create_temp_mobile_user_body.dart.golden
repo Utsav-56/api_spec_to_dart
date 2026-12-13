@@ -1,32 +1,3 @@
-/// Post0CreateTempMobileUserBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "phone": {
-///             "type": "string"
-///         },
-///         "user_type": {
-///             "type": "string"
-///         },
-///         "full_name": {
-///             "type": "string"
-///         },
-///         "email": {
-///             "type": "string"
-///         },
-///         "business_name": {
-///             "type": "string"
-///         },
-///         "lang": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'post0_create_temp_mobile_user_body.freezed.dart';
 part 'post0_create_temp_mobile_user_body.g.dart';
@@ -83,4 +54,49 @@ class Post0CreateTempMobileUserBody with _$Post0CreateTempMobileUserBody {
   static const String langKey_ = 'lang';
 
   Map<String, dynamic> toJson() => _$Post0CreateTempMobileUserBodyToJson(this);
+}
+
+const _post0CreateTempMobileUserBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'Post0CreateTempMobileUserBody',
+  'type': 'object',
+  'properties': {
+    'phone': {
+      'type': ['string', 'null'],
+    },
+    'user_type': {
+      'type': ['string', 'null'],
+    },
+    'full_name': {
+      'type': ['string', 'null'],
+    },
+    'email': {
+      'type': ['string', 'null'],
+    },
+    'business_name': {
+      'type': ['string', 'null'],
+    },
+    'lang': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class Post0CreateTempMobileUserBodyValidator extends JsonValidator {
+  Post0CreateTempMobileUserBodyValidator._();
+
+  static final instance = Post0CreateTempMobileUserBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _post0CreateTempMobileUserBodySchema;
+}
+
+extension Post0CreateTempMobileUserBodyValidation
+    on Post0CreateTempMobileUserBody {
+  List<ValidationError>? validate() {
+    final result = Post0CreateTempMobileUserBodyValidator.instance.validate(
+      toJson(),
+    );
+    return result.isEmpty ? null : result;
+  }
 }

@@ -18,6 +18,8 @@ abstract class OpenApiComponents with _$OpenApiComponents {
       _$OpenApiComponentsFromJson(json);
 }
 
+final _rawSchemasJson = Expando<Map<String, dynamic>>('rawSchemasJson');
+
 @freezed
 abstract class OpenApiSchemas with _$OpenApiSchemas {
   const OpenApiSchemas._();
@@ -57,8 +59,16 @@ abstract class OpenApiSchemas with _$OpenApiSchemas {
     @JsonKey(name: 'allOf') List<Map<String, dynamic>>? allOf,
   }) = _OpenApiSchemas;
 
-  factory OpenApiSchemas.fromJson(Map<String, dynamic> json) =>
-      _$OpenApiSchemasFromJson(
-        normalizeSchemaJson(json, unwrapSingleAllOf: false),
-      );
+  factory OpenApiSchemas.fromJson(Map<String, dynamic> json) {
+    final schemas = _$OpenApiSchemasFromJson(
+      normalizeSchemaJson(json, unwrapSingleAllOf: false),
+    );
+    _rawSchemasJson[schemas] = json;
+    return schemas;
+  }
+
+  /// Original raw OpenAPI schema map, preserving all Draft 7 keywords.
+  Map<String, dynamic>? get rawJson => _rawSchemasJson[this];
+
+  set rawJson(Map<String, dynamic>? value) => _rawSchemasJson[this] = value;
 }

@@ -1,61 +1,3 @@
-/// GetItemResponse
-///
-/// ```json
-/// {
-///     "properties": {
-///         "id": {
-///             "oneOf": [
-///                 {
-///                     "type": "integer"
-///                 },
-///                 {
-///                     "type": "string"
-///                 }
-///             ]
-///         },
-///         "name": {
-///             "type": "string",
-///             "nullable": true
-///         },
-///         "price": {
-///             "type": "number"
-///         },
-///         "tags": {
-///             "type": "array",
-///             "items": {
-///                 "type": "string"
-///             }
-///         },
-///         "owner": {
-///             "type": "object",
-///             "properties": {
-///                 "id": {
-///                     "type": "integer"
-///                 },
-///                 "email": {
-///                     "type": "string",
-///                     "nullable": true
-///                 },
-///                 "roles": {
-///                     "type": "array",
-///                     "items": {
-///                         "type": "string"
-///                     }
-///                 }
-///             },
-///             "nullable": true
-///         },
-///         "updatedAt": {
-///             "type": "string",
-///             "format": "date-time",
-///             "nullable": true
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'get_item_response.freezed.dart';
 part 'get_item_response.g.dart';
@@ -112,4 +54,68 @@ class GetItemResponse with _$GetItemResponse {
   static const String updatedAtKey_ = 'updatedAt';
 
   Map<String, dynamic> toJson() => _$GetItemResponseToJson(this);
+}
+
+const _getItemResponseSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'GetItemResponse',
+  'type': 'object',
+  'properties': {
+    'id': {
+      'anyOf': [
+        {
+          'oneOf': [
+            {'type': 'integer'},
+            {'type': 'string'},
+          ],
+        },
+        {'type': 'null'},
+      ],
+    },
+    'name': {
+      'type': ['string', 'null'],
+    },
+    'price': {
+      'type': ['number', 'null'],
+    },
+    'tags': {
+      'type': ['array', 'null'],
+      'items': {'type': 'string'},
+    },
+    'owner': {
+      'type': ['object', 'null'],
+      'properties': {
+        'id': {
+          'type': ['integer', 'null'],
+        },
+        'email': {
+          'type': ['string', 'null'],
+        },
+        'roles': {
+          'type': ['array', 'null'],
+          'items': {'type': 'string'},
+        },
+      },
+    },
+    'updatedAt': {
+      'type': ['string', 'null'],
+      'format': 'date-time',
+    },
+  },
+};
+
+final class GetItemResponseValidator extends JsonValidator {
+  GetItemResponseValidator._();
+
+  static final instance = GetItemResponseValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _getItemResponseSchema;
+}
+
+extension GetItemResponseValidation on GetItemResponse {
+  List<ValidationError>? validate() {
+    final result = GetItemResponseValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

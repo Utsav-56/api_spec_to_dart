@@ -1,21 +1,3 @@
-/// UpdateCategoryImageBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "image": {
-///             "type": "string",
-///             "format": "binary"
-///         },
-///         "category_id": {
-///             "type": "integer"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'update_category_image_body.freezed.dart';
 part 'update_category_image_body.g.dart';
@@ -41,4 +23,37 @@ class UpdateCategoryImageBody with _$UpdateCategoryImageBody {
   static const String categoryIdKey_ = 'category_id';
 
   Map<String, dynamic> toJson() => _$UpdateCategoryImageBodyToJson(this);
+}
+
+const _updateCategoryImageBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'UpdateCategoryImageBody',
+  'type': 'object',
+  'properties': {
+    'image': {
+      'type': ['boolean', 'null'],
+    },
+    'category_id': {
+      'type': ['integer', 'null'],
+    },
+  },
+};
+
+final class UpdateCategoryImageBodyValidator extends JsonValidator {
+  UpdateCategoryImageBodyValidator._();
+
+  static final instance = UpdateCategoryImageBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _updateCategoryImageBodySchema;
+
+  @override
+  Set<String> get fileFields => const {'image'};
+}
+
+extension UpdateCategoryImageBodyValidation on UpdateCategoryImageBody {
+  List<ValidationError>? validate() {
+    final result = UpdateCategoryImageBodyValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

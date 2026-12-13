@@ -1,25 +1,3 @@
-/// AdvancedCollectionListQueryParameters
-///
-/// ```json
-/// {
-///     "properties": {
-///         "items": {
-///             "type": "array",
-///             "items": {
-///                 "type": "string"
-///             },
-///             "default": [
-///                 "default"
-///             ],
-///             "title": "Items"
-///         }
-///     },
-///     "type": "object",
-///     "required": []
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'advanced_collection_list_query_parameters.freezed.dart';
 part 'advanced_collection_list_query_parameters.g.dart';
@@ -42,4 +20,37 @@ class AdvancedCollectionListQueryParameters
 
   Map<String, dynamic> toJson() =>
       _$AdvancedCollectionListQueryParametersToJson(this);
+}
+
+const _advancedCollectionListQueryParametersSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'AdvancedCollectionListQueryParameters',
+  'type': 'object',
+  'properties': {
+    'items': {
+      'type': ['array', 'null'],
+      'items': {'type': 'string'},
+      'default': ['default'],
+    },
+  },
+};
+
+final class AdvancedCollectionListQueryParametersValidator
+    extends JsonValidator {
+  AdvancedCollectionListQueryParametersValidator._();
+
+  static final instance = AdvancedCollectionListQueryParametersValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema =>
+      _advancedCollectionListQueryParametersSchema;
+}
+
+extension AdvancedCollectionListQueryParametersValidation
+    on AdvancedCollectionListQueryParameters {
+  List<ValidationError>? validate() {
+    final result = AdvancedCollectionListQueryParametersValidator.instance
+        .validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

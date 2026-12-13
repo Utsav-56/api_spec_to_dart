@@ -1,17 +1,3 @@
-/// GetUserResponseMeta
-///
-/// ```json
-/// {
-///     "properties": {
-///         "v": {
-///             "type": "integer"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'get_user_response_meta.freezed.dart';
 part 'get_user_response_meta.g.dart';
@@ -31,4 +17,32 @@ class GetUserResponseMeta with _$GetUserResponseMeta {
   static const String vKey_ = 'v';
 
   Map<String, dynamic> toJson() => _$GetUserResponseMetaToJson(this);
+}
+
+const _getUserResponseMetaSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'GetUserResponseMeta',
+  'type': 'object',
+  'properties': {
+    'v': {
+      'type': ['integer', 'null'],
+    },
+  },
+  'default': {'v': 1},
+};
+
+final class GetUserResponseMetaValidator extends JsonValidator {
+  GetUserResponseMetaValidator._();
+
+  static final instance = GetUserResponseMetaValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _getUserResponseMetaSchema;
+}
+
+extension GetUserResponseMetaValidation on GetUserResponseMeta {
+  List<ValidationError>? validate() {
+    final result = GetUserResponseMetaValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

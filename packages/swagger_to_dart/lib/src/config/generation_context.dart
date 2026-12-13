@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:code_builder/code_builder.dart';
+import 'package:openapi_to_json_schema/openapi_to_json_schema.dart';
 import 'package:path/path.dart' as path;
 import 'package:pubspec_parse/pubspec_parse.dart';
 import 'package:swagger_to_dart/swagger_to_dart.dart';
@@ -27,6 +28,12 @@ class GenerationContext {
   }
 
   ContextExtension get extension => ContextExtension(this);
+
+  OpenApiSchemaDenormalizer? _schemaDenormalizer;
+
+  /// Lazily initialized denormalizer for [openApi], reused across every model.
+  OpenApiSchemaDenormalizer get schemaDenormalizer => _schemaDenormalizer ??=
+      OpenApiSchemaDenormalizer(openApi.rawJson ?? openApi.toJson());
 
   final Map<String, Library> _models = <String, Library>{};
   List<Library> get models => _models.values.toList();
@@ -137,6 +144,7 @@ class GenerationContext {
     _apiClients.clear();
     reservedModelNames.clear();
     componentClassNames.clear();
+    _schemaDenormalizer = null;
     extension.modelGenerator.generate();
     extension.apiClientGenerator.generate();
   }

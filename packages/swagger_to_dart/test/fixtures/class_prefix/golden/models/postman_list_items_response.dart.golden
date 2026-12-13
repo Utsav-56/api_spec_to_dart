@@ -1,17 +1,3 @@
-/// PostmanListItemsResponse
-///
-/// ```json
-/// {
-///     "properties": {
-///         "items": {
-///             "$ref": "#/components/schemas/Items"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'postman_list_items_response.freezed.dart';
 part 'postman_list_items_response.g.dart';
@@ -31,4 +17,206 @@ class PostmanListItemsResponse with _$PostmanListItemsResponse {
   static const String itemsKey_ = 'items';
 
   Map<String, dynamic> toJson() => _$PostmanListItemsResponseToJson(this);
+}
+
+const _postmanListItemsResponseSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PostmanListItemsResponse',
+  'type': 'object',
+  'properties': {
+    'items': {
+      'type': ['array', 'null'],
+      'items': {
+        'type': 'object',
+        'required': ['name'],
+        'properties': {
+          'name': {'type': 'string'},
+          'kind': {
+            'type': ['string', 'null'],
+            'enum': ['request', 'folder', null],
+          },
+          'info': {
+            'type': ['object', 'null'],
+            'properties': {
+              'version': {
+                'type': ['string', 'null'],
+              },
+            },
+          },
+          'url': {
+            'anyOf': [
+              {
+                'oneOf': [
+                  {'type': 'string'},
+                  {
+                    'type': 'array',
+                    'items': {'type': 'string'},
+                  },
+                ],
+              },
+              {'type': 'null'},
+            ],
+          },
+          'auth': {
+            'anyOf': [
+              {
+                'oneOf': [
+                  {
+                    'type': 'object',
+                    'required': ['type'],
+                    'properties': {
+                      'type': {'type': 'string', 'const': 'basic'},
+                      'username': {
+                        'type': ['string', 'null'],
+                      },
+                    },
+                  },
+                  {
+                    'type': 'object',
+                    'required': ['type'],
+                    'properties': {
+                      'type': {'type': 'string', 'const': 'bearer'},
+                      'token': {
+                        'type': ['string', 'null'],
+                      },
+                    },
+                  },
+                ],
+              },
+              {'type': 'null'},
+            ],
+          },
+          'run': {
+            'type': ['object', 'null'],
+            'properties': {
+              'script': {
+                'type': ['string', 'null'],
+              },
+            },
+          },
+          'children': {
+            'anyOf': [
+              {'\$ref': '#/definitions/Items'},
+              {'type': 'null'},
+            ],
+          },
+          'thing': {
+            'type': ['object', 'null'],
+            'properties': {
+              'v': {
+                'type': ['string', 'null'],
+              },
+            },
+          },
+        },
+      },
+    },
+  },
+  'definitions': {
+    'Items': {
+      'type': 'array',
+      'items': {
+        'type': 'object',
+        'required': ['name'],
+        'properties': {
+          'name': {'type': 'string'},
+          'kind': {
+            'type': ['string', 'null'],
+            'enum': ['request', 'folder', null],
+          },
+          'info': {
+            'type': ['object', 'null'],
+            'properties': {
+              'version': {
+                'type': ['string', 'null'],
+              },
+            },
+          },
+          'url': {
+            'anyOf': [
+              {
+                'oneOf': [
+                  {'type': 'string'},
+                  {
+                    'type': 'array',
+                    'items': {'type': 'string'},
+                  },
+                ],
+              },
+              {'type': 'null'},
+            ],
+          },
+          'auth': {
+            'anyOf': [
+              {
+                'oneOf': [
+                  {
+                    'type': 'object',
+                    'required': ['type'],
+                    'properties': {
+                      'type': {'type': 'string', 'const': 'basic'},
+                      'username': {
+                        'type': ['string', 'null'],
+                      },
+                    },
+                  },
+                  {
+                    'type': 'object',
+                    'required': ['type'],
+                    'properties': {
+                      'type': {'type': 'string', 'const': 'bearer'},
+                      'token': {
+                        'type': ['string', 'null'],
+                      },
+                    },
+                  },
+                ],
+              },
+              {'type': 'null'},
+            ],
+          },
+          'run': {
+            'type': ['object', 'null'],
+            'properties': {
+              'script': {
+                'type': ['string', 'null'],
+              },
+            },
+          },
+          'children': {
+            'anyOf': [
+              {'\$ref': '#/definitions/Items'},
+              {'type': 'null'},
+            ],
+          },
+          'thing': {
+            'type': ['object', 'null'],
+            'properties': {
+              'v': {
+                'type': ['string', 'null'],
+              },
+            },
+          },
+        },
+      },
+    },
+  },
+};
+
+final class PostmanListItemsResponseValidator extends JsonValidator {
+  PostmanListItemsResponseValidator._();
+
+  static final instance = PostmanListItemsResponseValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _postmanListItemsResponseSchema;
+}
+
+extension PostmanListItemsResponseValidation on PostmanListItemsResponse {
+  List<ValidationError>? validate() {
+    final result = PostmanListItemsResponseValidator.instance.validate(
+      toJson(),
+    );
+    return result.isEmpty ? null : result;
+  }
 }

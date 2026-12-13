@@ -1,17 +1,3 @@
-/// CreateOrderBodyItemsItem
-///
-/// ```json
-/// {
-///     "properties": {
-///         "sku": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'create_order_body_items_item.freezed.dart';
 part 'create_order_body_items_item.g.dart';
@@ -31,4 +17,33 @@ class CreateOrderBodyItemsItem with _$CreateOrderBodyItemsItem {
   static const String skuKey_ = 'sku';
 
   Map<String, dynamic> toJson() => _$CreateOrderBodyItemsItemToJson(this);
+}
+
+const _createOrderBodyItemsItemSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'CreateOrderBodyItemsItem',
+  'type': 'object',
+  'properties': {
+    'sku': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class CreateOrderBodyItemsItemValidator extends JsonValidator {
+  CreateOrderBodyItemsItemValidator._();
+
+  static final instance = CreateOrderBodyItemsItemValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _createOrderBodyItemsItemSchema;
+}
+
+extension CreateOrderBodyItemsItemValidation on CreateOrderBodyItemsItem {
+  List<ValidationError>? validate() {
+    final result = CreateOrderBodyItemsItemValidator.instance.validate(
+      toJson(),
+    );
+    return result.isEmpty ? null : result;
+  }
 }

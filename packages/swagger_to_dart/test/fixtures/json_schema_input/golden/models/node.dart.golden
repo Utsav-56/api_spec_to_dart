@@ -1,27 +1,3 @@
-/// node
-///
-/// ```json
-/// {
-///     "properties": {
-///         "label": {
-///             "type": "string",
-///             "title": "Node label"
-///         },
-///         "children": {
-///             "type": "array",
-///             "items": {
-///                 "$ref": "#/components/schemas/node"
-///             }
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "label"
-///     ]
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'node.freezed.dart';
 part 'node.g.dart';
@@ -46,4 +22,34 @@ class Node with _$Node {
   static const String childrenKey_ = 'children';
 
   Map<String, dynamic> toJson() => _$NodeToJson(this);
+}
+
+const _nodeSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'Node',
+  'type': 'object',
+  'required': ['label'],
+  'properties': {
+    'label': {'type': 'string'},
+    'children': {
+      'type': ['array', 'null'],
+      'items': {'\$ref': '#'},
+    },
+  },
+};
+
+final class NodeValidator extends JsonValidator {
+  NodeValidator._();
+
+  static final instance = NodeValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _nodeSchema;
+}
+
+extension NodeValidation on Node {
+  List<ValidationError>? validate() {
+    final result = NodeValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

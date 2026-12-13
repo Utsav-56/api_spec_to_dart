@@ -1,20 +1,3 @@
-/// AssignCategoryToSellerBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "categories": {
-///             "type": "array",
-///             "items": {
-///                 "type": "integer"
-///             }
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'assign_category_to_seller_body.freezed.dart';
 part 'assign_category_to_seller_body.g.dart';
@@ -34,4 +17,34 @@ class AssignCategoryToSellerBody with _$AssignCategoryToSellerBody {
   static const String categoriesKey_ = 'categories';
 
   Map<String, dynamic> toJson() => _$AssignCategoryToSellerBodyToJson(this);
+}
+
+const _assignCategoryToSellerBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'AssignCategoryToSellerBody',
+  'type': 'object',
+  'properties': {
+    'categories': {
+      'type': ['array', 'null'],
+      'items': {'type': 'integer'},
+    },
+  },
+};
+
+final class AssignCategoryToSellerBodyValidator extends JsonValidator {
+  AssignCategoryToSellerBodyValidator._();
+
+  static final instance = AssignCategoryToSellerBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _assignCategoryToSellerBodySchema;
+}
+
+extension AssignCategoryToSellerBodyValidation on AssignCategoryToSellerBody {
+  List<ValidationError>? validate() {
+    final result = AssignCategoryToSellerBodyValidator.instance.validate(
+      toJson(),
+    );
+    return result.isEmpty ? null : result;
+  }
 }

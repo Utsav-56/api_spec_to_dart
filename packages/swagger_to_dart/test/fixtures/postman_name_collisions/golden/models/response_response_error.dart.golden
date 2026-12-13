@@ -1,17 +1,3 @@
-/// ResponseResponseError
-///
-/// ```json
-/// {
-///     "properties": {
-///         "message": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'response_response_error.freezed.dart';
 part 'response_response_error.g.dart';
@@ -31,4 +17,31 @@ class ResponseResponseError with _$ResponseResponseError {
   static const String messageKey_ = 'message';
 
   Map<String, dynamic> toJson() => _$ResponseResponseErrorToJson(this);
+}
+
+const _responseResponseErrorSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'ResponseResponseError',
+  'type': 'object',
+  'properties': {
+    'message': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class ResponseResponseErrorValidator extends JsonValidator {
+  ResponseResponseErrorValidator._();
+
+  static final instance = ResponseResponseErrorValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _responseResponseErrorSchema;
+}
+
+extension ResponseResponseErrorValidation on ResponseResponseError {
+  List<ValidationError>? validate() {
+    final result = ResponseResponseErrorValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

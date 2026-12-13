@@ -1,21 +1,3 @@
-/// UploadAvatarBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "caption": {
-///             "type": "string"
-///         },
-///         "file": {
-///             "type": "string",
-///             "format": "binary"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'upload_avatar_body.freezed.dart';
 part 'upload_avatar_body.g.dart';
@@ -41,4 +23,37 @@ class UploadAvatarBody with _$UploadAvatarBody {
   static const String fileKey_ = 'file';
 
   Map<String, dynamic> toJson() => _$UploadAvatarBodyToJson(this);
+}
+
+const _uploadAvatarBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'UploadAvatarBody',
+  'type': 'object',
+  'properties': {
+    'caption': {
+      'type': ['string', 'null'],
+    },
+    'file': {
+      'type': ['boolean', 'null'],
+    },
+  },
+};
+
+final class UploadAvatarBodyValidator extends JsonValidator {
+  UploadAvatarBodyValidator._();
+
+  static final instance = UploadAvatarBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _uploadAvatarBodySchema;
+
+  @override
+  Set<String> get fileFields => const {'file'};
+}
+
+extension UploadAvatarBodyValidation on UploadAvatarBody {
+  List<ValidationError>? validate() {
+    final result = UploadAvatarBodyValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

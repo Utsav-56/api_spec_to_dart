@@ -1,22 +1,3 @@
-/// BasicDatetimeTimedeltaQueryParameters
-///
-/// ```json
-/// {
-///     "properties": {
-///         "td": {
-///             "type": "string",
-///             "format": "duration",
-///             "title": "Td"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "td"
-///     ]
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'basic_datetime_timedelta_query_parameters.freezed.dart';
 part 'basic_datetime_timedelta_query_parameters.g.dart';
@@ -39,4 +20,34 @@ class BasicDatetimeTimedeltaQueryParameters
 
   Map<String, dynamic> toJson() =>
       _$BasicDatetimeTimedeltaQueryParametersToJson(this);
+}
+
+const _basicDatetimeTimedeltaQueryParametersSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'BasicDatetimeTimedeltaQueryParameters',
+  'type': 'object',
+  'required': ['td'],
+  'properties': {
+    'td': {'type': 'string', 'format': 'duration'},
+  },
+};
+
+final class BasicDatetimeTimedeltaQueryParametersValidator
+    extends JsonValidator {
+  BasicDatetimeTimedeltaQueryParametersValidator._();
+
+  static final instance = BasicDatetimeTimedeltaQueryParametersValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema =>
+      _basicDatetimeTimedeltaQueryParametersSchema;
+}
+
+extension BasicDatetimeTimedeltaQueryParametersValidation
+    on BasicDatetimeTimedeltaQueryParameters {
+  List<ValidationError>? validate() {
+    final result = BasicDatetimeTimedeltaQueryParametersValidator.instance
+        .validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

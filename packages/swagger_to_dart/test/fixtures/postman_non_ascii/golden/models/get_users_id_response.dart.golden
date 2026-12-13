@@ -1,34 +1,3 @@
-/// GetUsersIdResponse
-///
-/// ```json
-/// {
-///     "properties": {
-///         "الاسم": {
-///             "type": "string"
-///         },
-///         "الاسم ": {
-///             "type": "string"
-///         },
-///         "🚀": {
-///             "type": "boolean"
-///         },
-///         "العنوان": {
-///             "type": "object",
-///             "properties": {
-///                 "المدينة": {
-///                     "type": "string"
-///                 },
-///                 "city": {
-///                     "type": "string"
-///                 }
-///             }
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'get_users_id_response.freezed.dart';
 part 'get_users_id_response.g.dart';
@@ -66,4 +35,48 @@ class GetUsersIdResponse with _$GetUsersIdResponse {
   static const String empty4Key_ = 'العنوان';
 
   Map<String, dynamic> toJson() => _$GetUsersIdResponseToJson(this);
+}
+
+const _getUsersIdResponseSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'GetUsersIdResponse',
+  'type': 'object',
+  'properties': {
+    'الاسم': {
+      'type': ['string', 'null'],
+    },
+    'الاسم ': {
+      'type': ['string', 'null'],
+    },
+    '🚀': {
+      'type': ['boolean', 'null'],
+    },
+    'العنوان': {
+      'type': ['object', 'null'],
+      'properties': {
+        'المدينة': {
+          'type': ['string', 'null'],
+        },
+        'city': {
+          'type': ['string', 'null'],
+        },
+      },
+    },
+  },
+};
+
+final class GetUsersIdResponseValidator extends JsonValidator {
+  GetUsersIdResponseValidator._();
+
+  static final instance = GetUsersIdResponseValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _getUsersIdResponseSchema;
+}
+
+extension GetUsersIdResponseValidation on GetUsersIdResponse {
+  List<ValidationError>? validate() {
+    final result = GetUsersIdResponseValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

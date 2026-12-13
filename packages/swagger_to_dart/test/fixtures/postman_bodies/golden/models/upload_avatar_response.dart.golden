@@ -1,20 +1,3 @@
-/// UploadAvatarResponse
-///
-/// ```json
-/// {
-///     "properties": {
-///         "url": {
-///             "type": "string"
-///         },
-///         "size": {
-///             "type": "integer"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'upload_avatar_response.freezed.dart';
 part 'upload_avatar_response.g.dart';
@@ -40,4 +23,34 @@ class UploadAvatarResponse with _$UploadAvatarResponse {
   static const String sizeKey_ = 'size';
 
   Map<String, dynamic> toJson() => _$UploadAvatarResponseToJson(this);
+}
+
+const _uploadAvatarResponseSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'UploadAvatarResponse',
+  'type': 'object',
+  'properties': {
+    'url': {
+      'type': ['string', 'null'],
+    },
+    'size': {
+      'type': ['integer', 'null'],
+    },
+  },
+};
+
+final class UploadAvatarResponseValidator extends JsonValidator {
+  UploadAvatarResponseValidator._();
+
+  static final instance = UploadAvatarResponseValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _uploadAvatarResponseSchema;
+}
+
+extension UploadAvatarResponseValidation on UploadAvatarResponse {
+  List<ValidationError>? validate() {
+    final result = UploadAvatarResponseValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

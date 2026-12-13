@@ -1,31 +1,3 @@
-/// SearchResponse
-///
-/// ```json
-/// {
-///     "properties": {
-///         "hits": {
-///             "type": "array",
-///             "items": {
-///                 "type": "object",
-///                 "properties": {
-///                     "id": {
-///                         "type": "integer"
-///                     },
-///                     "score": {
-///                         "type": "number"
-///                     }
-///                 }
-///             }
-///         },
-///         "total": {
-///             "type": "integer"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'search_response.freezed.dart';
 part 'search_response.g.dart';
@@ -51,4 +23,45 @@ class SearchResponse with _$SearchResponse {
   static const String totalKey_ = 'total';
 
   Map<String, dynamic> toJson() => _$SearchResponseToJson(this);
+}
+
+const _searchResponseSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'SearchResponse',
+  'type': 'object',
+  'properties': {
+    'hits': {
+      'type': ['array', 'null'],
+      'items': {
+        'type': 'object',
+        'properties': {
+          'id': {
+            'type': ['integer', 'null'],
+          },
+          'score': {
+            'type': ['number', 'null'],
+          },
+        },
+      },
+    },
+    'total': {
+      'type': ['integer', 'null'],
+    },
+  },
+};
+
+final class SearchResponseValidator extends JsonValidator {
+  SearchResponseValidator._();
+
+  static final instance = SearchResponseValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _searchResponseSchema;
+}
+
+extension SearchResponseValidation on SearchResponse {
+  List<ValidationError>? validate() {
+    final result = SearchResponseValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

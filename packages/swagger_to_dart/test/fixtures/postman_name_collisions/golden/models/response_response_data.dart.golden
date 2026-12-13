@@ -1,17 +1,3 @@
-/// ResponseResponseData
-///
-/// ```json
-/// {
-///     "properties": {
-///         "ok": {
-///             "type": "boolean"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'response_response_data.freezed.dart';
 part 'response_response_data.g.dart';
@@ -31,4 +17,31 @@ class ResponseResponseData with _$ResponseResponseData {
   static const String okKey_ = 'ok';
 
   Map<String, dynamic> toJson() => _$ResponseResponseDataToJson(this);
+}
+
+const _responseResponseDataSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'ResponseResponseData',
+  'type': 'object',
+  'properties': {
+    'ok': {
+      'type': ['boolean', 'null'],
+    },
+  },
+};
+
+final class ResponseResponseDataValidator extends JsonValidator {
+  ResponseResponseDataValidator._();
+
+  static final instance = ResponseResponseDataValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _responseResponseDataSchema;
+}
+
+extension ResponseResponseDataValidation on ResponseResponseData {
+  List<ValidationError>? validate() {
+    final result = ResponseResponseDataValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

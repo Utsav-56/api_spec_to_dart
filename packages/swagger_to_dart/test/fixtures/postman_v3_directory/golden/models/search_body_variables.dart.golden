@@ -1,17 +1,3 @@
-/// SearchBodyVariables
-///
-/// ```json
-/// {
-///     "properties": {
-///         "q": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'search_body_variables.freezed.dart';
 part 'search_body_variables.g.dart';
@@ -31,4 +17,31 @@ class SearchBodyVariables with _$SearchBodyVariables {
   static const String qKey_ = 'q';
 
   Map<String, dynamic> toJson() => _$SearchBodyVariablesToJson(this);
+}
+
+const _searchBodyVariablesSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'SearchBodyVariables',
+  'type': 'object',
+  'properties': {
+    'q': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class SearchBodyVariablesValidator extends JsonValidator {
+  SearchBodyVariablesValidator._();
+
+  static final instance = SearchBodyVariablesValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _searchBodyVariablesSchema;
+}
+
+extension SearchBodyVariablesValidation on SearchBodyVariables {
+  List<ValidationError>? validate() {
+    final result = SearchBodyVariablesValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

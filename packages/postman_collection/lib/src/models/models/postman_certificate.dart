@@ -1,49 +1,3 @@
-/// certificate
-///
-/// ```json
-/// {
-///     "properties": {
-///         "name": {
-///             "type": "string",
-///             "description": "A name for the certificate for user reference"
-///         },
-///         "matches": {
-///             "type": "array",
-///             "items": {
-///                 "type": "string",
-///                 "description": "An Url match pattern string"
-///             },
-///             "description": "A list of Url match pattern strings, to identify Urls this certificate can be used for."
-///         },
-///         "key": {
-///             "type": "object",
-///             "properties": {
-///                 "src": {
-///                     "description": "The path to file containing key for certificate, on the file system"
-///                 }
-///             },
-///             "description": "An object containing path to file containing private key, on the file system"
-///         },
-///         "cert": {
-///             "type": "object",
-///             "properties": {
-///                 "src": {
-///                     "description": "The path to file containing key for certificate, on the file system"
-///                 }
-///             },
-///             "description": "An object containing path to file certificate, on the file system"
-///         },
-///         "passphrase": {
-///             "type": "string",
-///             "description": "The passphrase for the certificate"
-///         }
-///     },
-///     "type": "object",
-///     "description": "A representation of an ssl certificate"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'postman_certificate.freezed.dart';
 part 'postman_certificate.g.dart';
@@ -93,4 +47,46 @@ class PostmanCertificate with _$PostmanCertificate {
   static const String passphraseKey_ = 'passphrase';
 
   Map<String, dynamic> toJson() => _$PostmanCertificateToJson(this);
+}
+
+const _postmanCertificateSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PostmanCertificate',
+  'type': 'object',
+  'properties': {
+    'name': {
+      'type': ['string', 'null'],
+    },
+    'matches': {
+      'type': ['array', 'null'],
+      'items': {'type': 'string'},
+    },
+    'key': {
+      'type': ['object', 'null'],
+      'properties': {'src': <String, dynamic>{}},
+    },
+    'cert': {
+      'type': ['object', 'null'],
+      'properties': {'src': <String, dynamic>{}},
+    },
+    'passphrase': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class PostmanCertificateValidator extends JsonValidator {
+  PostmanCertificateValidator._();
+
+  static final instance = PostmanCertificateValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _postmanCertificateSchema;
+}
+
+extension PostmanCertificateValidation on PostmanCertificate {
+  List<ValidationError>? validate() {
+    final result = PostmanCertificateValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

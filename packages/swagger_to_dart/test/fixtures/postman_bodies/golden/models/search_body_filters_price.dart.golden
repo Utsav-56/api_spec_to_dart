@@ -1,17 +1,3 @@
-/// SearchBodyFiltersPrice
-///
-/// ```json
-/// {
-///     "properties": {
-///         "max": {
-///             "type": "number"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'search_body_filters_price.freezed.dart';
 part 'search_body_filters_price.g.dart';
@@ -31,4 +17,31 @@ class SearchBodyFiltersPrice with _$SearchBodyFiltersPrice {
   static const String maxKey_ = 'max';
 
   Map<String, dynamic> toJson() => _$SearchBodyFiltersPriceToJson(this);
+}
+
+const _searchBodyFiltersPriceSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'SearchBodyFiltersPrice',
+  'type': 'object',
+  'properties': {
+    'max': {
+      'type': ['number', 'null'],
+    },
+  },
+};
+
+final class SearchBodyFiltersPriceValidator extends JsonValidator {
+  SearchBodyFiltersPriceValidator._();
+
+  static final instance = SearchBodyFiltersPriceValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _searchBodyFiltersPriceSchema;
+}
+
+extension SearchBodyFiltersPriceValidation on SearchBodyFiltersPrice {
+  List<ValidationError>? validate() {
+    final result = SearchBodyFiltersPriceValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

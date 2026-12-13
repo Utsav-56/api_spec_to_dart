@@ -1,36 +1,3 @@
-/// SearchBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "query": {
-///             "type": "string"
-///         },
-///         "filters": {
-///             "type": "object",
-///             "properties": {
-///                 "inStock": {
-///                     "type": "boolean"
-///                 },
-///                 "price": {
-///                     "type": "object",
-///                     "properties": {
-///                         "max": {
-///                             "type": "number"
-///                         }
-///                     }
-///                 }
-///             }
-///         },
-///         "page": {
-///             "type": "integer"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'search_body.freezed.dart';
 part 'search_body.g.dart';
@@ -62,4 +29,50 @@ class SearchBody with _$SearchBody {
   static const String pageKey_ = 'page';
 
   Map<String, dynamic> toJson() => _$SearchBodyToJson(this);
+}
+
+const _searchBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'SearchBody',
+  'type': 'object',
+  'properties': {
+    'query': {
+      'type': ['string', 'null'],
+    },
+    'filters': {
+      'type': ['object', 'null'],
+      'properties': {
+        'inStock': {
+          'type': ['boolean', 'null'],
+        },
+        'price': {
+          'type': ['object', 'null'],
+          'properties': {
+            'max': {
+              'type': ['number', 'null'],
+            },
+          },
+        },
+      },
+    },
+    'page': {
+      'type': ['integer', 'null'],
+    },
+  },
+};
+
+final class SearchBodyValidator extends JsonValidator {
+  SearchBodyValidator._();
+
+  static final instance = SearchBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _searchBodySchema;
+}
+
+extension SearchBodyValidation on SearchBody {
+  List<ValidationError>? validate() {
+    final result = SearchBodyValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

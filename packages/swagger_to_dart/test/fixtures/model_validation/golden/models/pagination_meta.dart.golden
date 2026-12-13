@@ -1,0 +1,116 @@
+import 'exports.dart';
+part 'pagination_meta.freezed.dart';
+part 'pagination_meta.g.dart';
+
+@freezed
+@jsonSerializable
+class PaginationMeta with _$PaginationMeta {
+  const PaginationMeta({
+    required this.id,
+    this.page = 1,
+    this.limit = 20,
+    this.totalPages = 1,
+    required this.totalItems,
+    required this.hasPreviousPage,
+    required this.hasNextPage,
+    this.tag,
+  });
+
+  factory PaginationMeta.fromJson(Map<String, dynamic> json) =>
+      _$PaginationMetaFromJson(json);
+
+  /// id
+  @JsonKey(name: PaginationMeta.idKey_)
+  final String id;
+
+  /// page
+  @JsonKey(name: PaginationMeta.pageKey_)
+  final double page;
+
+  /// limit
+  @JsonKey(name: PaginationMeta.limitKey_)
+  final double limit;
+
+  /// totalPages
+  @JsonKey(name: PaginationMeta.totalPagesKey_)
+  final double totalPages;
+
+  /// totalItems
+  @JsonKey(name: PaginationMeta.totalItemsKey_)
+  final double totalItems;
+
+  /// hasPreviousPage
+  @JsonKey(name: PaginationMeta.hasPreviousPageKey_)
+  final bool hasPreviousPage;
+
+  /// hasNextPage
+  @JsonKey(name: PaginationMeta.hasNextPageKey_)
+  final bool hasNextPage;
+
+  /// tag
+  @JsonKey(name: PaginationMeta.tagKey_)
+  final String? tag;
+
+  static const String idKey_ = 'id';
+
+  static const String pageKey_ = 'page';
+
+  static const String limitKey_ = 'limit';
+
+  static const String totalPagesKey_ = 'totalPages';
+
+  static const String totalItemsKey_ = 'totalItems';
+
+  static const String hasPreviousPageKey_ = 'hasPreviousPage';
+
+  static const String hasNextPageKey_ = 'hasNextPage';
+
+  static const String tagKey_ = 'tag';
+
+  Map<String, dynamic> toJson() => _$PaginationMetaToJson(this);
+}
+
+const _paginationMetaSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PaginationMeta',
+  'type': 'object',
+  'required': [
+    'id',
+    'page',
+    'limit',
+    'totalPages',
+    'totalItems',
+    'hasPreviousPage',
+    'hasNextPage',
+  ],
+  'properties': {
+    'id': {'type': 'string', 'format': 'uuid'},
+    'page': {'default': 1, 'minimum': 0, 'type': 'number'},
+    'limit': {'default': 20, 'minimum': 1, 'maximum': 100, 'type': 'number'},
+    'totalPages': {'default': 1, 'type': 'number'},
+    'totalItems': {'type': 'number'},
+    'hasPreviousPage': {'type': 'boolean'},
+    'hasNextPage': {'type': 'boolean'},
+    'tag': {
+      'type': ['string', 'null'],
+      'minLength': 2,
+      'pattern': '^[a-z]+\$',
+    },
+  },
+};
+
+final class PaginationMetaValidator extends JsonValidator {
+  PaginationMetaValidator._();
+
+  static final instance = PaginationMetaValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _paginationMetaSchema;
+}
+
+extension PaginationMetaValidation on PaginationMeta {
+  List<ValidationError>? validate() {
+    final result = PaginationMetaValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
+}

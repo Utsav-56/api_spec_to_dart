@@ -1,20 +1,3 @@
-/// Holder
-///
-/// ```json
-/// {
-///     "properties": {
-///         "default": {
-///             "type": "array",
-///             "items": {
-///                 "$ref": "#/components/schemas/Pet"
-///             }
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'holder.freezed.dart';
 part 'holder.g.dart';
@@ -33,4 +16,39 @@ class Holder with _$Holder {
   static const String $defaultKey_ = 'default';
 
   Map<String, dynamic> toJson() => _$HolderToJson(this);
+}
+
+const _holderSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'Holder',
+  'type': 'object',
+  'properties': {
+    'default': {
+      'type': ['array', 'null'],
+      'items': {
+        'type': 'object',
+        'properties': {
+          'id': {
+            'type': ['integer', 'null'],
+          },
+        },
+      },
+    },
+  },
+};
+
+final class HolderValidator extends JsonValidator {
+  HolderValidator._();
+
+  static final instance = HolderValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _holderSchema;
+}
+
+extension HolderValidation on Holder {
+  List<ValidationError>? validate() {
+    final result = HolderValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

@@ -1,26 +1,3 @@
-/// PostmanDescriptionObjectValue
-///
-/// ```json
-/// {
-///     "properties": {
-///         "content": {
-///             "type": "string",
-///             "description": "The content of the description goes here, as a raw string."
-///         },
-///         "type": {
-///             "type": "string",
-///             "description": "Holds the mime type of the raw description content. E.g: 'text/markdown' or 'text/html'.\nThe type is used to correctly render the description when generating documentation, or in the Postman app."
-///         },
-///         "version": {
-///             "description": "Description can have versions associated with it, which should be put in this property."
-///         }
-///     },
-///     "type": "object",
-///     "title": "Description"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'postman_description_object_value.freezed.dart';
 part 'postman_description_object_value.g.dart';
@@ -52,4 +29,38 @@ class PostmanDescriptionObjectValue with _$PostmanDescriptionObjectValue {
   static const String versionKey_ = 'version';
 
   Map<String, dynamic> toJson() => _$PostmanDescriptionObjectValueToJson(this);
+}
+
+const _postmanDescriptionObjectValueSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PostmanDescriptionObjectValue',
+  'type': 'object',
+  'properties': {
+    'content': {
+      'type': ['string', 'null'],
+    },
+    'type': {
+      'type': ['string', 'null'],
+    },
+    'version': <String, dynamic>{},
+  },
+};
+
+final class PostmanDescriptionObjectValueValidator extends JsonValidator {
+  PostmanDescriptionObjectValueValidator._();
+
+  static final instance = PostmanDescriptionObjectValueValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _postmanDescriptionObjectValueSchema;
+}
+
+extension PostmanDescriptionObjectValueValidation
+    on PostmanDescriptionObjectValue {
+  List<ValidationError>? validate() {
+    final result = PostmanDescriptionObjectValueValidator.instance.validate(
+      toJson(),
+    );
+    return result.isEmpty ? null : result;
+  }
 }

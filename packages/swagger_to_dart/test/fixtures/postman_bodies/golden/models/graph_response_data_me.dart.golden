@@ -1,17 +1,3 @@
-/// GraphResponseDataMe
-///
-/// ```json
-/// {
-///     "properties": {
-///         "id": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'graph_response_data_me.freezed.dart';
 part 'graph_response_data_me.g.dart';
@@ -31,4 +17,31 @@ class GraphResponseDataMe with _$GraphResponseDataMe {
   static const String idKey_ = 'id';
 
   Map<String, dynamic> toJson() => _$GraphResponseDataMeToJson(this);
+}
+
+const _graphResponseDataMeSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'GraphResponseDataMe',
+  'type': 'object',
+  'properties': {
+    'id': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class GraphResponseDataMeValidator extends JsonValidator {
+  GraphResponseDataMeValidator._();
+
+  static final instance = GraphResponseDataMeValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _graphResponseDataMeSchema;
+}
+
+extension GraphResponseDataMeValidation on GraphResponseDataMe {
+  List<ValidationError>? validate() {
+    final result = GraphResponseDataMeValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

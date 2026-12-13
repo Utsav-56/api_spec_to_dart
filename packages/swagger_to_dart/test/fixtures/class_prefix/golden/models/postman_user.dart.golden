@@ -1,17 +1,3 @@
-/// User
-///
-/// ```json
-/// {
-///     "properties": {
-///         "id": {
-///             "type": "integer"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'postman_user.freezed.dart';
 part 'postman_user.g.dart';
@@ -31,4 +17,31 @@ class PostmanUser with _$PostmanUser {
   static const String idKey_ = 'id';
 
   Map<String, dynamic> toJson() => _$PostmanUserToJson(this);
+}
+
+const _postmanUserSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PostmanUser',
+  'type': 'object',
+  'properties': {
+    'id': {
+      'type': ['integer', 'null'],
+    },
+  },
+};
+
+final class PostmanUserValidator extends JsonValidator {
+  PostmanUserValidator._();
+
+  static final instance = PostmanUserValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _postmanUserSchema;
+}
+
+extension PostmanUserValidation on PostmanUser {
+  List<ValidationError>? validate() {
+    final result = PostmanUserValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

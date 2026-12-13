@@ -1,20 +1,3 @@
-/// SubscribeBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "subscription_id": {
-///             "type": "string"
-///         },
-///         "lang": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'subscribe_body.freezed.dart';
 part 'subscribe_body.g.dart';
@@ -40,4 +23,34 @@ class SubscribeBody with _$SubscribeBody {
   static const String langKey_ = 'lang';
 
   Map<String, dynamic> toJson() => _$SubscribeBodyToJson(this);
+}
+
+const _subscribeBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'SubscribeBody',
+  'type': 'object',
+  'properties': {
+    'subscription_id': {
+      'type': ['string', 'null'],
+    },
+    'lang': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class SubscribeBodyValidator extends JsonValidator {
+  SubscribeBodyValidator._();
+
+  static final instance = SubscribeBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _subscribeBodySchema;
+}
+
+extension SubscribeBodyValidation on SubscribeBody {
+  List<ValidationError>? validate() {
+    final result = SubscribeBodyValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

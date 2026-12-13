@@ -1,17 +1,3 @@
-/// SchemaEmpty
-///
-/// ```json
-/// {
-///     "properties": {
-///         "city": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'schema_empty.freezed.dart';
 part 'schema_empty.g.dart';
@@ -31,4 +17,31 @@ class SchemaEmpty with _$SchemaEmpty {
   static const String cityKey_ = 'city';
 
   Map<String, dynamic> toJson() => _$SchemaEmptyToJson(this);
+}
+
+const _schemaEmptySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'SchemaEmpty',
+  'type': 'object',
+  'properties': {
+    'city': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class SchemaEmptyValidator extends JsonValidator {
+  SchemaEmptyValidator._();
+
+  static final instance = SchemaEmptyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _schemaEmptySchema;
+}
+
+extension SchemaEmptyValidation on SchemaEmpty {
+  List<ValidationError>? validate() {
+    final result = SchemaEmptyValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

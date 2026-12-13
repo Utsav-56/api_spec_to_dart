@@ -1,37 +1,3 @@
-/// PostmanVersionObjectValue
-///
-/// ```json
-/// {
-///     "properties": {
-///         "major": {
-///             "type": "integer",
-///             "description": "Increment this number if you make changes to the collection that changes its behaviour. E.g: Removing or adding new test scripts. (partly or completely)."
-///         },
-///         "minor": {
-///             "type": "integer",
-///             "description": "You should increment this number if you make changes that will not break anything that uses the collection. E.g: removing a folder."
-///         },
-///         "patch": {
-///             "type": "integer",
-///             "description": "Ideally, minor changes to a collection should result in the increment of this number."
-///         },
-///         "identifier": {
-///             "type": "string",
-///             "maxLength": 10,
-///             "description": "A human friendly identifier to make sense of the version numbers. E.g: 'beta-3'"
-///         },
-///         "meta": {}
-///     },
-///     "type": "object",
-///     "required": [
-///         "major",
-///         "minor",
-///         "patch"
-///     ]
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'postman_version_object_value.freezed.dart';
 part 'postman_version_object_value.g.dart';
@@ -81,4 +47,39 @@ class PostmanVersionObjectValue with _$PostmanVersionObjectValue {
   static const String metaKey_ = 'meta';
 
   Map<String, dynamic> toJson() => _$PostmanVersionObjectValueToJson(this);
+}
+
+const _postmanVersionObjectValueSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PostmanVersionObjectValue',
+  'type': 'object',
+  'properties': {
+    'major': {'minimum': 0, 'type': 'integer'},
+    'minor': {'minimum': 0, 'type': 'integer'},
+    'patch': {'minimum': 0, 'type': 'integer'},
+    'identifier': {
+      'type': ['string', 'null'],
+      'maxLength': 10,
+    },
+    'meta': <String, dynamic>{},
+  },
+  'required': ['major', 'minor', 'patch'],
+};
+
+final class PostmanVersionObjectValueValidator extends JsonValidator {
+  PostmanVersionObjectValueValidator._();
+
+  static final instance = PostmanVersionObjectValueValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _postmanVersionObjectValueSchema;
+}
+
+extension PostmanVersionObjectValueValidation on PostmanVersionObjectValue {
+  List<ValidationError>? validate() {
+    final result = PostmanVersionObjectValueValidator.instance.validate(
+      toJson(),
+    );
+    return result.isEmpty ? null : result;
+  }
 }

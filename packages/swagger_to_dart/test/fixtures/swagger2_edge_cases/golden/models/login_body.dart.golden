@@ -1,27 +1,3 @@
-/// LoginBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "username": {
-///             "type": "string"
-///         },
-///         "remember": {
-///             "type": "boolean",
-///             "default": false
-///         },
-///         "note": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "username"
-///     ]
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'login_body.freezed.dart';
 part 'login_body.g.dart';
@@ -53,4 +29,37 @@ class LoginBody with _$LoginBody {
   static const String noteKey_ = 'note';
 
   Map<String, dynamic> toJson() => _$LoginBodyToJson(this);
+}
+
+const _loginBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'LoginBody',
+  'type': 'object',
+  'properties': {
+    'username': {'type': 'string'},
+    'remember': {
+      'type': ['boolean', 'null'],
+      'default': false,
+    },
+    'note': {
+      'type': ['string', 'null'],
+    },
+  },
+  'required': ['username'],
+};
+
+final class LoginBodyValidator extends JsonValidator {
+  LoginBodyValidator._();
+
+  static final instance = LoginBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _loginBodySchema;
+}
+
+extension LoginBodyValidation on LoginBody {
+  List<ValidationError>? validate() {
+    final result = LoginBodyValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

@@ -1,17 +1,3 @@
-/// Get2Response
-///
-/// ```json
-/// {
-///     "properties": {
-///         "name": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'get2_response.freezed.dart';
 part 'get2_response.g.dart';
@@ -31,4 +17,31 @@ class Get2Response with _$Get2Response {
   static const String nameKey_ = 'name';
 
   Map<String, dynamic> toJson() => _$Get2ResponseToJson(this);
+}
+
+const _get2ResponseSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'Get2Response',
+  'type': 'object',
+  'properties': {
+    'name': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class Get2ResponseValidator extends JsonValidator {
+  Get2ResponseValidator._();
+
+  static final instance = Get2ResponseValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _get2ResponseSchema;
+}
+
+extension Get2ResponseValidation on Get2Response {
+  List<ValidationError>? validate() {
+    final result = Get2ResponseValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

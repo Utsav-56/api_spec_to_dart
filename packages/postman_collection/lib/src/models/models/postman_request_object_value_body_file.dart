@@ -1,29 +1,3 @@
-/// PostmanRequestObjectValueBodyFile
-///
-/// ```json
-/// {
-///     "properties": {
-///         "src": {
-///             "oneOf": [
-///                 {
-///                     "type": "string",
-///                     "description": "Contains the name of the file to upload. _Not the path_."
-///                 },
-///                 {
-///                     "type": "null",
-///                     "description": "A null src indicates that no file has been selected as a part of the request body"
-///                 }
-///             ]
-///         },
-///         "content": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'postman_request_object_value_body_file.freezed.dart';
 part 'postman_request_object_value_body_file.g.dart';
@@ -52,4 +26,41 @@ class PostmanRequestObjectValueBodyFile
 
   Map<String, dynamic> toJson() =>
       _$PostmanRequestObjectValueBodyFileToJson(this);
+}
+
+const _postmanRequestObjectValueBodyFileSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PostmanRequestObjectValueBodyFile',
+  'type': 'object',
+  'properties': {
+    'src': {
+      'oneOf': [
+        {'type': 'string'},
+        {'type': 'null'},
+      ],
+    },
+    'content': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class PostmanRequestObjectValueBodyFileValidator extends JsonValidator {
+  PostmanRequestObjectValueBodyFileValidator._();
+
+  static final instance = PostmanRequestObjectValueBodyFileValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema =>
+      _postmanRequestObjectValueBodyFileSchema;
+}
+
+extension PostmanRequestObjectValueBodyFileValidation
+    on PostmanRequestObjectValueBodyFile {
+  List<ValidationError>? validate() {
+    final result = PostmanRequestObjectValueBodyFileValidator.instance.validate(
+      toJson(),
+    );
+    return result.isEmpty ? null : result;
+  }
 }

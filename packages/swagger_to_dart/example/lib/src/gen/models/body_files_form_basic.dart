@@ -1,35 +1,3 @@
-/// Body_files-form_basic
-///
-/// ```json
-/// {
-///     "properties": {
-///         "username": {
-///             "type": "string",
-///             "description": "Username",
-///             "title": "Username"
-///         },
-///         "password": {
-///             "type": "string",
-///             "description": "Password",
-///             "title": "Password"
-///         },
-///         "remember": {
-///             "type": "boolean",
-///             "description": "Remember login",
-///             "default": false,
-///             "title": "Remember"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "username",
-///         "password"
-///     ],
-///     "title": "Body_files-form_basic"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'body_files_form_basic.freezed.dart';
 part 'body_files_form_basic.g.dart';
@@ -65,4 +33,35 @@ class BodyFilesFormBasic with _$BodyFilesFormBasic {
   static const String rememberKey_ = 'remember';
 
   Map<String, dynamic> toJson() => _$BodyFilesFormBasicToJson(this);
+}
+
+const _bodyFilesFormBasicSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'BodyFilesFormBasic',
+  'properties': {
+    'username': {'type': 'string'},
+    'password': {'type': 'string'},
+    'remember': {
+      'type': ['boolean', 'null'],
+      'default': false,
+    },
+  },
+  'type': 'object',
+  'required': ['username', 'password'],
+};
+
+final class BodyFilesFormBasicValidator extends JsonValidator {
+  BodyFilesFormBasicValidator._();
+
+  static final instance = BodyFilesFormBasicValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _bodyFilesFormBasicSchema;
+}
+
+extension BodyFilesFormBasicValidation on BodyFilesFormBasic {
+  List<ValidationError>? validate() {
+    final result = BodyFilesFormBasicValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

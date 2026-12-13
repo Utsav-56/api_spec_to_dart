@@ -1,23 +1,3 @@
-/// Basic
-///
-/// ```json
-/// {
-///     "properties": {
-///         "type": {
-///             "type": "string"
-///         },
-///         "username": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "type"
-///     ]
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'postman_basic.freezed.dart';
 part 'postman_basic.g.dart';
@@ -43,4 +23,33 @@ class PostmanBasic with _$PostmanBasic {
   static const String usernameKey_ = 'username';
 
   Map<String, dynamic> toJson() => _$PostmanBasicToJson(this);
+}
+
+const _postmanBasicSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'PostmanBasic',
+  'type': 'object',
+  'required': ['type'],
+  'properties': {
+    'type': {'type': 'string'},
+    'username': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class PostmanBasicValidator extends JsonValidator {
+  PostmanBasicValidator._();
+
+  static final instance = PostmanBasicValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _postmanBasicSchema;
+}
+
+extension PostmanBasicValidation on PostmanBasic {
+  List<ValidationError>? validate() {
+    final result = PostmanBasicValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

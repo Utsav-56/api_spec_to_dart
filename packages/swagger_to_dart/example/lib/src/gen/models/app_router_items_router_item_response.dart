@@ -1,55 +1,3 @@
-/// app__router__items_router__ItemResponse
-///
-/// ```json
-/// {
-///     "properties": {
-///         "id": {
-///             "type": "integer",
-///             "title": "Id"
-///         },
-///         "name": {
-///             "type": "string",
-///             "title": "Name"
-///         },
-///         "description": {
-///             "anyOf": [
-///                 {
-///                     "type": "string"
-///                 },
-///                 {
-///                     "type": "null"
-///                 }
-///             ],
-///             "title": "Description"
-///         },
-///         "price": {
-///             "type": "number",
-///             "title": "Price"
-///         },
-///         "tax": {
-///             "anyOf": [
-///                 {
-///                     "type": "number"
-///                 },
-///                 {
-///                     "type": "null"
-///                 }
-///             ],
-///             "title": "Tax"
-///         }
-///     },
-///     "type": "object",
-///     "required": [
-///         "id",
-///         "name",
-///         "description",
-///         "price"
-///     ],
-///     "title": "ItemResponse"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'app_router_items_router_item_response.freezed.dart';
 part 'app_router_items_router_item_response.g.dart';
@@ -101,4 +49,47 @@ class AppRouterItemsRouterItemResponse with _$AppRouterItemsRouterItemResponse {
 
   Map<String, dynamic> toJson() =>
       _$AppRouterItemsRouterItemResponseToJson(this);
+}
+
+const _appRouterItemsRouterItemResponseSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'AppRouterItemsRouterItemResponse',
+  'properties': {
+    'id': {'type': 'integer'},
+    'name': {'type': 'string'},
+    'description': {
+      'anyOf': [
+        {'type': 'string'},
+        {'type': 'null'},
+      ],
+    },
+    'price': {'type': 'number'},
+    'tax': {
+      'anyOf': [
+        {'type': 'number'},
+        {'type': 'null'},
+      ],
+    },
+  },
+  'type': 'object',
+  'required': ['id', 'name', 'description', 'price'],
+};
+
+final class AppRouterItemsRouterItemResponseValidator extends JsonValidator {
+  AppRouterItemsRouterItemResponseValidator._();
+
+  static final instance = AppRouterItemsRouterItemResponseValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _appRouterItemsRouterItemResponseSchema;
+}
+
+extension AppRouterItemsRouterItemResponseValidation
+    on AppRouterItemsRouterItemResponse {
+  List<ValidationError>? validate() {
+    final result = AppRouterItemsRouterItemResponseValidator.instance.validate(
+      toJson(),
+    );
+    return result.isEmpty ? null : result;
+  }
 }

@@ -30,9 +30,10 @@ const _reservedTypeNames = {
   'ProgressCallback', 'QueuedInterceptor', 'RedirectRecord',
   'RequestOptions', 'Response', 'ResponseBody', 'ResponseType',
   'Transformer',
-  // json_annotation, freezed_annotation, collection
-  'Default', 'DeepCollectionEquality', 'Freezed', 'JsonConverter',
-  'JsonEnum', 'JsonKey', 'JsonLiteral', 'JsonSerializable', 'JsonValue',
+  // json_annotation, freezed_annotation, collection, json_schema
+  'CustomFormats', 'Default', 'DeepCollectionEquality', 'Freezed',
+  'JsonConverter', 'JsonEnum', 'JsonKey', 'JsonLiteral', 'JsonSerializable',
+  'JsonValidator', 'JsonValue', 'ValidationError',
   // retrofit
   'Body', 'CancelRequest', 'Extra', 'Extras', 'Field', 'FormUrlEncoded',
   'Header', 'HttpResponse', 'Method', 'MultiPart', 'ParseErrorLogger', 'Part',
@@ -467,7 +468,7 @@ class OpenApiSchemaDartTypeConverter extends GeneratorStrategy {
         MapEntry(
           name,
           OpenApiSchemas.fromJson(
-            const OpenApiSchemaJsonConverter().toJson(schema),
+            schema.rawJson ?? const OpenApiSchemaJsonConverter().toJson(schema),
           ),
         ),
         name: name,

@@ -1,17 +1,3 @@
-/// Response
-///
-/// ```json
-/// {
-///     "properties": {
-///         "data": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'response2.freezed.dart';
 part 'response2.g.dart';
@@ -31,4 +17,31 @@ class Response2 with _$Response2 {
   static const String dataKey_ = 'data';
 
   Map<String, dynamic> toJson() => _$Response2ToJson(this);
+}
+
+const _response2Schema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'Response2',
+  'type': 'object',
+  'properties': {
+    'data': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class Response2Validator extends JsonValidator {
+  Response2Validator._();
+
+  static final instance = Response2Validator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _response2Schema;
+}
+
+extension Response2Validation on Response2 {
+  List<ValidationError>? validate() {
+    final result = Response2Validator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

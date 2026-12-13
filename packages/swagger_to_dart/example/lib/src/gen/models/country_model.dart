@@ -1,62 +1,3 @@
-/// CountryModel
-///
-/// ```json
-/// {
-///     "properties": {
-///         "alpha2": {
-///             "anyOf": [
-///                 {
-///                     "type": "string",
-///                     "pattern": "^\\w{2}$"
-///                 },
-///                 {
-///                     "type": "null"
-///                 }
-///             ],
-///             "title": "Alpha2"
-///         },
-///         "alpha3": {
-///             "anyOf": [
-///                 {
-///                     "type": "string",
-///                     "pattern": "^\\w{3}$"
-///                 },
-///                 {
-///                     "type": "null"
-///                 }
-///             ],
-///             "title": "Alpha3"
-///         },
-///         "numeric": {
-///             "anyOf": [
-///                 {
-///                     "type": "string",
-///                     "pattern": "^[0-9]{3}$"
-///                 },
-///                 {
-///                     "type": "null"
-///                 }
-///             ],
-///             "title": "Numeric"
-///         },
-///         "short_name": {
-///             "anyOf": [
-///                 {
-///                     "type": "string"
-///                 },
-///                 {
-///                     "type": "null"
-///                 }
-///             ],
-///             "title": "Short Name"
-///         }
-///     },
-///     "type": "object",
-///     "title": "CountryModel"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'country_model.freezed.dart';
 part 'country_model.g.dart';
@@ -94,4 +35,52 @@ class CountryModel with _$CountryModel {
   static const String shortNameKey_ = 'short_name';
 
   Map<String, dynamic> toJson() => _$CountryModelToJson(this);
+}
+
+const _countryModelSchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'CountryModel',
+  'properties': {
+    'alpha2': {
+      'anyOf': [
+        {'type': 'string', 'pattern': '^\\w{2}\$'},
+        {'type': 'null'},
+      ],
+    },
+    'alpha3': {
+      'anyOf': [
+        {'type': 'string', 'pattern': '^\\w{3}\$'},
+        {'type': 'null'},
+      ],
+    },
+    'numeric': {
+      'anyOf': [
+        {'type': 'string', 'pattern': '^[0-9]{3}\$'},
+        {'type': 'null'},
+      ],
+    },
+    'short_name': {
+      'anyOf': [
+        {'type': 'string'},
+        {'type': 'null'},
+      ],
+    },
+  },
+  'type': 'object',
+};
+
+final class CountryModelValidator extends JsonValidator {
+  CountryModelValidator._();
+
+  static final instance = CountryModelValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _countryModelSchema;
+}
+
+extension CountryModelValidation on CountryModel {
+  List<ValidationError>? validate() {
+    final result = CountryModelValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

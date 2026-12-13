@@ -1,53 +1,3 @@
-/// Post2BcreateEndUserBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "id": {
-///             "type": "integer"
-///         },
-///         "full_name": {
-///             "type": "string"
-///         },
-///         "business_name": {
-///             "type": "string"
-///         },
-///         "password": {
-///             "type": "string"
-///         },
-///         "city_id": {
-///             "type": "integer"
-///         },
-///         "address": {
-///             "type": "string"
-///         },
-///         "nearest_point": {
-///             "type": "string"
-///         },
-///         "phone": {
-///             "type": "string"
-///         },
-///         "email": {
-///             "type": "string"
-///         },
-///         "device_token": {
-///             "type": "string"
-///         },
-///         "lang": {
-///             "type": "string"
-///         },
-///         "firebase_jwt": {
-///             "type": "string"
-///         },
-///         "firebase_uid": {
-///             "type": "integer"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'post2_bcreate_end_user_body.freezed.dart';
 part 'post2_bcreate_end_user_body.g.dart';
@@ -153,4 +103,67 @@ class Post2BcreateEndUserBody with _$Post2BcreateEndUserBody {
   static const String firebaseUidKey_ = 'firebase_uid';
 
   Map<String, dynamic> toJson() => _$Post2BcreateEndUserBodyToJson(this);
+}
+
+const _post2BcreateEndUserBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'Post2BcreateEndUserBody',
+  'type': 'object',
+  'properties': {
+    'id': {
+      'type': ['integer', 'null'],
+    },
+    'full_name': {
+      'type': ['string', 'null'],
+    },
+    'business_name': {
+      'type': ['string', 'null'],
+    },
+    'password': {
+      'type': ['string', 'null'],
+    },
+    'city_id': {
+      'type': ['integer', 'null'],
+    },
+    'address': {
+      'type': ['string', 'null'],
+    },
+    'nearest_point': {
+      'type': ['string', 'null'],
+    },
+    'phone': {
+      'type': ['string', 'null'],
+    },
+    'email': {
+      'type': ['string', 'null'],
+    },
+    'device_token': {
+      'type': ['string', 'null'],
+    },
+    'lang': {
+      'type': ['string', 'null'],
+    },
+    'firebase_jwt': {
+      'type': ['string', 'null'],
+    },
+    'firebase_uid': {
+      'type': ['integer', 'null'],
+    },
+  },
+};
+
+final class Post2BcreateEndUserBodyValidator extends JsonValidator {
+  Post2BcreateEndUserBodyValidator._();
+
+  static final instance = Post2BcreateEndUserBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _post2BcreateEndUserBodySchema;
+}
+
+extension Post2BcreateEndUserBodyValidation on Post2BcreateEndUserBody {
+  List<ValidationError>? validate() {
+    final result = Post2BcreateEndUserBodyValidator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

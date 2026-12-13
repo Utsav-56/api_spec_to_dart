@@ -1,20 +1,3 @@
-/// AssignSeviceLocationsBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "service_locations": {
-///             "type": "array",
-///             "items": {
-///                 "type": "integer"
-///             }
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'assign_sevice_locations_body.freezed.dart';
 part 'assign_sevice_locations_body.g.dart';
@@ -34,4 +17,34 @@ class AssignSeviceLocationsBody with _$AssignSeviceLocationsBody {
   static const String serviceLocationsKey_ = 'service_locations';
 
   Map<String, dynamic> toJson() => _$AssignSeviceLocationsBodyToJson(this);
+}
+
+const _assignSeviceLocationsBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'AssignSeviceLocationsBody',
+  'type': 'object',
+  'properties': {
+    'service_locations': {
+      'type': ['array', 'null'],
+      'items': {'type': 'integer'},
+    },
+  },
+};
+
+final class AssignSeviceLocationsBodyValidator extends JsonValidator {
+  AssignSeviceLocationsBodyValidator._();
+
+  static final instance = AssignSeviceLocationsBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _assignSeviceLocationsBodySchema;
+}
+
+extension AssignSeviceLocationsBodyValidation on AssignSeviceLocationsBody {
+  List<ValidationError>? validate() {
+    final result = AssignSeviceLocationsBodyValidator.instance.validate(
+      toJson(),
+    );
+    return result.isEmpty ? null : result;
+  }
 }

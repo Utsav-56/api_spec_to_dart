@@ -1,17 +1,3 @@
-/// ResponseBody2
-///
-/// ```json
-/// {
-///     "properties": {
-///         "text": {
-///             "type": "string"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'response_body2.freezed.dart';
 part 'response_body2.g.dart';
@@ -31,4 +17,31 @@ class ResponseBody2 with _$ResponseBody2 {
   static const String textKey_ = 'text';
 
   Map<String, dynamic> toJson() => _$ResponseBody2ToJson(this);
+}
+
+const _responseBody2Schema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'ResponseBody2',
+  'type': 'object',
+  'properties': {
+    'text': {
+      'type': ['string', 'null'],
+    },
+  },
+};
+
+final class ResponseBody2Validator extends JsonValidator {
+  ResponseBody2Validator._();
+
+  static final instance = ResponseBody2Validator._();
+
+  @override
+  Map<String, dynamic> get rawSchema => _responseBody2Schema;
+}
+
+extension ResponseBody2Validation on ResponseBody2 {
+  List<ValidationError>? validate() {
+    final result = ResponseBody2Validator.instance.validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }

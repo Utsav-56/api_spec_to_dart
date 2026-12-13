@@ -43,6 +43,7 @@ void main() {
     expect(pet.favorite, isA<FavoriteCat>());
     expect(pet.shape, isA<ShapeCircle>());
     expect(pet.toJson()['animals'], [dogJson, catJson]);
+    expect(pet.validate(), isNull);
   });
 
   test('unknown discriminator value falls back', () {

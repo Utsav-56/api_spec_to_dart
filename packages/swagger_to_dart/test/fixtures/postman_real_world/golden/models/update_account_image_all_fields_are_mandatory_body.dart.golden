@@ -1,21 +1,3 @@
-/// UpdateAccountImageAllFieldsAreMandatoryBody
-///
-/// ```json
-/// {
-///     "properties": {
-///         "image": {
-///             "type": "string",
-///             "format": "binary"
-///         },
-///         "account_id": {
-///             "type": "integer"
-///         }
-///     },
-///     "type": "object"
-/// }
-/// ```
-library;
-
 import 'exports.dart';
 part 'update_account_image_all_fields_are_mandatory_body.freezed.dart';
 part 'update_account_image_all_fields_are_mandatory_body.g.dart';
@@ -47,4 +29,42 @@ class UpdateAccountImageAllFieldsAreMandatoryBody
 
   Map<String, dynamic> toJson() =>
       _$UpdateAccountImageAllFieldsAreMandatoryBodyToJson(this);
+}
+
+const _updateAccountImageAllFieldsAreMandatoryBodySchema = <String, dynamic>{
+  '\$schema': 'http://json-schema.org/draft-07/schema#',
+  '\$id': 'UpdateAccountImageAllFieldsAreMandatoryBody',
+  'type': 'object',
+  'properties': {
+    'image': {
+      'type': ['boolean', 'null'],
+    },
+    'account_id': {
+      'type': ['integer', 'null'],
+    },
+  },
+};
+
+final class UpdateAccountImageAllFieldsAreMandatoryBodyValidator
+    extends JsonValidator {
+  UpdateAccountImageAllFieldsAreMandatoryBodyValidator._();
+
+  static final instance =
+      UpdateAccountImageAllFieldsAreMandatoryBodyValidator._();
+
+  @override
+  Map<String, dynamic> get rawSchema =>
+      _updateAccountImageAllFieldsAreMandatoryBodySchema;
+
+  @override
+  Set<String> get fileFields => const {'image'};
+}
+
+extension UpdateAccountImageAllFieldsAreMandatoryBodyValidation
+    on UpdateAccountImageAllFieldsAreMandatoryBody {
+  List<ValidationError>? validate() {
+    final result = UpdateAccountImageAllFieldsAreMandatoryBodyValidator.instance
+        .validate(toJson());
+    return result.isEmpty ? null : result;
+  }
 }
