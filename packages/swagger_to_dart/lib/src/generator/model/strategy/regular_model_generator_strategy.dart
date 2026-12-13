@@ -1,6 +1,6 @@
 import 'package:code_builder/code_builder.dart';
-import 'package:openapi_to_json_schema/openapi_to_json_schema.dart';
 import 'package:swagger_to_dart/src/code/string.dart';
+import 'package:swagger_to_dart/src/utils/openapi_to_json_schema_convertor.dart';
 import 'package:swagger_to_dart/swagger_to_dart.dart';
 
 class RegularModelGeneratorStrategy

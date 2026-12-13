@@ -29,11 +29,5 @@ dev_dependencies:
   swagger_to_dart:
     path: ../
 
-# swagger_to_dart from path needs the unreleased openapi_to_json_schema 1.0.0
-# beside it; drop this once 1.0.0 is on pub.dev.
-dependency_overrides:
-  openapi_to_json_schema:
-    path: ../../openapi_to_json_schema
-
 flutter:
   generate: true

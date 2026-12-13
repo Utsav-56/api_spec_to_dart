@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:code_builder/code_builder.dart';
-import 'package:openapi_to_json_schema/openapi_to_json_schema.dart';
 import 'package:path/path.dart' as path;
 import 'package:pubspec_parse/pubspec_parse.dart';
+import 'package:swagger_to_dart/src/utils/openapi_to_json_schema_convertor.dart';
 import 'package:swagger_to_dart/swagger_to_dart.dart';
 import 'package:swagger_to_dart/src/utils/warning.dart';
 import 'package:yaml/yaml.dart';
